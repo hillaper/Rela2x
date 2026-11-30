@@ -1,6 +1,6 @@
 [project]
 name = "rela2x"
-version = "0.0.4"
+version = "0.0.5"
 authors = [
   { name="Perttu Hilla", email="perttu.hilla@oulu.fi" },
 ]
