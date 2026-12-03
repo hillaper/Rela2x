@@ -1031,11 +1031,11 @@ class RelaxationSuperoperator(Superoperator):
         subst_dict = {}
 
         # Build the substitution for every anisotropic (l > 0) spectral density function.
-        for J_w in J_w_functions:
+        for J_function in J_w_functions:
             # See extract_J_w_symbols_and_args and J_w_isotropic_rotational_diffusion.
-            intrs, lq, arg = extract_J_w_symbols_and_args(J_w)
+            intrs, lq, arg = extract_J_w_symbols_and_args(J_function)
             if lq[0] > 0:
-                subst_dict[J_w] = J_w_isotropic_rotational_diffusion(*intrs, lq[0], arg,
+                subst_dict[J_function] = J_w_isotropic_rotational_diffusion(*intrs, lq[0], arg,
                                     fast_motion_limit=fast_motion_limit, slow_motion_limit=slow_motion_limit)
         self._replace(subst_dict)
 
@@ -1148,26 +1148,26 @@ class RelaxationSuperoperator(Superoperator):
 
         # Neglect all cross-correlated terms if mechanism1 and mechanism2 are both None.
         if mechanism1 is None and mechanism2 is None:
-            for J_w in J_w_functions:
+            for J_function in J_w_functions:
                 # See extract_J_w_symbols_and_args.
-                intrs, _, _ = extract_J_w_symbols_and_args(J_w)
+                intrs, _, _ = extract_J_w_symbols_and_args(J_function)
                 if ',' in intrs[0]:
-                    neglected[J_w] = smp.S.Zero
+                    neglected[J_function] = smp.S.Zero
 
         # Otherwise, neglect cross-correlated terms between mechanism1 and mechanism2 only.
         else:
             if mechanism2 is None:
                 mechanism2 = mechanism1
-            for J_w in J_w_functions:
+            for J_function in J_w_functions:
                 # See extract_J_w_symbols_and_args.
-                intrs, _, _ = extract_J_w_symbols_and_args(J_w)
+                intrs, _, _ = extract_J_w_symbols_and_args(J_function)
                 if ',' in intrs[0]:
                     if mechanism1 == mechanism2:
-                        if str(J_w).count(mechanism1) > 1:
-                            neglected[J_w] = smp.S.Zero
+                        if str(J_function).count(mechanism1) > 1:
+                            neglected[J_function] = smp.S.Zero
                     else:
-                        if mechanism1 in str(J_w) and mechanism2 in str(J_w):
-                            neglected[J_w] = smp.S.Zero
+                        if mechanism1 in str(J_function) and mechanism2 in str(J_function):
+                            neglected[J_function] = smp.S.Zero
 
         self._replace(neglected)
 

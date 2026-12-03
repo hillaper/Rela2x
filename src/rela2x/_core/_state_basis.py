@@ -1,0 +1,329 @@
+"""
+Bases of coupled angular momentum states and the operator bases built from them.
+
+The module builds the Zeeman product states of a spin system and couples its
+spins into states of the total angular momentum, and provides the ket-bra
+operators of such states together with the zero-quantum operators of a spin-1/2
+pair. Superoperators and equations of
+motion are expressed in these operators with `Superoperator.to_operator_basis`.
+"""
+
+# NOTE: Postponed evaluation of annotations, so that the modern union syntax can be
+# used in type hints while the package keeps supporting the Python versions declared
+# in pyproject.toml.
+from __future__ import annotations
+
+import itertools
+
+from sympy.physics.quantum.cg import CG
+import sympy as smp
+import sympy.physics.quantum as smpq
+
+from rela2x._core._operators import SpinOperators
+
+
+def _spins_in_coupling(coupling: int | tuple) -> list[int]:
+    """
+    Collect the spin indices appearing in a coupling scheme.
+
+    Parameters
+    ----------
+    coupling : int or tuple
+        Spin index, or a pair of coupling schemes.
+
+    Returns
+    -------
+    list of int
+        Spin indices in the order they appear.
+    """
+    if isinstance(coupling, int):
+        return [coupling]
+
+    return [spin for part in coupling for spin in _spins_in_coupling(part)]
+
+
+def _couple_multiplets(
+    coupling: int | tuple,
+    spins: list[smp.Rational],
+) -> list[tuple]:
+    """
+    Build the angular momentum multiplets of a coupling scheme.
+
+    NOTE: Each state is stored sparsely as ``{assignment: coefficient}``, where
+    an assignment is a tuple of (spin index, m) pairs sorted by the spin index,
+    so that the order of the coupling is independent of the order of the spins
+    in the system.
+
+    Parameters
+    ----------
+    coupling : int or tuple
+        Spin index, or a pair of coupling schemes.
+    spins : list of sympy.Rational
+        Spin quantum numbers of the system.
+
+    Returns
+    -------
+    list of tuple
+        One entry ``(F, intermediates, states)`` per multiplet, where
+        `intermediates` holds the total angular momenta of the coupled parts
+        and `states` is ``{m_F: state}``.
+    """
+    # A single spin forms one multiplet of its own Zeeman states.
+    if isinstance(coupling, int):
+        S = spins[coupling]
+        states = {S - k: {((coupling, S - k),): smp.S.One} for k in range(int(2*S) + 1)}
+        return [(S, (), states)]
+
+    multiplets = []
+    first, second = coupling
+
+    # Couple every multiplet of the first part with every multiplet of the second part.
+    for j1, intermediates_1, states_1 in _couple_multiplets(first, spins):
+        for j2, intermediates_2, states_2 in _couple_multiplets(second, spins):
+
+            # Record the angular momenta of those parts that are themselves coupled.
+            intermediates = intermediates_1 + (() if isinstance(first, int) else (j1,))\
+                            + intermediates_2 + (() if isinstance(second, int) else (j2,))
+
+            # Build every total angular momentum allowed by the triangle condition.
+            for k in range(int(j1 + j2 - abs(j1 - j2)) + 1):
+                F = j1 + j2 - k
+                states = {}
+
+                # Combine the states of the two parts with the Clebsch-Gordan coefficients.
+                for m_index in range(int(2*F) + 1):
+                    m = F - m_index
+                    state = {}
+                    for m1, state_1 in states_1.items():
+                        m2 = m - m1
+                        if m2 not in states_2:
+                            continue
+                        coefficient = CG(j1, m1, j2, m2, F, m).doit()
+                        if coefficient == 0:
+                            continue
+                        for assignment_1, value_1 in state_1.items():
+                            for assignment_2, value_2 in states_2[m2].items():
+                                assignment = tuple(sorted(assignment_1 + assignment_2))
+                                state[assignment] = state.get(assignment, 0) + coefficient*value_1*value_2
+                    states[m] = state
+
+                multiplets.append((F, intermediates, states))
+
+    return multiplets
+
+
+def product_states(spin_operators: SpinOperators) -> tuple[list[smp.Matrix], list[str], list[tuple]]:
+    """
+    Build the Zeeman product states, ``|m_1, ..., m_N>``, of a spin system.
+
+    The states are in the order of the matrix representations, with the first
+    spin running slowest and m descending. The states of a spin-1/2 with
+    m = +1/2 and m = -1/2 are labelled alpha and beta, those of other spins by m.
+
+    Parameters
+    ----------
+    spin_operators : SpinOperators
+        Spin system for which to build the states.
+
+    Returns
+    -------
+    states : list of sympy.Matrix
+        Column vectors of the states.
+    labels : list of str
+        LaTeX labels of the states, for use inside a ket.
+    quantum_numbers : list of tuple
+        One tuple ``(m_1, ..., m_N)`` per state.
+    """
+    spins = [smp.Rational(int(2*S), 2) for S in spin_operators.S]
+
+    # List the combinations of the projections, with the last spin running fastest.
+    quantum_numbers = list(itertools.product(*[[S - k for k in range(int(2*S) + 1)] for S in spins]))
+    states = [smp.eye(spin_operators.N_states).col(position) for position in range(spin_operators.N_states)]
+
+    # The labels need separators unless every spin is a spin-1/2.
+    half = smp.Rational(1, 2)
+    separator = '' if all(S == half for S in spins) else ', '
+    greek = {half: r'\alpha', -half: r'\beta'}
+    labels = [separator.join(greek[m] if S == half else str(m) for S, m in zip(spins, projections))
+              for projections in quantum_numbers]
+
+    return states, labels, quantum_numbers
+
+
+def coupled_states(
+    spin_operators: SpinOperators,
+    coupling: int | tuple | None=None,
+    sorting: str='F',
+) -> tuple[list[smp.Matrix], list[str], list[tuple]]:
+    """
+    Build the states of the total angular momentum, ``|F, m_F>``, of a spin system.
+
+    The states follow the Condon-Shortley phase convention. For a pair of
+    spins-1/2 they are the triplet and singlet states, with
+    ``S_0 = (|ab> - |ba>)/sqrt(2)``, where a and b are the states with
+    m = +1/2 and m = -1/2 and the first position refers to the first spin.
+
+    Parameters
+    ----------
+    spin_operators : SpinOperators
+        Spin system for which to build the states.
+    coupling : int or tuple, optional
+        Order of the coupling as nested pairs of spin indices, starting from
+        zero. For example, ``((1, 2), 0)`` couples spins 1 and 2 first and the
+        result with spin 0. Default is None, which couples the spins one after
+        another in the order of the system.
+    sorting : str, optional
+        Order of the states, ``'F'`` or ``'m_F'``. With ``'F'`` they are ordered
+        by descending F, then descending m_F, so that a pair of spins-1/2 gives
+        T_{+1}, T_0, T_{-1}, S_0. With ``'m_F'`` they are ordered by descending
+        m_F, then descending F, which gives T_{+1}, T_0, S_0, T_{-1}. In both,
+        remaining ties are ordered by descending intermediate angular momenta.
+        Default is ``'F'``.
+
+    Returns
+    -------
+    states : list of sympy.Matrix
+        Column vectors of the states in the Zeeman product basis.
+    labels : list of str
+        LaTeX labels of the states, for use inside a ket. The intermediate
+        angular momenta, if any, precede a semicolon.
+    quantum_numbers : list of tuple
+        One entry ``(F, m_F, intermediates)`` per state.
+
+    Raises
+    ------
+    ValueError
+        If `coupling` does not contain every spin of the system exactly once, or
+        if `sorting` is not a recognised scheme.
+    """
+    if sorting not in ('F', 'm_F'):
+        raise ValueError("Invalid sorting scheme. Choose 'F' or 'm_F'.")
+
+    N_spins = spin_operators.N_spins
+    spins = [smp.Rational(int(2*S), 2) for S in spin_operators.S]
+
+    # Couple the spins one after another unless a scheme is given.
+    if coupling is None:
+        coupling = 0
+        for spin in range(1, N_spins):
+            coupling = (coupling, spin)
+
+    # A missing or repeated spin would give wrong states without any other error.
+    if sorted(_spins_in_coupling(coupling)) != list(range(N_spins)):
+        raise ValueError("The coupling scheme has to contain every spin index exactly once.")
+
+    # List the states of all multiplets with their quantum numbers.
+    entries = [((F, m, intermediates), state)
+               for F, intermediates, states in _couple_multiplets(coupling, spins)
+               for m, state in states.items()]
+
+    # Order the states by F and m_F in the chosen order, then by the intermediate angular momenta.
+    if sorting == 'F':
+        entries.sort(key=lambda entry: (entry[0][0], entry[0][1], entry[0][2]), reverse=True)
+    else:
+        entries.sort(key=lambda entry: (entry[0][1], entry[0][0], entry[0][2]), reverse=True)
+
+    # A pair of spins-1/2 has the conventional triplet and singlet labels.
+    pair_labels = {(1, 1): 'T_{+1}', (1, 0): 'T_{0}', (0, 0): 'S_{0}', (1, -1): 'T_{-1}'}
+    is_pair = spins == [smp.Rational(1, 2), smp.Rational(1, 2)]
+
+    states = []
+    labels = []
+    quantum_numbers = []
+    for (F, m, intermediates), assignments in entries:
+
+        # Place the coefficients at the positions of the Zeeman product states.
+        state = smp.zeros(spin_operators.N_states, 1)
+        for assignment, value in assignments.items():
+            position = 0
+            for spin, m_spin in assignment:
+                position = position*int(2*spins[spin] + 1) + int(spins[spin] - m_spin)
+            state[position] = value
+        states.append(state)
+
+        # Write the label of the state.
+        if is_pair:
+            label = pair_labels[(F, m)]
+        else:
+            label = f'{F}, {m}'
+            if intermediates:
+                label = ', '.join(str(value) for value in intermediates) + '; ' + label
+        labels.append(label)
+        quantum_numbers.append((F, m, intermediates))
+
+    return states, labels, quantum_numbers
+
+
+def ket_bra_basis_and_symbols(
+    states: list[smp.Matrix],
+    labels: list[str],
+) -> tuple[list[smp.Matrix], list[smp.Expr]]:
+    """
+    Build the ket-bra operators ``|a><b|`` of a set of states together with their symbols.
+
+    NOTE: The Liouville-space inner product of ``|a><b|`` with the density
+    operator, ``Tr((|a><b|)^dagger rho)``, is the density matrix element
+    ``<a|rho|b>``, which the superoperators evolve. The expectation value of
+    ``|a><b|``, ``Tr(|a><b| rho)``, is the element ``<b|rho|a>`` instead.
+
+    Parameters
+    ----------
+    states : list of sympy.Matrix
+        Column vectors of orthonormal states, e.g. from `coupled_states`.
+    labels : list of str
+        LaTeX labels of the states.
+
+    Returns
+    -------
+    operators : list of sympy.Matrix
+        Ket-bra operators, with the bra index running fastest.
+    symbols : list of sympy.Expr
+        Operator symbols.
+    """
+    operators = [ket*bra.H for ket in states for bra in states]
+    symbols = [smpq.Operator(f'|{ket}\\rangle\\langle {bra}|') for ket in labels for bra in labels]
+
+    return operators, symbols
+
+
+def A_operators_and_symbols(spin_operators: SpinOperators) -> tuple[list[smp.Matrix], list[smp.Expr]]:
+    """
+    Build the zero-quantum operators of a pair of spins-1/2, I and S, together
+    with their symbols.
+
+    The operators are ``A_1 = Ix Sx + Iy Sy``, ``A_2 = (Iz - Sz)/2`` and
+    ``A_3 = Ix Sy - Iy Sx``, where I is the first spin of the system. They act
+    only on the states ``T_0`` and ``S_0``, where ``(A_2, A_3, A_1)`` equal one
+    half of the Pauli matrices, so that ``(A_1, A_2, A_3)`` obey the commutation
+    rules of the angular momentum components x, y and z.
+
+    Parameters
+    ----------
+    spin_operators : SpinOperators
+        Spin system of two spins-1/2.
+
+    Returns
+    -------
+    operators : list of sympy.Matrix
+        The operators A_1, A_2 and A_3.
+    symbols : list of sympy.Expr
+        Operator symbols.
+
+    Raises
+    ------
+    ValueError
+        If the spin system is not a pair of spins-1/2.
+    """
+    if list(spin_operators.S) != [1/2, 1/2]:
+        raise ValueError("The A operators are defined for a pair of spins-1/2 only.")
+
+    I_x, S_x = spin_operators.Sx
+    I_y, S_y = spin_operators.Sy
+    I_z, S_z = spin_operators.Sz
+
+    operators = [I_x*S_x + I_y*S_y,
+                 (I_z - S_z)/2,
+                 I_x*S_y - I_y*S_x]
+    symbols = [smpq.Operator(f'\\hat{{A}}_{{{k}}}') for k in range(1, 4)]
+
+    return operators, symbols

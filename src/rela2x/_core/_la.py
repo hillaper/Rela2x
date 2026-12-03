@@ -67,6 +67,11 @@ def Liouville_bracket(
     """
     Compute the symbolic Hilbert-Schmidt (Liouville) inner product of two operators.
 
+    NOTE: With the density operator as the second operator this is not the
+    expectation value of the first: ``Liouville_bracket(B, rho) = Tr(B^dagger rho)``
+    is the coordinate of rho along B, whereas ``<B> = Tr(B rho)``. For a
+    Hermitian rho the two are complex conjugates, and equal for a Hermitian B.
+
     Parameters
     ----------
     op1 : sympy.Matrix

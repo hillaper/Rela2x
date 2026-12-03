@@ -469,6 +469,46 @@ def Cartesian_product_basis_symbols(spin_operators: SpinOperators) -> list[smp.E
                                                identity_marker='E', reverse=False)
 
 
+def basis_operators_from_indices(
+    spin_operators: SpinOperators,
+    basis_indices: list[tuple],
+) -> list[smp.MatrixBase]:
+    """
+    Build the unnormalised product basis operators that correspond to a list of
+    basis operator indices.
+
+    NOTE: The spherical tensor and Cartesian bases are told apart by the length
+    of the index entries, (spin index, l, q) and (spin index, direction).
+
+    Parameters
+    ----------
+    spin_operators : SpinOperators
+        Spin system of the basis.
+    basis_indices : list of tuple
+        Basis operator indices, in the order of the basis.
+
+    Returns
+    -------
+    list of sympy.Matrix
+        Basis operators, in the order of the indices.
+    """
+    operators = []
+    for index in basis_indices:
+
+        # Multiply the single-spin factors, where an empty index is the unit operator.
+        operator = smp.eye(spin_operators.N_states)
+        for entry in index:
+            spin = entry[0] - 1
+            if len(entry) == 3:
+                factor = spin_operators.T[spin][(entry[1], entry[2])]
+            else:
+                factor = {'x': spin_operators.Sx, 'y': spin_operators.Sy, 'z': spin_operators.Sz}[entry[1]][spin]
+            operator = operator*factor
+        operators.append(operator)
+
+    return operators
+
+
 def Cartesian_product_basis_and_symbols(
         spin_operators: SpinOperators
 ) -> tuple[list[smp.MatrixBase], list[smp.Expr], list[smp.Expr], list[tuple]]:
@@ -668,7 +708,7 @@ def T_basis_sort_keys(sorting: str, N_spins: int) -> list:
     Build the ordered list of sort keys defining a sorting scheme.
 
     Version ``'v1'`` orders by coherence order, then by spin order, then by type.
-    
+
     Version ``'v2'`` places the identity operator first, then orders by coherence
     order, then by the projections carried by each spin.
 

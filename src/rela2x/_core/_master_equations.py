@@ -44,13 +44,23 @@ def equations_of_motion(
     that separation is exact; it holds only approximately if the non-secular
     terms are retained (see `LiouvillianSuperoperator`).
 
+    NOTE: The variables are the expectation values ``<B> = Tr(B rho)`` of the
+    basis operators B. The superoperators act on the inner products
+    ``Tr(B^dagger rho)``, which are the complex conjugates of these, so the
+    equations are built from `Superoperator.expectation_value_generator`.
+    For a Hermitian B the two coincide. For the spherical tensor operators with
+    a nonzero projection q they do not, so that for ``H = w Iz`` the equation of
+    ``<T_{1,1}>`` has ``+i w`` and that of ``<T_{1,-1}>`` has ``-i w``.
+
     Parameters
     ----------
     superoperator : Superoperator
         Superoperator generating the motion, e.g. a `RelaxationSuperoperator`
         or a `LiouvillianSuperoperator`.
     expectation_values : bool, optional
-        Whether to display the equations in terms of expectation values. Default is True.
+        Whether to display the equations in terms of expectation values. If
+        False, the variables are the operator symbols themselves and the
+        generator of the inner products is used as it is. Default is True.
     included_operators : list of int, optional
         Indices selecting a subset of basis operators to include. If None,
         all basis operators are included. Default is None.
@@ -61,7 +71,11 @@ def equations_of_motion(
         System of differential equations for the observables.
     """
     # Take the generator and the basis operator symbols from the superoperator.
-    generator = superoperator.generator
+    # NOTE: The expectation values follow the generator of Tr(B rho), the inner products those of Tr(B^dagger rho).
+    if expectation_values:
+        generator = superoperator.expectation_value_generator
+    else:
+        generator = superoperator.generator
     basis_symbols = superoperator.basis_symbols
 
     # Include only a subset of operators if desired.

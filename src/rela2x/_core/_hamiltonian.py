@@ -653,7 +653,8 @@ class HamiltonianSuperoperator(Superoperator):
         sympy.Matrix
             Matrix representation of the generator.
         """
-        return -smp.I * self.op
+        # NOTE: The factor -i is distributed over sums, so that frequency differences come out real.
+        return (-smp.I * self.op).applyfunc(smp.expand_mul)
 
     def frequency(
         self,

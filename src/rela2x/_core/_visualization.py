@@ -2,7 +2,8 @@
 Visualization of operators and superoperators.
 
 The routines here render the non-zero pattern of a matrix representation,
-optionally annotating the rows and columns with their basis operator symbols.
+optionally annotating the rows and columns with their basis operator symbols or
+states and the cells with the matrix elements.
 """
 
 # NOTE: Postponed evaluation of annotations, so that the modern union syntax can be
@@ -32,12 +33,65 @@ def matrix_nonzeros(matrix: smp.MatrixBase) -> smp.MatrixBase:
     return matrix.applyfunc(lambda x: 1 if x != 0 else 0)
 
 
+def _write_elements(
+    ax: plt.Axes,
+    elements: smp.MatrixBase,
+    fontsize: int,
+) -> None:
+    """
+    Write the nonzero matrix elements into the cells of a matrix plot and resize
+    the figure so that they fit.
+
+    NOTE: The cells are rectangular, as wide and as tall as the widest and the
+    tallest element require, so that long expressions do not enlarge the figure
+    in both directions.
+
+    Parameters
+    ----------
+    ax : matplotlib.axes.Axes
+        Axes of the matrix plot, with the tick labels already set.
+    elements : sympy.Matrix
+        Section of the matrix that is drawn.
+    fontsize : int
+        Font size of the elements.
+    """
+    fig = ax.figure
+    rows, columns = elements.shape
+
+    # Write every nonzero element at the centre of its cell.
+    texts = [ax.text(column, row, f'${smp.latex(elements[row, column])}$', ha='center', va='center',
+                     fontsize=fontsize)
+             for row in range(rows) for column in range(columns) if elements[row, column] != 0]
+
+    # Measure the elements and the tick labels in inches.
+    renderer = fig.canvas.get_renderer()
+    extents = [text.get_window_extent(renderer) for text in texts]
+    row_extents = [label.get_window_extent(renderer) for label in ax.get_yticklabels()]
+    column_extents = [label.get_window_extent(renderer) for label in ax.get_xticklabels()]
+    text_width = max((extent.width for extent in extents), default=0) / fig.dpi
+    text_height = max((extent.height for extent in extents), default=0) / fig.dpi
+    row_label_width = max(extent.width for extent in row_extents) / fig.dpi
+    column_label_width = max((extent.width for extent in column_extents), default=0) / fig.dpi
+    column_label_height = max((extent.height for extent in column_extents), default=0) / fig.dpi
+
+    # Size the cells by the elements and the column labels, with a minimum for short ones.
+    cell_height = max(text_height + 0.15, 0.4)
+    cell_width = max(text_width + 0.15, column_label_width + 0.1, cell_height)
+
+    # Size the figure by the cells, leaving room for the tick labels.
+    fig.set_size_inches(columns*cell_width + row_label_width + 0.4, rows*cell_height + column_label_height + 0.4)
+    ax.set_aspect(cell_height / cell_width)
+
+
 def _plot_nonzero_pattern(
     operator_nonzeros: np.ndarray,
     rows_start: int=0,
     rows_end: int | None=None,
     basis_symbols: list[smp.Expr] | None=None,
     fontsize: int=8,
+    elements: smp.MatrixBase | None=None,
+    bra_labels: list[str] | None=None,
+    ket_labels: list[str] | None=None,
 ) -> None:
     """
     Draw the nonzero-element pattern of an operator as a matrix plot.
@@ -58,6 +112,12 @@ def _plot_nonzero_pattern(
         Basis operator symbols, drawn as a legend for the basis states. Default is None.
     fontsize : int, optional
         Font size for the basis symbol labels. Default is 8.
+    elements : sympy.Matrix, optional
+        Section of the matrix whose elements are written into the cells. Default is None.
+    bra_labels : list of str, optional
+        State labels of the rows, drawn as bras. Default is None.
+    ket_labels : list of str, optional
+        State labels of the columns, drawn as kets. Default is None.
     """
 
     # Increase font size for small matrices
@@ -74,8 +134,8 @@ def _plot_nonzero_pattern(
     norm = plt.Normalize(0, np.amax(operator_nonzeros))
     cmap = plt.cm.Blues
 
-    # Plot the nonzeros
-    ax.imshow(operator_nonzeros, cmap=cmap, alpha=0.9, norm=norm)
+    # Plot the nonzeros, faintly if elements are written on top of them
+    ax.imshow(operator_nonzeros, cmap=cmap, alpha=0.9 if elements is None else 0.25, norm=norm)
 
     # Shift the grid
     ax.set_xticks(np.arange(-.5, operator_nonzeros.shape[1], 1), minor=True)
@@ -127,7 +187,8 @@ def _plot_nonzero_pattern(
                              f"{operator_nonzeros.shape[0]} rows. The basis symbols must "
                              f"correspond to the operator being visualized.")
 
-        basis_symbols = [f'${symbol}$'.replace('*', '').replace(' ', '') for symbol in basis_symbols]
+        # Spaces are kept, because they end LaTeX commands such as the one before a state label.
+        basis_symbols = [f'${symbol}$'.replace('*', '') for symbol in basis_symbols]
         basis_symbols = [f'{label}{" " * (5 - len(str(i + 1)))}{i + 1}' for i, label in enumerate(basis_symbols)]
 
         ax.set_xticks(np.arange(0, operator_nonzeros.shape[1], 1))
@@ -141,7 +202,35 @@ def _plot_nonzero_pattern(
         else:
             ax.tick_params(axis='both', which='major', labelsize=fontsize - 1)
 
+    # Label the rows by bras if their states are given
+    if bra_labels is not None:
+        ax.set_yticks(np.arange(0, operator_nonzeros.shape[0], 1))
+        ax.set_yticklabels([f'$\\langle {label}|$' for label in bra_labels[rows_start:rows_end]], fontsize=fontsize)
+
+    # Label the columns by kets if their states are given
+    if ket_labels is not None:
+        ax.set_xticks(np.arange(0, operator_nonzeros.shape[1], 1))
+        ax.set_xticklabels([f'$|{label}\\rangle$' for label in ket_labels[rows_start:rows_end]], fontsize=fontsize)
+
+    # Write the matrix elements into the cells if requested
+    if elements is not None:
+        _write_elements(ax, elements, fontsize)
+
     plt.tight_layout()
+
+    # Turn the kets upright if neighbouring ones overlap
+    if ket_labels is not None:
+        ax.figure.canvas.draw()
+        extents = [label.get_window_extent() for label in ax.get_xticklabels()]
+        if any(first.x1 > second.x0 for first, second in zip(extents, extents[1:])):
+            ax.tick_params(axis='x', labelrotation=90)
+
+            # Make the figure taller by the upright labels, so that they are not cut off
+            ax.figure.canvas.draw()
+            label_height = max(label.get_window_extent().height for label in ax.get_xticklabels()) / ax.figure.dpi
+            ax.figure.set_figheight(ax.figure.get_figheight() + label_height)
+            plt.tight_layout()
+
     plt.show()
 
 
@@ -151,6 +240,9 @@ def visualize_operator(
     rows_end: int | None=None,
     basis_symbols: list[smp.Expr] | None=None,
     fontsize: int=8,
+    show_elements: bool=False,
+    bra_labels: list[str] | None=None,
+    ket_labels: list[str] | None=None,
 ) -> None:
     """
     Visualize a given operator (its matrix representation) as a nonzero-element plot.
@@ -169,7 +261,19 @@ def visualize_operator(
     basis_symbols : list of sympy.Symbol, optional
         Basis operator symbols, drawn as a legend for the basis states. Default is None.
     fontsize : int, optional
-        Font size for the basis symbol labels. Default is 8.
+        Font size for the basis symbol labels and the matrix elements. Default is 8.
+    show_elements : bool, optional
+        Whether to write the nonzero matrix elements into the figure. This suits
+        small matrices with short expressions, and the figure grows with both.
+        Default is False.
+    bra_labels : list of str, optional
+        Labels of the states of the rows, e.g. from `product_states` or
+        `coupled_states`, drawn as bras in place of the row labels above.
+        Default is None.
+    ket_labels : list of str, optional
+        Labels of the states of the columns, drawn as kets in place of the column
+        numbers. With both, an element reads <bra|op|ket>. They may differ from
+        `bra_labels`, as for a change of basis. Default is None.
     """
 
     # Restrict the operator to the section to be drawn and mark its nonzero elements.
@@ -177,7 +281,8 @@ def visualize_operator(
     operator_nonzeros = np.array(matrix_nonzeros(op), dtype=np.float32)
 
     _plot_nonzero_pattern(operator_nonzeros, rows_start=rows_start, rows_end=rows_end,
-                          basis_symbols=basis_symbols, fontsize=fontsize)
+                          basis_symbols=basis_symbols, fontsize=fontsize,
+                          elements=op if show_elements else None, bra_labels=bra_labels, ket_labels=ket_labels)
 
 
 def visualize_many_operators(

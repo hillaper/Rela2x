@@ -19,7 +19,7 @@ Nowadays, Rela²x also includes the coherent part — the Hamiltonian superopera
 
 Around these come the tools to work with them: spherical tensor and Cartesian product operator bases with sorting and filtering, approximations and simplifications, matrix-element lookup, visualization, and automatic construction of the equations of motion, exportable as LaTeX for publications, etc. 
 
-Everything rests on one physical assumption, the **high-field limit**, and it is applied consistently to the coherent and incoherent parts alike (see [The high-field approximation](#the-high-field-approximation)). The zero- to low-field regime is not yet supported, but is planned for the future.
+Everything rests on one physical assumption, the **high-field limit**, and it is applied consistently to the coherent and incoherent parts alike (see [The high-field approximation](#the-high-field-approximation)). The zero- to low-field regime is only partly supported: with `keep_non_secular=True` the coherent part keeps every term and can be expressed in coupled state bases (see [State and operator bases](#state-and-operator-bases)), whereas relaxation theory there is not yet supported.
 
 Rela²x is designed to be user-friendly, requiring only a basic knowledge of Python. Additional experience with the *SymPy* library can be helpful because it is the main library used by Rela²x.
 
@@ -262,11 +262,13 @@ The usage of Rela²x is summarized below. Specifics, such as variable names, can
 
    - `to_basis(basis)` performs a change of basis using a list of basis operators `basis`.
 
+   - `to_operator_basis(spin_operators, operators, symbols)` expresses the superoperator in a chosen set of operators (see [State and operator bases](#state-and-operator-bases)).
+
    - `to_observables()` fixes the basis operator normalization, so that the matrix elements correspond to observables. The entry points call this for you.
 
    - `substitute(substitutions_dict)` substitutes symbols and functions with given numerical values. This allows easy conversion to NumPy arrays for numerical use.
 
-   - `visualize(rows_start=0, rows_end=None, basis_symbols=None, fontsize=8)` visualizes the matrix as a nonzero-pattern plot. If desired, only certain sections can be visualized via `rows_start` and `rows_end`. A legend with the basis operator symbols will be drawn if `basis_symbols` is provided. Font size can be adjusted for large matrices.
+   - `visualize(rows_start=0, rows_end=None, basis_symbols=None, fontsize=8, show_elements=False)` visualizes the matrix as a nonzero-pattern plot. If desired, only certain sections can be visualized via `rows_start` and `rows_end`. A legend with the basis operator symbols will be drawn if `basis_symbols` is provided. Font size can be adjusted for large matrices. With `show_elements=True` the nonzero elements of `op` are written into the figure, which shows the basis and the matrix in one plot. This suits small matrices or sections with short expressions, because the figure grows with both. `visualize_operator` takes the same arguments for any *SymPy* matrix, and in addition `bra_labels` and `ket_labels` for matrices between states (see [State and operator bases](#state-and-operator-bases)).
 
    - `element(spin_index_op_index_1, spin_index_op_index_2=None)` returns the matrix element between two basis operators. For the spherical tensor basis, the `spin_index_op_index_X` arguments must be strings of the form `'110'`, where the first number refers to the index of the spin, the second number refers to the rank *l*, and the remaining characters refer to the component *q* of that operator. Negative projections are written with the minus sign, so *q* = -1 of rank *l* = 1 on spin 1 is `'11-1'`. Product operators are simply of the form `'110*210'`, or `'110*21-1'`. Providing `spin_index_op_index_1` only returns the diagonal element of that operator. For the Cartesian basis, `spin_index_op_index_X` are of the form `'1x'`, `'1z*2z'`, etc.
 
@@ -362,6 +364,10 @@ The usage of Rela²x is summarized below. Specifics, such as variable names, can
 
    Here the superoperator object itself is passed, not its matrix representation — this works identically for *R*, *H* or *L*, since each object supplies its own sign convention through its `generator` property, so nothing else has to change. The remaining arguments are for cosmetic purposes (try it yourself). The returned `eoms` is a *SymPy* equation object. The outcome depends on `RELAXATION_THEORY`, because the semiclassical and Lindbladian master equations are different.
 
+   **What the variables are.** The equations are for the expectation values $\langle B\rangle = \mathrm{Tr}(B\rho)$ of the basis operators $B$. The superoperators themselves act on the Liouville-space inner products $\mathrm{Tr}(B^\dagger\rho)$ of the basis operators with the density operator, the coordinates of $\rho$ along the basis. Because $\rho$ is Hermitian, these are the complex conjugates of the expectation values. They are equal for a Hermitian $B$, as for the Cartesian operators and the spherical tensor operators with $q = 0$, and differ otherwise. `equations_of_motion` therefore uses `expectation_value_generator`, the complex conjugate of the `generator` (the imaginary unit replaced by its negative, which assumes that all symbols and functions are real), and writes $\langle B\rangle$ for every row. For example, with $H = \omega I_z$ the expectation value $\langle T_{1,1}\rangle \propto \langle I_+\rangle$ rotates as $e^{+i\omega t}$ and $\langle T_{1,-1}\rangle$ as $e^{-i\omega t}$. For the two operators of a ket-bra pair, $\langle\,|a\rangle\langle b|\,\rangle = \rho_{ba}$, with $\rho_{ab} = \langle a|\rho|b\rangle$ the density matrix element.
+
+   **Changed in 0.0.6:** in 0.0.5 the equations of the spherical tensor operators with $q \neq 0$ were written for $\langle T_{lq}\rangle$ but were those of the inner products $\mathrm{Tr}(T_{lq}^\dagger\rho) = \langle T_{lq}\rangle^*$, so that the sign of every imaginary term was reversed. The `generator`, and so `op`, did not change, and the equations of the Cartesian operators are the same as before.
+
 **Save the equations of motion in LaTeX format to the current working directory as a .txt file for further use in, for example, publications:**
 
    ```python
@@ -369,6 +375,74 @@ The usage of Rela²x is summarized below. Specifics, such as variable names, can
    ```
 
    `savename` is an arbitrary string.
+
+## State and operator bases
+
+The product operator bases suit high field. When the couplings between the spins are as large as, or larger than, the Zeeman interactions, states and operators of the total angular momentum are more natural. The coherent part is then built with `keep_non_secular=True`, which keeps every term of the Hamiltonian.
+
+**Product states** $|m_1, \dots, m_N\rangle$, in the order of the matrices, with the first spin running slowest:
+
+   ```python
+   spins = SpinOperators(['1H', '13C'])
+   states_Z, labels_Z, quantum_numbers_Z = product_states(spins)
+   ```
+
+   The states of a spin-1/2 are labelled $\alpha$ and $\beta$, those of other spins by $m$.
+
+**Coupled states** $|F, m_F\rangle$, with the Condon–Shortley phases:
+
+   ```python
+   import sympy as smp
+
+   spins = SpinOperators(['13C', '1H', '1H'])
+   states, labels, quantum_numbers = coupled_states(spins, coupling=((1, 2), 0))
+   V = smp.Matrix.hstack(*states)
+   ```
+
+   `coupling` gives the order of the coupling as nested pairs of spin indices, starting from zero. Above, the two protons are coupled first and the result with carbon. By default the spins are coupled one after another. The states are ordered by descending $F$, then descending $m_F$, or with `sorting='m_F'` by descending $m_F$, then descending $F$. For a pair of spins-1/2 they are labelled as the triplet states $T_{+1}$, $T_0$, $T_{-1}$ and the singlet $S_0$. `V` is a *SymPy* matrix, and an operator `A` in the new basis is `V.H*A*V`.
+
+**Figures of matrices between states** label the rows as bras and the columns as kets, so that each element reads $\langle a|M|b\rangle$. The two sets of states may differ, as for the change of basis `V`:
+
+   ```python
+   import sympy as smp
+
+   spins = SpinOperators(['1H', '13C'])
+   _, labels_Z, _ = product_states(spins)
+   states, labels, _ = coupled_states(spins)
+   V = smp.Matrix.hstack(*states)
+   H = op_H(spins, {'J': [[0, 1], [0, 0]]}, keep_non_secular=True)
+
+   visualize_operator(V, bra_labels=labels_Z, ket_labels=labels, show_elements=True)
+   visualize_operator((V.H*H*V).expand(), bra_labels=labels, ket_labels=labels, show_elements=True)
+   ```
+
+**Superoperators in the ket-bra basis** $|a\rangle\langle b|$ of the states:
+
+   ```python
+   spins = SpinOperators(['13C', '1H', '1H'])
+   states, labels, _ = coupled_states(spins, coupling=((1, 2), 0))
+   H = hamiltonian_superoperator(['13C', '1H', '1H'], {'J': [[0, 1, 1], [0, 0, 1], [0, 0, 0]]}, keep_non_secular=True)
+   operators, symbols = ket_bra_basis_and_symbols(states, labels)
+   H.to_operator_basis(spins, operators, symbols)
+   ```
+
+   The expectation value of $|a\rangle\langle b|$ is the density matrix element $\rho_{ba} = \langle b|\rho|a\rangle$, and the inner product $\mathrm{Tr}\big((|a\rangle\langle b|)^\dagger\rho\big)$ that the `generator` acts on is $\rho_{ab}$. `to_operator_basis` applies to *H*, *R* and *L* as returned by the entry points, and `equations_of_motion` then gives the equations of the new operators. It works in place, and `filter`, `element`, `rate` and `frequency` are not available afterwards. The cost grows quickly with the size of the system (about 15 s for the Hamiltonian of four spins-1/2).
+
+**The zero-quantum operators of a pair of spins-1/2,** $A_1 = I_xS_x + I_yS_y$, $A_2 = (I_z - S_z)/2$ and $A_3 = I_xS_y - I_yS_x$, where $I$ is the first spin:
+
+   ```python
+   spins = SpinOperators(['1H', '13C'])
+   H = hamiltonian_superoperator(['1H', '13C'], {'Z': [1, 1], 'J': [[0, 1], [0, 0]]}, keep_non_secular=True)
+   H.to_operator_basis(spins, *A_operators_and_symbols(spins))
+   H.visualize(basis_symbols=H.basis_symbols, show_elements=True)
+   equations_of_motion(H)
+   ```
+
+   The equations are those of a vector $\mathbf r = (\langle A_1\rangle, \langle A_2\rangle, \langle A_3\rangle)$ precessing as $\dot{\mathbf r} = \boldsymbol\omega \times \mathbf r$ with $\boldsymbol\omega = (2\pi J, \omega_I - \omega_S, 0)$. The three operators are closed under these coherent interactions, but not under dipolar relaxation, so *R* and *L* need a larger set, such as the complete ket-bra basis.
+
+A set of operators that is not complete has to be closed under the dynamics, and the operators have to be mutually orthogonal. Otherwise `to_operator_basis` raises an error. Any other such set can be given in the same way.
+
+**Note:** the semiclassical equations of motion are written for deviations from thermal equilibrium, which is exact only in the high-field limit. Set `set_relaxation_theory('qm')` to write the coherent equations for the expectation values themselves.
 
 ## The amplitudes G(0)
 
@@ -416,7 +490,7 @@ The derivation of *R* (see the publication) rests on the high-field approximatio
 
 ## API reference
 
-For reference: the Usage walkthrough above tells the whole story of building *H*, *R* and *L*, and covers the handful of names needed for ordinary work. Everything below is the rest of the public namespace — building blocks Rela²x uses internally and exposes because they are useful on their own. `from rela2x import *` brings 84 names into your namespace in total; only names related to spin physics or to the package's main functionality are exposed this way. The internal plumbing behind them (string/index parsing, basis-sorting machinery, the individual relaxation/Hamiltonian term-builders, and similar helpers) remains fully usable, just not part of the flat namespace — reach it via its submodule under `rela2x._core` if you need it. Grouped below by layer, roughly from the top down; full documentation for every one of them lives in the docstrings, under `src/rela2x/_core/`.
+For reference: the Usage walkthrough above tells the whole story of building *H*, *R* and *L*, and covers the handful of names needed for ordinary work. Everything below is the rest of the public namespace — building blocks Rela²x uses internally and exposes because they are useful on their own. `from rela2x import *` brings 88 names into your namespace in total; only names related to spin physics or to the package's main functionality are exposed this way. The internal plumbing behind them (string/index parsing, basis-sorting machinery, the individual relaxation/Hamiltonian term-builders, and similar helpers) remains fully usable, just not part of the flat namespace — reach it via its submodule under `rela2x._core` if you need it. Grouped below by layer, roughly from the top down; full documentation for every one of them lives in the docstrings, under `src/rela2x/_core/`.
 
 ### Entry points
 
@@ -433,7 +507,7 @@ For reference: the Usage walkthrough above tells the whole story of building *H*
 | | |
 | --- | --- |
 | `Operator` | Base class: a matrix representation plus its symbols and functions |
-| `Superoperator` | Adds the basis attributes, `to_observables`, `element`, `filter` and `generator` |
+| `Superoperator` | Adds the basis attributes, `to_observables`, `to_operator_basis`, `element`, `filter`, `generator` and `expectation_value_generator` |
 | `HamiltonianSuperoperator` | *H*: adds `frequency` |
 | `RelaxationSuperoperator` | *R*: adds `rate`, the relaxation counterpart of `frequency`, and the relaxation approximations |
 | `LiouvillianSuperoperator` | *L*: holds `H` and `R`, and keeps `op` in step with them |
@@ -473,6 +547,15 @@ For reference: the Usage walkthrough above tells the whole story of building *H*
 | `T_product_basis_and_symbols(spin_operators, sorting='v1')` | Spherical tensor basis, symbols, norms and indices — sorted |
 | `Cartesian_product_basis_and_symbols(spin_operators)` | The same for the Cartesian basis |
 
+### State and operator bases
+
+| | |
+| --- | --- |
+| `product_states(spin_operators)` | Zeeman product states, their labels and quantum numbers |
+| `coupled_states(spin_operators, coupling=None, sorting='F')` | States $\|F, m_F\rangle$, their labels and quantum numbers |
+| `ket_bra_basis_and_symbols(states, labels)` | The operators $\|a\rangle\langle b\|$ of the states and their symbols |
+| `A_operators_and_symbols(spin_operators)` | The zero-quantum operators of a pair of spins-1/2 |
+
 Basis operator indices, the tuples returned above and described under [Usage](#usage), can be read (spin order, coherence order, ...), converted from strings such as `'110'` or `'1z*2z'`, and filtered — see `Superoperator.filter` and `.element` for the user-facing versions of this machinery.
 
 ### Symbols
@@ -491,7 +574,7 @@ Basis operator indices, the tuples returned above and described under [Usage](#u
 | `theta_symbol(label_1, label_2, l=2)` | Angle between the axes of two interactions |
 | `op_S_symbol(direction, index)`, `op_T_symbol(l, q, index)` | Printed operator symbols |
 | `product_op_S_symbol(...)`, `product_op_T_symbol(...)` | Products thereof |
-| `expectation_value(op_symbol)`, `f_expectation_value_t(op_symbol)` | Observable and time-dependent observable symbols |
+| `expectation_value(op_symbol)`, `f_expectation_value_t(op_symbol)` | Symbols of the expectation value $\langle B\rangle = \mathrm{Tr}(B\rho)$ and its time-dependent form |
 
 ### Spectral densities
 
@@ -523,7 +606,7 @@ The engines behind the entry points, for when you want the raw matrix rather tha
 
 | | |
 | --- | --- |
-| `equations_of_motion(superoperator, expectation_values=True, included_operators=None)` | Build the differential equations for the observables |
+| `equations_of_motion(superoperator, expectation_values=True, included_operators=None)` | Build the differential equations for the expectation values |
 | `equations_of_motion_to_latex(eqs, savename)` | Write them to a LaTeX file |
 
 ### Linear algebra
@@ -532,7 +615,7 @@ The engines behind the entry points, for when you want the raw matrix rather tha
 | --- | --- |
 | `Kronecker_product(*m)` | Symbolic Kronecker product |
 | `commutator(op1, op2)` | Symbolic commutator |
-| `Liouville_bracket(op1, op2)`, `Liouville_norm(op)`, `Liouville_amplitude(op1, op2)` | Hilbert–Schmidt inner product, norm and amplitude |
+| `Liouville_bracket(op1, op2)`, `Liouville_norm(op)`, `Liouville_amplitude(op1, op2)` | Hilbert–Schmidt inner product $\mathrm{Tr}(\mathrm{op1}^\dagger\,\mathrm{op2})$, norm and amplitude |
 | `op_change_of_basis(op, basis)` | Change of basis |
 | `op_decomposition(op, basis, basis_symbols)` | Decompose an operator in a basis set |
 
@@ -540,7 +623,7 @@ The engines behind the entry points, for when you want the raw matrix rather tha
 
 | | |
 | --- | --- |
-| `visualize_operator(op, ...)` | Nonzero-pattern plot of one matrix |
+| `visualize_operator(op, ...)` | Nonzero-pattern plot of one matrix, optionally with its elements |
 | `visualize_many_operators(ops, ...)` | The combined pattern of several, for comparison |
 | `matrix_nonzeros(matrix)` | The underlying 0/1 mask |
 

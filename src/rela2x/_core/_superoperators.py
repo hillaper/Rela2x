@@ -13,6 +13,7 @@ physics object with its own symbols, functions and basis machinery.
 # in pyproject.toml.
 from __future__ import annotations
 
+from collections import defaultdict
 import numpy as np
 import sympy as smp
 import time
@@ -21,11 +22,14 @@ from rela2x._core._basis import (
     S_index_from_string,
     T_index_from_string,
     basis_index_position,
+    basis_operators_from_indices,
     coherence_order_filter,
     spin_order_filter,
     type_filter,
 )
 from rela2x._core._la import Kronecker_product, op_change_of_basis
+from rela2x._core._operators import SpinOperators
+from rela2x._core._product_basis import _nonzero_elements, sparse_add, sparse_matmul
 from rela2x._core._status import status
 from rela2x._core._visualization import visualize_operator
 
@@ -299,6 +303,7 @@ class Operator:
         rows_end: int | None=None,
         basis_symbols: list[smp.Expr] | None=None,
         fontsize: int=8,
+        show_elements: bool=False,
     ) -> None:
         """
         Visualize `self.op`. See `visualize_operator` for more information.
@@ -312,10 +317,12 @@ class Operator:
         basis_symbols : list of sympy.Symbol, optional
             Basis operator symbols, drawn as a legend for the basis states. Default is None.
         fontsize : int, optional
-            Font size for the basis symbol labels. Default is 8.
+            Font size for the basis symbol labels and the matrix elements. Default is 8.
+        show_elements : bool, optional
+            Whether to write the nonzero matrix elements into the figure. Default is False.
         """
         visualize_operator(self.op, rows_start=rows_start, rows_end=rows_end,
-                           basis_symbols=basis_symbols, fontsize=fontsize)
+                           basis_symbols=basis_symbols, fontsize=fontsize, show_elements=show_elements)
 
 
 class Superoperator(Operator):
@@ -379,6 +386,12 @@ class Superoperator(Operator):
         """
         Generator of the equation of motion, defined by ``d/dt v = generator @ v``.
 
+        NOTE: The vector v holds the Liouville-space inner products
+        ``v_k = Tr(B_k^dagger rho)`` of the basis operators B_k with the density
+        operator, the coordinates of rho along the basis. For a Hermitian B_k
+        this is the expectation value ``<B_k> = Tr(B_k rho)``, and in general
+        its complex conjugate, see `expectation_value_generator`.
+
         NOTE: Subclasses whose sign convention differs from that of the
         generator override this property, so that every superoperator carries
         its own convention and the equations of motion can be assembled from
@@ -390,6 +403,29 @@ class Superoperator(Operator):
             Matrix representation of the generator.
         """
         return self.op
+
+    @property
+    def expectation_value_generator(self) -> smp.MatrixBase:
+        """
+        Generator of the equation of motion of the expectation values,
+        ``d/dt <B> = expectation_value_generator @ <B>``, with ``<B_k> = Tr(B_k rho)``.
+
+        NOTE: Since rho is Hermitian, ``<B_k> = Tr(B_k rho)`` is the complex
+        conjugate of the inner product ``Tr(B_k^dagger rho)`` that `generator`
+        acts on, and it follows the complex conjugate of `generator`. The
+        conjugation is made by replacing the imaginary unit with its negative,
+        which assumes that all symbols and functions of the superoperator
+        (frequencies, couplings, spectral densities) are real. The two
+        generators are equal for a basis of Hermitian operators, such as the
+        Cartesian one, and differ for the others, for example the
+        spherical tensor operators with a nonzero projection q.
+
+        Returns
+        -------
+        sympy.Matrix
+            Matrix representation of the generator of the expectation values.
+        """
+        return self.generator.xreplace({smp.I: -smp.I})
 
     # Change of basis for superoperators
     def to_basis(
@@ -441,6 +477,150 @@ class Superoperator(Operator):
 
         # Simplify the superoperator.
         self.op = smp.simplify(rescaled)
+
+    def to_operator_basis(
+        self,
+        spin_operators: SpinOperators,
+        operators: list[smp.MatrixBase],
+        symbols: list[smp.Expr],
+    ) -> None:
+        """
+        Express the superoperator, and thereby its equations of motion, in a
+        given set of operators.
+
+        The Liouville-space inner products of the new operators with the density
+        operator, ``Tr(O^dagger rho)``, are linear combinations of those of the
+        current product basis, and the superoperator is transformed accordingly.
+        The expectation values ``Tr(O rho)`` are their complex conjugates, see
+        `expectation_value_generator`. The operators may be a
+        complete basis, e.g. from `ket_bra_basis_and_symbols`, or a subset that
+        is closed under the dynamics, e.g. from `A_operators_and_symbols`.
+
+        NOTE: Applies to a superoperator in a product operator basis that is
+        normalised to observables, as returned by the entry points such as
+        `hamiltonian_superoperator`. This differs from `to_basis`, which starts
+        from the Zeeman-basis representation.
+
+        NOTE: In-place and irreversible. The new operators have no basis
+        operator indices, so that `filter`, `element`, `rate` and `frequency`
+        are not available afterwards, and `to_observables` must not be called
+        on the result, because the matrix is already in the normalisation of the new operators.
+
+        Parameters
+        ----------
+        spin_operators : SpinOperators
+            Spin system of the superoperator.
+        operators : list of sympy.Matrix
+            Mutually orthogonal operators in the Zeeman product basis.
+        symbols : list of sympy.Expr
+            Symbols of the operators.
+
+        Raises
+        ------
+        ValueError
+            If the superoperator is no longer in a product operator basis, if
+            the operators are not mutually orthogonal or not contained in the
+            basis, or if the set is not closed under the dynamics.
+        """
+        if self.basis_indices is None:
+            raise ValueError("The superoperator has to be in a product operator basis.")
+
+        # Record the start time for status reporting.
+        time_start = time.time()
+        status('Changing to the operator basis...')
+
+        new = [_nonzero_elements(op) for op in operators]
+        old = [_nonzero_elements(op) for op in basis_operators_from_indices(spin_operators, self.basis_indices)]
+
+        # Collect the product basis operators that are nonzero at each matrix position.
+        old_at_position = {}
+        for i, elements in enumerate(old):
+            for position, value in elements.items():
+                old_at_position.setdefault(position, []).append((i, value))
+
+        # Check the orthogonality of the new operators and collect their squared norms.
+        norms_squared = []
+        for k, elements_k in enumerate(new):
+            for l, elements_l in enumerate(new[:k+1]):
+                bracket = sum((smp.conjugate(value)*elements_l[position]
+                               for position, value in elements_k.items() if position in elements_l), smp.S.Zero)
+                bracket = smp.expand(bracket)
+                if l == k:
+                    norms_squared.append(bracket)
+                elif smp.simplify(bracket) != 0:
+                    raise ValueError(f"The operators {l} and {k} are not orthogonal.")
+
+        # Build the maps between the two sets of expectation values, stored as columns.
+        to_new = {}
+        from_new = {}
+        for k, elements in enumerate(new):
+            overlaps = {}
+            for position, value in elements.items():
+                for i, value_old in old_at_position.get(position, []):
+                    overlaps[i] = overlaps.get(i, 0) + smp.conjugate(value_old)*value
+            overlaps = {i: smp.expand(overlap) for i, overlap in overlaps.items()}
+
+            # A filtered basis may not contain every operator needed.
+            inside = sum((smp.conjugate(overlap)*overlap / self.basis_norms[i]**2
+                          for i, overlap in overlaps.items()), smp.S.Zero)
+            if smp.simplify(inside - norms_squared[k]) != 0:
+                raise ValueError(f"The operator {k} is not contained in the basis of the superoperator.")
+
+            for i, overlap in overlaps.items():
+                if overlap != 0:
+                    to_new.setdefault(i, {})[k] = smp.conjugate(overlap) / self.basis_norms[i]**2
+                    from_new.setdefault(k, {})[i] = overlap / norms_squared[k]
+
+        # Split the superoperator into numerical matrices, one for every symbolic factor.
+        # NOTE: This keeps the arithmetic of the transformation numerical, which is much faster.
+        parts = {}
+        for (i, j), value in _nonzero_elements(self.op).items():
+            for term in smp.Add.make_args(smp.expand(value)):
+                dependencies = term.free_symbols | term.atoms(smp.Function)
+                if dependencies:
+                    number, factor = term.as_independent(*dependencies, as_Add=False)
+                else:
+                    number, factor = term, smp.S.One
+                column = parts.setdefault(factor, {}).setdefault(j, {})
+                column[i] = column.get(i, 0) + number
+
+        # Transform every part and test whether the new expectation values evolve among themselves.
+        # NOTE: A complete set is always closed.
+        incomplete = len(operators) < len(self.basis_indices)
+        elements = defaultdict(list)
+        leftovers = defaultdict(list)
+        for factor, part in parts.items():
+            rows = sparse_matmul(to_new, part)
+            transformed = sparse_matmul(rows, from_new)
+            collected = [(elements, transformed)]
+            if incomplete:
+                collected.append((leftovers, sparse_add(rows, sparse_matmul(transformed, to_new), -1)))
+            for target, matrix in collected:
+                for column, values in matrix.items():
+                    for row, value in values.items():
+                        target[row, column].extend(factor*term
+                                                   for term in smp.Add.make_args(smp.expand_mul(value)))
+
+        # A nonzero residual means that further operators take part in the dynamics.
+        residual = (smp.Add(*terms) for terms in leftovers.values())
+        if any(value != 0 and smp.simplify(value) != 0 for value in residual):
+            raise ValueError("The set of operators is not closed under the dynamics. "
+                             "Add the missing operators or use a complete basis.")
+
+        # Assemble the matrix.
+        self.op = smp.zeros(len(operators), len(operators))
+        for (row, column), terms in elements.items():
+            self.op[row, column] = smp.Add(*terms)
+
+        self.basis_symbols = list(symbols)
+        self.basis_norms = [smp.sqrt(norm_squared) for norm_squared in norms_squared]
+        self.basis_indices = None
+
+        # Update symbols_in and functions_in to reflect the change of basis.
+        self.symbols_in = self.get_symbols()
+        self.functions_in = self.get_functions()
+
+        status(f'Operator basis changed in {time.time() - time_start:.2f} seconds.\n')
 
     def element(
         self,

@@ -11,9 +11,12 @@ so that the analysis and approximation tools of each remain available.
 # in pyproject.toml.
 from __future__ import annotations
 
+import copy
+
 import sympy as smp
 
 from rela2x._core._hamiltonian import HamiltonianSuperoperator
+from rela2x._core._operators import SpinOperators
 from rela2x._core._relaxation import RelaxationSuperoperator
 from rela2x._core._superoperators import Superoperator
 
@@ -86,7 +89,7 @@ class LiouvillianSuperoperator(Superoperator):
         """
         self.H = H
         self.R = R
-        Superoperator.__init__(self, -smp.I * H.op - R.op,
+        Superoperator.__init__(self, H.generator - R.op,
                                R.basis_symbols, R.basis_norms, R.basis_indices)
 
     def _recombine(self) -> None:
@@ -96,7 +99,7 @@ class LiouvillianSuperoperator(Superoperator):
         NOTE: Called after every operation that acts on `self.H` or `self.R`,
         so that the combination always reflects the parts it was built from.
         """
-        self.op = -smp.I * self.H.op - self.R.op
+        self.op = self.H.generator - self.R.op
 
         # Take the basis attributes from the relaxation part, which the filtering updates.
         self.basis_symbols = self.R.basis_symbols
@@ -137,6 +140,36 @@ class LiouvillianSuperoperator(Superoperator):
         """
         self.H.to_observables()
         self.R.to_observables()
+        self._recombine()
+
+    def to_operator_basis(
+        self,
+        spin_operators: SpinOperators,
+        operators: list[smp.MatrixBase],
+        symbols: list[smp.Expr],
+    ) -> None:
+        """
+        Express both parts of the Liouvillian in a given set of operators.
+
+        See `Superoperator.to_operator_basis` for more information.
+
+        Parameters
+        ----------
+        spin_operators : SpinOperators
+            Spin system of the Liouvillian.
+        operators : list of sympy.Matrix
+            Mutually orthogonal operators in the Zeeman product basis.
+        symbols : list of sympy.Expr
+            Symbols of the operators.
+        """
+
+        # Transform copies, so that the parts stay unchanged if either of them fails.
+        H = copy.copy(self.H)
+        R = copy.copy(self.R)
+        H.to_operator_basis(spin_operators, operators, symbols)
+        R.to_operator_basis(spin_operators, operators, symbols)
+        self.H = H
+        self.R = R
         self._recombine()
 
     def substitute(

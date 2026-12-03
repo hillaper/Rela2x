@@ -123,7 +123,12 @@ def product_op_T_symbol(
 
 def expectation_value(op_symbol: smp.Expr) -> smp.Symbol:
     """
-    Build the symbolic expectation value of an operator.
+    Build the symbolic expectation value of an operator, ``<B> = Tr(B rho)``.
+
+    NOTE: This is not the Liouville-space inner product ``Tr(B^dagger rho)``
+    that the superoperators act on. The two are equal for a Hermitian B only,
+    and complex conjugates of each other in general, see
+    `Superoperator.expectation_value_generator`.
 
     Parameters
     ----------
@@ -147,6 +152,8 @@ def expectation_value(op_symbol: smp.Expr) -> smp.Symbol:
 def f_expectation_value_t(op_symbol: smp.Expr) -> smp.Function:
     """
     Build the symbolic, time-dependent expectation value of an operator.
+
+    See `expectation_value` for the definition.
 
     Parameters
     ----------
