@@ -380,14 +380,14 @@ The usage of Rela²x is summarized below. Specifics, such as variable names, can
 
 The product operator bases suit high field. When the couplings between the spins are as large as, or larger than, the Zeeman interactions, states and operators of the total angular momentum are more natural. The coherent part is then built with `keep_non_secular=True`, which keeps every term of the Hamiltonian.
 
-**Product states** $|m_1, \dots, m_N\rangle$, in the order of the matrices, with the first spin running slowest:
+**Zeeman states** $|m_1, \dots, m_N\rangle$, in the order of the matrices, with the first spin running slowest:
 
    ```python
    spins = SpinOperators(['1H', '13C'])
-   states_Z, labels_Z, quantum_numbers_Z = product_states(spins)
+   states_Z, labels_Z, quantum_numbers_Z = zeeman_states(spins)
    ```
 
-   The states of a spin-1/2 are labelled $\alpha$ and $\beta$, those of other spins by $m$.
+   The states are labelled by their signed projection quantum numbers, for example $|{+\tfrac12}, {-\tfrac12}\rangle$ for a pair of spins-1/2, with fractions written as proper fractions. With `spin_half_symbols=True` the states of a spin-1/2 are labelled $\alpha$ and $\beta$ instead, those of other spins still by $m$.
 
 **Coupled states** $|F, m_F\rangle$, with the Condon–Shortley phases:
 
@@ -399,7 +399,7 @@ The product operator bases suit high field. When the couplings between the spins
    V = smp.Matrix.hstack(*states)
    ```
 
-   `coupling` gives the order of the coupling as nested pairs of spin indices, starting from zero. Above, the two protons are coupled first and the result with carbon. By default the spins are coupled one after another. The states are ordered by descending $F$, then descending $m_F$, or with `sorting='m_F'` by descending $m_F$, then descending $F$. For a pair of spins-1/2 they are labelled as the triplet states $T_{+1}$, $T_0$, $T_{-1}$ and the singlet $S_0$. `V` is a *SymPy* matrix, and an operator `A` in the new basis is `V.H*A*V`.
+   `coupling` gives the order of the coupling as nested pairs of spin indices, starting from zero. Above, the two protons are coupled first and the result with carbon. By default the spins are coupled one after another. The states are ordered by descending $F$, then descending $m_F$, or with `sorting='m_F'` by descending $m_F$, then descending $F$. The labels read $F, m_F$. The angular momenta of the coupled parts precede them, separated by a semicolon, only for values of $F$ that occur more than once, as for three spins-1/2, where they tell the two $F = \tfrac12$ multiplets apart. With `spin_half_symbols=True` a single spin-1/2 is labelled $\alpha$ and $\beta$ and a pair of spins-1/2 as the triplet states $T_{+1}$, $T_0$, $T_{-1}$ and the singlet $S_0$. `V` is a *SymPy* matrix, and an operator `A` in the new basis is `V.H*A*V`.
 
 **Figures of matrices between states** label the rows as bras and the columns as kets, so that each element reads $\langle a|M|b\rangle$. The two sets of states may differ, as for the change of basis `V`:
 
@@ -407,7 +407,7 @@ The product operator bases suit high field. When the couplings between the spins
    import sympy as smp
 
    spins = SpinOperators(['1H', '13C'])
-   _, labels_Z, _ = product_states(spins)
+   _, labels_Z, _ = zeeman_states(spins)
    states, labels, _ = coupled_states(spins)
    V = smp.Matrix.hstack(*states)
    H = op_H(spins, {'J': [[0, 1], [0, 0]]}, keep_non_secular=True)
@@ -433,7 +433,7 @@ The product operator bases suit high field. When the couplings between the spins
    ```python
    spins = SpinOperators(['1H', '13C'])
    H = hamiltonian_superoperator(['1H', '13C'], {'Z': [1, 1], 'J': [[0, 1], [0, 0]]}, keep_non_secular=True)
-   H.to_operator_basis(spins, *A_operators_and_symbols(spins))
+   H.to_operator_basis(spins, *zero_quantum_operators_and_symbols(spins))
    H.visualize(basis_symbols=H.basis_symbols, show_elements=True)
    equations_of_motion(H)
    ```
@@ -551,10 +551,10 @@ For reference: the Usage walkthrough above tells the whole story of building *H*
 
 | | |
 | --- | --- |
-| `product_states(spin_operators)` | Zeeman product states, their labels and quantum numbers |
-| `coupled_states(spin_operators, coupling=None, sorting='F')` | States $\|F, m_F\rangle$, their labels and quantum numbers |
+| `zeeman_states(spin_operators, spin_half_symbols=False)` | Zeeman states, their labels and quantum numbers |
+| `coupled_states(spin_operators, coupling=None, sorting='F', spin_half_symbols=False)` | States $\|F, m_F\rangle$, their labels and quantum numbers |
 | `ket_bra_basis_and_symbols(states, labels)` | The operators $\|a\rangle\langle b\|$ of the states and their symbols |
-| `A_operators_and_symbols(spin_operators)` | The zero-quantum operators of a pair of spins-1/2 |
+| `zero_quantum_operators_and_symbols(spin_operators)` | The zero-quantum operators of a pair of spins-1/2 |
 
 Basis operator indices, the tuples returned above and described under [Usage](#usage), can be read (spin order, coherence order, ...), converted from strings such as `'110'` or `'1z*2z'`, and filtered — see `Superoperator.filter` and `.element` for the user-facing versions of this machinery.
 
@@ -633,7 +633,7 @@ The engines behind the entry points, for when you want the raw matrix rather tha
 
 ## Examples
 
-Nine example notebooks that showcase the usage of Rela²x are included in the repository. `rela2x_example5_coherent_interactions.ipynb` and `rela2x_example6_liouvillian.ipynb` cover the coherent interactions and the Liouvillian introduced in 0.0.3: the Hamiltonian superoperator on its own, and combined with the relaxation superoperator into the full dynamics. `rela2x_example7_residual_couplings.ipynb` covers the residual dipolar and quadrupolar couplings introduced in 0.0.4, alongside the relaxation they are the coherent counterparts of. `rela2x_example8_relaxation_rates.ipynb` derives relaxation rates in terms of the interaction parameters with `substitute_G0`, introduced in 0.0.5.
+Ten example notebooks that showcase the usage of Rela²x are included in the repository. `rela2x_example5_coherent_interactions.ipynb` and `rela2x_example6_liouvillian.ipynb` cover the coherent interactions and the Liouvillian introduced in 0.0.3: the Hamiltonian superoperator on its own, and combined with the relaxation superoperator into the full dynamics. `rela2x_example7_residual_couplings.ipynb` covers the residual dipolar and quadrupolar couplings introduced in 0.0.4, alongside the relaxation they are the coherent counterparts of. `rela2x_example8_relaxation_rates.ipynb` derives relaxation rates in terms of the interaction parameters with `substitute_G0`, introduced in 0.0.5. `rela2x_example9_expectation_values.ipynb` explains the difference between the Liouville-space inner products and the expectation values, and the `equations_of_motion` built for the latter (0.0.6).
 
 ## Warnings
 

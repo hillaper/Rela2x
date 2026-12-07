@@ -218,12 +218,25 @@ def _plot_nonzero_pattern(
 
     plt.tight_layout()
 
+    # Lay the figure out again after the resizing for the elements, with the final sizes of the tick labels
+    if elements is not None:
+        ax.figure.canvas.draw()
+        plt.tight_layout()
+
     # Turn the kets upright if neighbouring ones overlap
     if ket_labels is not None:
         ax.figure.canvas.draw()
         extents = [label.get_window_extent() for label in ax.get_xticklabels()]
         if any(first.x1 > second.x0 for first, second in zip(extents, extents[1:])):
             ax.tick_params(axis='x', labelrotation=90)
+
+            # Shrink the kets that are still wider than a cell, as with fractions
+            ax.figure.canvas.draw()
+            cell_width = abs(ax.transData.transform((1, 0))[0] - ax.transData.transform((0, 0))[0])
+            widest = max(label.get_window_extent().width for label in ax.get_xticklabels())
+            if widest > 0.95*cell_width:
+                for label in ax.get_xticklabels():
+                    label.set_fontsize(label.get_fontsize()*0.95*cell_width/widest)
 
             # Make the figure taller by the upright labels, so that they are not cut off
             ax.figure.canvas.draw()
@@ -267,7 +280,7 @@ def visualize_operator(
         small matrices with short expressions, and the figure grows with both.
         Default is False.
     bra_labels : list of str, optional
-        Labels of the states of the rows, e.g. from `product_states` or
+        Labels of the states of the rows, e.g. from `zeeman_states` or
         `coupled_states`, drawn as bras in place of the row labels above.
         Default is None.
     ket_labels : list of str, optional

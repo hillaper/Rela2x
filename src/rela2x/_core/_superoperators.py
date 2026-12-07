@@ -494,7 +494,7 @@ class Superoperator(Operator):
         The expectation values ``Tr(O rho)`` are their complex conjugates, see
         `expectation_value_generator`. The operators may be a
         complete basis, e.g. from `ket_bra_basis_and_symbols`, or a subset that
-        is closed under the dynamics, e.g. from `A_operators_and_symbols`.
+        is closed under the dynamics, e.g. from `zero_quantum_operators_and_symbols`.
 
         NOTE: Applies to a superoperator in a product operator basis that is
         normalised to observables, as returned by the entry points such as

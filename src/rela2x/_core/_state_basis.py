@@ -1,7 +1,7 @@
 """
 Bases of coupled angular momentum states and the operator bases built from them.
 
-The module builds the Zeeman product states of a spin system and couples its
+The module builds the Zeeman states of a spin system and couples its
 spins into states of the total angular momentum, and provides the ket-bra
 operators of such states together with the zero-quantum operators of a spin-1/2
 pair. Superoperators and equations of
@@ -40,6 +40,28 @@ def _spins_in_coupling(coupling: int | tuple) -> list[int]:
         return [coupling]
 
     return [spin for part in coupling for spin in _spins_in_coupling(part)]
+
+
+def _quantum_number_label(value: smp.Rational, signed: bool=False) -> str:
+    """
+    Write a quantum number as a LaTeX label, with fractions as proper fractions.
+
+    Parameters
+    ----------
+    value : sympy.Rational
+        Quantum number, e.g. 1/2.
+    signed : bool, optional
+        Whether positive values are written with a plus sign. Default is False.
+
+    Returns
+    -------
+    str
+        The quantum number, e.g. ``'{+}\\frac{1}{2}'``, ``'{-}1'`` or ``'0'``.
+    """
+    # The braces make the sign unary, so that no space is inserted after a bracket or a comma.
+    sign = '{-}' if value < 0 else '{+}' if signed and value > 0 else ''
+
+    return sign + smp.latex(abs(value))
 
 
 def _couple_multiplets(
@@ -112,18 +134,25 @@ def _couple_multiplets(
     return multiplets
 
 
-def product_states(spin_operators: SpinOperators) -> tuple[list[smp.Matrix], list[str], list[tuple]]:
+def zeeman_states(
+    spin_operators: SpinOperators,
+    spin_half_symbols: bool=False,
+) -> tuple[list[smp.Matrix], list[str], list[tuple]]:
     """
-    Build the Zeeman product states, ``|m_1, ..., m_N>``, of a spin system.
+    Build the Zeeman states, ``|m_1, ..., m_N>``, of a spin system.
 
     The states are in the order of the matrix representations, with the first
-    spin running slowest and m descending. The states of a spin-1/2 with
-    m = +1/2 and m = -1/2 are labelled alpha and beta, those of other spins by m.
+    spin running slowest and m descending. By default they are labelled by the
+    signed projection quantum numbers, e.g. ``+1/2, -1/2``.
 
     Parameters
     ----------
     spin_operators : SpinOperators
         Spin system for which to build the states.
+    spin_half_symbols : bool, optional
+        Whether to label the states of a spin-1/2 with m = +1/2 and m = -1/2 as
+        alpha and beta, which is the usual notation for spins-1/2 only. The
+        states of other spins are still labelled by m. Default is False.
 
     Returns
     -------
@@ -140,11 +169,12 @@ def product_states(spin_operators: SpinOperators) -> tuple[list[smp.Matrix], lis
     quantum_numbers = list(itertools.product(*[[S - k for k in range(int(2*S) + 1)] for S in spins]))
     states = [smp.eye(spin_operators.N_states).col(position) for position in range(spin_operators.N_states)]
 
-    # The labels need separators unless every spin is a spin-1/2.
+    # The symbols alpha and beta are written without separators for a system of spins-1/2 only.
     half = smp.Rational(1, 2)
-    separator = '' if all(S == half for S in spins) else ', '
-    greek = {half: r'\alpha', -half: r'\beta'}
-    labels = [separator.join(greek[m] if S == half else str(m) for S, m in zip(spins, projections))
+    symbols = {half: r'\alpha', -half: r'\beta'}
+    separator = '' if spin_half_symbols and all(S == half for S in spins) else ', '
+    labels = [separator.join(symbols[m] if spin_half_symbols and S == half else _quantum_number_label(m, signed=True)
+                             for S, m in zip(spins, projections))
               for projections in quantum_numbers]
 
     return states, labels, quantum_numbers
@@ -154,6 +184,7 @@ def coupled_states(
     spin_operators: SpinOperators,
     coupling: int | tuple | None=None,
     sorting: str='F',
+    spin_half_symbols: bool=False,
 ) -> tuple[list[smp.Matrix], list[str], list[tuple]]:
     """
     Build the states of the total angular momentum, ``|F, m_F>``, of a spin system.
@@ -179,14 +210,21 @@ def coupled_states(
         m_F, then descending F, which gives T_{+1}, T_0, S_0, T_{-1}. In both,
         remaining ties are ordered by descending intermediate angular momenta.
         Default is ``'F'``.
+    spin_half_symbols : bool, optional
+        Whether to use the symbols of spins-1/2, which is the usual notation for
+        these only: alpha and beta for a single spin-1/2, and T_{+1}, T_0, T_{-1}
+        and S_0 for a pair of spins-1/2. Other systems are not affected.
+        Default is False.
 
     Returns
     -------
     states : list of sympy.Matrix
         Column vectors of the states in the Zeeman product basis.
     labels : list of str
-        LaTeX labels of the states, for use inside a ket. The intermediate
-        angular momenta, if any, precede a semicolon.
+        LaTeX labels of the states, for use inside a ket. By default they read
+        ``F, m_F``. The intermediate angular momenta of the coupled parts precede
+        a semicolon, but only for the values of F that occur in more than one
+        multiplet, where they are needed to tell the states apart.
     quantum_numbers : list of tuple
         One entry ``(F, m_F, intermediates)`` per state.
 
@@ -223,9 +261,17 @@ def coupled_states(
     else:
         entries.sort(key=lambda entry: (entry[0][1], entry[0][0], entry[0][2]), reverse=True)
 
-    # A pair of spins-1/2 has the conventional triplet and singlet labels.
-    pair_labels = {(1, 1): 'T_{+1}', (1, 0): 'T_{0}', (0, 0): 'S_{0}', (1, -1): 'T_{-1}'}
-    is_pair = spins == [smp.Rational(1, 2), smp.Rational(1, 2)]
+    # Symbols for the spins-1/2 are optional, because the general case is not restricted to them.
+    half = smp.Rational(1, 2)
+    pair_symbols = {(1, 1): 'T_{+1}', (1, 0): 'T_{0}', (0, 0): 'S_{0}', (1, -1): 'T_{-1}'}
+    single_symbols = {(half, half): r'\alpha', (half, -half): r'\beta'}
+    is_pair = spins == [half, half]
+    is_single = spins == [half]
+
+    # The intermediate angular momenta are needed only where several multiplets share F.
+    multiplets_per_F = {}
+    for (F, m, intermediates), _ in entries:
+        multiplets_per_F.setdefault(F, set()).add(intermediates)
 
     states = []
     labels = []
@@ -242,12 +288,14 @@ def coupled_states(
         states.append(state)
 
         # Write the label of the state.
-        if is_pair:
-            label = pair_labels[(F, m)]
+        if spin_half_symbols and is_pair:
+            label = pair_symbols[(F, m)]
+        elif spin_half_symbols and is_single:
+            label = single_symbols[(F, m)]
         else:
-            label = f'{F}, {m}'
-            if intermediates:
-                label = ', '.join(str(value) for value in intermediates) + '; ' + label
+            label = f'{_quantum_number_label(F)}, {_quantum_number_label(m, signed=True)}'
+            if len(multiplets_per_F[F]) > 1:
+                label = ', '.join(_quantum_number_label(value) for value in intermediates) + '; ' + label
         labels.append(label)
         quantum_numbers.append((F, m, intermediates))
 
@@ -286,7 +334,7 @@ def ket_bra_basis_and_symbols(
     return operators, symbols
 
 
-def A_operators_and_symbols(spin_operators: SpinOperators) -> tuple[list[smp.Matrix], list[smp.Expr]]:
+def zero_quantum_operators_and_symbols(spin_operators: SpinOperators) -> tuple[list[smp.Matrix], list[smp.Expr]]:
     """
     Build the zero-quantum operators of a pair of spins-1/2, I and S, together
     with their symbols.

@@ -88,10 +88,10 @@ from rela2x._core._basis import (
     T_product_basis_and_symbols,
 )
 from rela2x._core._state_basis import (
-    product_states,
+    zeeman_states,
     coupled_states,
     ket_bra_basis_and_symbols,
-    A_operators_and_symbols,
+    zero_quantum_operators_and_symbols,
 )
 from rela2x._core._visualization import (
     matrix_nonzeros,
@@ -188,10 +188,10 @@ __all__ = [
     "sop_D",
     "Cartesian_product_basis_and_symbols",
     "T_product_basis_and_symbols",
-    "product_states",
+    "zeeman_states",
     "coupled_states",
     "ket_bra_basis_and_symbols",
-    "A_operators_and_symbols",
+    "zero_quantum_operators_and_symbols",
     "Operator",
     "Superoperator",
     "matrix_nonzeros",
