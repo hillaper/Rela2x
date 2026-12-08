@@ -1011,6 +1011,26 @@ class RelaxationSuperoperator(Superoperator):
         """
         return self.element(spin_index_op_index_1, spin_index_op_index_2)
 
+    def to_fast_motion_limit(self) -> None:
+        """
+        Take every spectral density function J(w) at zero frequency, J(0), without
+        choosing a motional model.
+
+        NOTE: An assumption about the molecular motion, not about the magnetic
+        field: ``|w| * tau_c << 1`` for every transition frequency w of the static
+        Hamiltonian H_0, on top of the conditions of the Redfield theory itself.
+        Zero to ultralow field does not guarantee it, because slow processes such
+        as chemical exchange, translational diffusion or surface dynamics can have
+        correlation times for which it fails.
+
+        NOTE: Only the arguments are replaced. Whether the secular approximation
+        is made was decided when the superoperator was built. If every term was
+        kept, the semiclassical result is
+        ``R = (1/2) sum J(0) [T^dagger, [T, .]]``, which does not depend on H_0.
+        """
+        J_w_functions = [function for function in self.functions_in if str(function.func).startswith('J^')]
+        self._replace({function: function.func(0) for function in J_w_functions})
+
     def to_isotropic_rotational_diffusion(
         self,
         fast_motion_limit: bool=False,

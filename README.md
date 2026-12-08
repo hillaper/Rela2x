@@ -19,7 +19,7 @@ Nowadays, Rela²x also includes the coherent part — the Hamiltonian superopera
 
 Around these come the tools to work with them: spherical tensor and Cartesian product operator bases with sorting and filtering, approximations and simplifications, matrix-element lookup, visualization, and automatic construction of the equations of motion, exportable as LaTeX for publications, etc. 
 
-Everything rests on one physical assumption, the **high-field limit**, and it is applied consistently to the coherent and incoherent parts alike (see [The high-field approximation](#the-high-field-approximation)). The zero- to low-field regime is only partly supported: with `keep_non_secular=True` the coherent part keeps every term and can be expressed in coupled state bases (see [State and operator bases](#state-and-operator-bases)), whereas relaxation theory there is not yet supported.
+Everything rests on one physical assumption, the **high-field limit**, and it is applied consistently to the coherent and incoherent parts alike (see [The high-field approximation](#the-high-field-approximation)). At zero to ultralow field, `field='zulf'` keeps every term, and the results can be expressed in coupled state and operator bases (see [State and operator bases](#state-and-operator-bases)). Relaxation there is supported in the fast-motion limit only, which the field does not imply (see [Relaxation at zero to ultralow field](#relaxation-at-zero-to-ultralow-field)).
 
 Rela²x is designed to be user-friendly, requiring only a basic knowledge of Python. Additional experience with the *SymPy* library can be helpful because it is the main library used by Rela²x.
 
@@ -244,7 +244,7 @@ The usage of Rela²x is summarized below. Specifics, such as variable names, can
 
    The `hamiltonian_superoperator` function takes as input the `spin_system` and `coh_intrs` variables as defined above, information about which product operator basis to use, and optionally about how to sort the basis via `sorting`. It is useful to represent *H* in a basis where it achieves a block-diagonal form. A good basis for this purpose is the direct product basis of spherical tensor operators, provided via `basis='T'`. For a system of spin-1/2 nuclei, the Cartesian product operator basis can also be used by choosing `basis='C'`.
 
-   Three options are available for `sorting` (currently only supported for the spherical tensor basis): `'v1'`, `'v2'`, or `None` (for details, see the documentation in `_core/_basis.py`). `keep_non_secular` allows keeping non-secular terms, exactly as above.
+   Three options are available for `sorting` (currently only supported for the spherical tensor basis): `'v1'`, `'v2'`, or `None` (for details, see the documentation in `_core/_basis.py`). `keep_non_secular` allows keeping non-secular terms, exactly as above. `field='zulf'` keeps them too (see [Relaxation at zero to ultralow field](#relaxation-at-zero-to-ultralow-field)), and the default is `field='high'`.
 
    The function returns a `HamiltonianSuperoperator` object.
 
@@ -312,10 +312,11 @@ The usage of Rela²x is summarized below. Specifics, such as variable names, can
 **Compute the matrix representation of *R*, convert it to the product operator basis, and create a `RelaxationSuperoperator` object:**
 
    ```python
-   R = relaxation_superoperator(spin_system, incoh_intrs, basis='T', sorting='v1', keep_non_secular=False)
+   R = relaxation_superoperator(spin_system, incoh_intrs, basis='T', sorting='v1', keep_non_secular=False,
+                                field='high', fast_motion_limit=False)
    ```
 
-   Takes the same `basis`, `sorting` and `keep_non_secular` arguments as `hamiltonian_superoperator` above, with the same meaning.
+   Takes the same `basis`, `sorting`, `keep_non_secular` and `field` arguments as `hamiltonian_superoperator` above, with the same meaning. `fast_motion_limit=True` takes every spectral density at zero frequency, and `field='zulf'` requires it.
 
    Note that the non-unit norms of observables are taken into account in the relaxation rates, i.e., the matrix elements. The rates directly correspond to observables.
 
@@ -327,6 +328,8 @@ The usage of Rela²x is summarized below. Specifics, such as variable names, can
 
    - `to_isotropic_rotational_diffusion(fast_motion_limit=False, slow_motion_limit=False)` applies the isotropic rotational diffusion model with the fast-motion or slow-motion limit approximation if desired.
 
+   - `to_fast_motion_limit()` replaces every $J(\omega)$ by $J(0)$ without choosing a motional model. It is an assumption about the molecular motion (see [Relaxation at zero to ultralow field](#relaxation-at-zero-to-ultralow-field)).
+
    - `substitute_G0(tensors=None)` substitutes the amplitudes $G(0)$ that the model above introduces with their expressions in terms of the interaction parameters (see [The amplitudes G(0)](#the-amplitudes-g0)).
 
    - `neglect_cross_correlated_terms(mechanism1=None, mechanism2=None)` neglects cross-correlated contributions in *R* between two mechanisms. The arguments `mechanism1` and `mechanism2` must correspond to the names chosen for `mechanism_name`s in `incoh_intrs`. If `mechanism2` is not provided, `mechanism1` is used, and if neither is provided, all cross-correlated contributions are neglected. Apply it before `substitute_G0`.
@@ -336,7 +339,8 @@ The usage of Rela²x is summarized below. Specifics, such as variable names, can
 **Combine *H* and *R* into the Liouvillian *L*, the generator of the full equation of motion** (note that *H* and *R* need not be computed first; `liouvillian_superoperator` can build both parts from the dictionaries directly):
 
    ```python
-   L = liouvillian_superoperator(spin_system, coh_intrs, incoh_intrs, basis='T', sorting='v1', keep_non_secular=False)
+   L = liouvillian_superoperator(spin_system, coh_intrs, incoh_intrs, basis='T', sorting='v1', keep_non_secular=False,
+                                 field='high', fast_motion_limit=False)
    ```
 
    `liouvillian_superoperator` takes the coherent dictionary first, then the incoherent one, builds both parts against a **single shared basis**, and returns a `LiouvillianSuperoperator` object with
@@ -350,7 +354,7 @@ The usage of Rela²x is summarized below. Specifics, such as variable names, can
    display(L.element('110'))
    ```
 
-   The relaxation-only operations (`to_isotropic_rotational_diffusion`, `substitute_G0`, `neglect_cross_correlated_terms`, `neglect_cross_relaxation`) are available directly on the `LiouvillianSuperoperator` and act on its relaxation part, leaving the coherent terms untouched; `to_basis`, `to_observables`, `substitute` and `filter` act on both parts. In every case the combination is rebuilt from the parts, so `L.op` and `L.H`/`L.R` can never disagree.
+   The relaxation-only operations (`to_fast_motion_limit`, `to_isotropic_rotational_diffusion`, `substitute_G0`, `neglect_cross_correlated_terms`, `neglect_cross_relaxation`) are available directly on the `LiouvillianSuperoperator` and act on its relaxation part, leaving the coherent terms untouched; `to_basis`, `to_observables`, `substitute` and `filter` act on both parts. In every case the combination is rebuilt from the parts, so `L.op` and `L.H`/`L.R` can never disagree.
 
    Combining the parts after the normalization to observables is exact, because that rescaling is a diagonal similarity transform and therefore distributes over the sum.
 
@@ -378,7 +382,7 @@ The usage of Rela²x is summarized below. Specifics, such as variable names, can
 
 ## State and operator bases
 
-The product operator bases suit high field. When the couplings between the spins are as large as, or larger than, the Zeeman interactions, states and operators of the total angular momentum are more natural. The coherent part is then built with `keep_non_secular=True`, which keeps every term of the Hamiltonian.
+The product operator bases suit high field. When the couplings between the spins are as large as, or larger than, the Zeeman interactions, states and operators of the total angular momentum are more natural. The superoperators are then built with `field='zulf'`, and the Hamiltonian matrix of `op_H` with `keep_non_secular=True`, which keep every term.
 
 **Zeeman states** $|m_1, \dots, m_N\rangle$, in the order of the matrices, with the first spin running slowest:
 
@@ -439,6 +443,20 @@ The product operator bases suit high field. When the couplings between the spins
    ```
 
    The equations are those of a vector $\mathbf r = (\langle A_1\rangle, \langle A_2\rangle, \langle A_3\rangle)$ precessing as $\dot{\mathbf r} = \boldsymbol\omega \times \mathbf r$ with $\boldsymbol\omega = (2\pi J, \omega_I - \omega_S, 0)$. The three operators are closed under these coherent interactions, but not under dipolar relaxation, so *R* and *L* need a larger set, such as the complete ket-bra basis.
+
+**Spherical tensor operators between the multiplets** of the total angular momentum,
+$\hat T_{K,Q}(a, b) = \sum (-1)^{F_b - m_b} \langle F_a m_a, F_b\, {-m_b} | K Q\rangle\, |a\, m_a\rangle\langle b\, m_b|$:
+
+   ```python
+   spins = SpinOperators(['1H', '13C'])
+   R = relaxation_superoperator(['1H', '13C'], {'DD': ('2', [[0, 1], [0, 0]], [2])},
+                                field='zulf', fast_motion_limit=True)
+   operators, symbols, quantum_numbers = multiplet_tensor_operators_and_symbols(spins, spin_half_symbols=True)
+   R.to_operator_basis(spins, operators, symbols)
+   R.visualize(basis_symbols=R.basis_symbols)
+   ```
+
+   Here $a$ and $b$ are multiplets of `coupled_states`, with the same `coupling` argument, and each entry of `quantum_numbers` holds $K$, $Q$, $a$ and $b$. The operators are a complete orthonormal basis. In an isotropic liquid at zero field, *R* couples only operators with equal $K$ and $Q$. The operators are eigenoperators of the J-coupling Hamiltonian only if the coupled states are its eigenstates, which holds for a pair, and for an XA$_n$ system when the equivalent A spins are coupled first.
 
 A set of operators that is not complete has to be closed under the dynamics, and the operators have to be mutually orthogonal. Otherwise `to_operator_basis` raises an error. Any other such set can be given in the same way.
 
@@ -543,17 +561,51 @@ The derivation of *R* (see the publication) rests on the high-field approximatio
 
 **The secular approximation this yields is made against the Zeeman Hamiltonian alone, not the complete static Hamiltonian.** A term survives it if the frequency at which it oscillates in the interaction frame of $\hat H_Z$ vanishes, and this single test governs the coherent and incoherent parts alike. Every other coherent interaction Rela²x builds is consequently a spectator to it: for the J-coupling this means the flip-flop term is kept between spins sharing an isotope label and dropped otherwise, and *R*'s own secular test never sees the J-coupling at all; the residual dipolar and quadrupolar couplings, though themselves part of the static Hamiltonian, likewise never feed back into deciding what survives. Strictly, the test should be made in the eigenbasis of the complete static Hamiltonian rather than of the Zeeman term alone; the present treatment is the correct leading-order one as long as these other couplings stay small compared with the Larmor frequency differences the test is made on — the usual high-field situation, where e.g. $J \ll \omega$ — but it is an assumption rather than an identity, and Rela²x does not currently describe a regime where that ordering breaks down. (Perhaps an update for the future.)
 
+## Relaxation at zero to ultralow field
+
+At zero to ultralow field (ZULF) no coherent interaction is large enough to justify the high-field secular approximation. **The field alone does not decide the form of the spectral densities**, so two separate choices are made:
+
+   ```python
+   spins = ['1H', '13C']
+   coh_intrs = {'J': [[0, 1], [0, 0]]}
+   incoh_intrs = {'DD': ('2', [[0, 1], [0, 0]], [2])}
+
+   L = liouvillian_superoperator(spins, coh_intrs, incoh_intrs, field='zulf', fast_motion_limit=True)
+   ```
+
+- `field='zulf'` keeps every term of *H* and *R* (semiclassical theory only).
+- `fast_motion_limit=True` takes every spectral density at zero frequency, $J(\omega) \to J(0)$. This is a statement about the molecular motion. Without it, relaxation with `field='zulf'` raises an error, because $J(\omega)$ would be needed at the transition frequencies of the static Hamiltonian $\hat H_0$, which Rela²x does not compute.
+
+The result is
+
+$$
+\hat R = \frac12 \sum J(0)\, [\hat T^\dagger, [\hat T, \cdot\,]],
+$$
+
+where the sum runs over the spherical tensor operators $\hat T$ of the interactions, with $J(0)$ the spectral density of each pair of them. It does not depend on $\hat H_0$. It rests on the following assumptions, each of which has to hold for your own system:
+
+- **Redfield theory.** The fluctuating interactions $\hat V$ are weak and decorrelate quickly, $\|\hat V\|\tau_\mathrm{c} \ll 1$.
+- **Isotropic liquid** with stationary motion.
+- **Fast motion**, $|\omega|\tau_\mathrm{c} \ll 1$ for every transition frequency $\omega$ of $\hat H_0$, so that $J(\omega) = J(0)$ up to terms of order $(\omega\tau_\mathrm{c})^2$. At zero field this is usually safe for reorientation in a liquid. It can fail for slow processes such as chemical exchange, translational diffusion or surface dynamics.
+- **High temperature**, as in any semiclassical treatment. Dynamic frequency shifts are not included.
+
+No secular approximation is made. The one against $\hat H_0$ is a separate approximation that Rela²x does not offer yet, and it fails when transition frequencies of $\hat H_0$ differ by amounts comparable with the relaxation rates.
+
+At a nonzero ultralow field, give the Zeeman interaction in `coh_intrs`. *R* is unchanged as long as the fast-motion condition holds. The equations of motion of the semiclassical theory are for deviations from thermal equilibrium, which is negligible at these fields compared with a prepolarised or hyperpolarised state.
+
+`rela2x_example10_zero_field_relaxation.ipynb` works through a $^1$H–$^{13}$C pair. For more than a few spins, `to_operator_basis` is slow (several minutes for four spins-1/2).
+
 ## API reference
 
-For reference: the Usage walkthrough above tells the whole story of building *H*, *R* and *L*, and covers the handful of names needed for ordinary work. Everything below is the rest of the public namespace — building blocks Rela²x uses internally and exposes because they are useful on their own. `from rela2x import *` brings 93 names into your namespace in total; only names related to spin physics or to the package's main functionality are exposed this way. The internal plumbing behind them (string/index parsing, basis-sorting machinery, the individual relaxation/Hamiltonian term-builders, and similar helpers) remains fully usable, just not part of the flat namespace — reach it via its submodule under `rela2x._core` if you need it. Grouped below by layer, roughly from the top down; full documentation for every one of them lives in the docstrings, under `src/rela2x/_core/`.
+For reference: the Usage walkthrough above tells the whole story of building *H*, *R* and *L*, and covers the handful of names needed for ordinary work. Everything below is the rest of the public namespace — building blocks Rela²x uses internally and exposes because they are useful on their own. `from rela2x import *` brings 94 names into your namespace in total; only names related to spin physics or to the package's main functionality are exposed this way. The internal plumbing behind them (string/index parsing, basis-sorting machinery, the individual relaxation/Hamiltonian term-builders, and similar helpers) remains fully usable, just not part of the flat namespace — reach it via its submodule under `rela2x._core` if you need it. Grouped below by layer, roughly from the top down; full documentation for every one of them lives in the docstrings, under `src/rela2x/_core/`.
 
 ### Entry points
 
 | | |
 | --- | --- |
-| `hamiltonian_superoperator(spin_system, coherent_interactions, basis='T', sorting='v1', keep_non_secular=False)` | Compute *H* in a product operator basis |
-| `relaxation_superoperator(spin_system, incoherent_interactions, basis='T', sorting='v1', keep_non_secular=False)` | Compute *R* in a product operator basis |
-| `liouvillian_superoperator(spin_system, coherent_interactions, incoherent_interactions, basis='T', sorting='v1', keep_non_secular=False)` | Compute both and combine them into *L* |
+| `hamiltonian_superoperator(spin_system, coherent_interactions, basis='T', sorting='v1', keep_non_secular=False, field='high')` | Compute *H* in a product operator basis |
+| `relaxation_superoperator(spin_system, incoherent_interactions, basis='T', sorting='v1', keep_non_secular=False, field='high', fast_motion_limit=False)` | Compute *R* in a product operator basis |
+| `liouvillian_superoperator(spin_system, coherent_interactions, incoherent_interactions, basis='T', sorting='v1', keep_non_secular=False, field='high', fast_motion_limit=False)` | Compute both and combine them into *L* |
 | `set_relaxation_theory(theory)` | Select `'sc'` (semiclassical) or `'qm'` (Lindbladian) |
 | `set_verbose(verbose)` | Toggle the progress output of the entry points |
 
@@ -610,6 +662,7 @@ For reference: the Usage walkthrough above tells the whole story of building *H*
 | `coupled_states(spin_operators, coupling=None, sorting='F', spin_half_symbols=False)` | States $\|F, m_F\rangle$, their labels and quantum numbers |
 | `ket_bra_basis_and_symbols(states, labels)` | The operators $\|a\rangle\langle b\|$ of the states and their symbols |
 | `zero_quantum_operators_and_symbols(spin_operators)` | The zero-quantum operators of a pair of spins-1/2 |
+| `multiplet_tensor_operators_and_symbols(spin_operators, coupling=None, spin_half_symbols=False)` | Spherical tensor operators between the multiplets, their symbols and quantum numbers |
 
 Basis operator indices, the tuples returned above and described under [Usage](#usage), can be read (spin order, coherence order, ...), converted from strings such as `'110'` or `'1z*2z'`, and filtered — see `Superoperator.filter` and `.element` for the user-facing versions of this machinery.
 
@@ -698,7 +751,7 @@ The engines behind the entry points, for when you want the raw matrix rather tha
 
 ## Examples
 
-Ten example notebooks that showcase the usage of Rela²x are included in the repository. `rela2x_example5_coherent_interactions.ipynb` and `rela2x_example6_liouvillian.ipynb` cover the coherent interactions and the Liouvillian introduced in 0.0.3: the Hamiltonian superoperator on its own, and combined with the relaxation superoperator into the full dynamics. `rela2x_example7_residual_couplings.ipynb` covers the residual dipolar and quadrupolar couplings introduced in 0.0.4, alongside the relaxation they are the coherent counterparts of. `rela2x_example8_relaxation_rates.ipynb` derives relaxation rates in terms of the interaction parameters with `substitute_G0`, introduced in 0.0.5. `rela2x_example9_expectation_values.ipynb` explains the difference between the Liouville-space inner products and the expectation values, and the `equations_of_motion` built for the latter (0.0.6).
+Eleven example notebooks that showcase the usage of Rela²x are included in the repository. `rela2x_example5_coherent_interactions.ipynb` and `rela2x_example6_liouvillian.ipynb` cover the coherent interactions and the Liouvillian introduced in 0.0.3: the Hamiltonian superoperator on its own, and combined with the relaxation superoperator into the full dynamics. `rela2x_example7_residual_couplings.ipynb` covers the residual dipolar and quadrupolar couplings introduced in 0.0.4, alongside the relaxation they are the coherent counterparts of. `rela2x_example8_relaxation_rates.ipynb` derives relaxation rates in terms of the interaction parameters with `substitute_G0`, introduced in 0.0.5. `rela2x_example9_expectation_values.ipynb` explains the difference between the Liouville-space inner products and the expectation values, and the `equations_of_motion` built for the latter (0.0.6). `rela2x_example10_zero_field_relaxation.ipynb` treats dipolar relaxation of a spin pair at zero field in the fast-motion limit (0.0.6).
 
 ## Warnings
 

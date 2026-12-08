@@ -211,6 +211,15 @@ class LiouvillianSuperoperator(Superoperator):
         self._recombine()
 
     # Operations acting on the relaxation part only
+    def to_fast_motion_limit(self) -> None:
+        """
+        Take every spectral density function of the relaxation part at zero frequency.
+
+        See `RelaxationSuperoperator.to_fast_motion_limit` for the assumption made.
+        """
+        self.R.to_fast_motion_limit()
+        self._recombine()
+
     def to_isotropic_rotational_diffusion(
         self,
         fast_motion_limit: bool=False,

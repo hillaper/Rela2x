@@ -72,6 +72,65 @@ def _product_operator_basis(
                          "or 'C' for Cartesian spin operators.")
 
 
+def _keep_all_terms(
+    field: str,
+    keep_non_secular: bool,
+) -> bool:
+    """
+    Decide from the field regime whether every term has to be kept.
+
+    Parameters
+    ----------
+    field : {'high', 'zulf'}
+        Field regime.
+    keep_non_secular : bool
+        Whether the caller asked for the non-secular terms.
+
+    Returns
+    -------
+    bool
+        Whether to keep the non-secular terms.
+
+    Raises
+    ------
+    ValueError
+        If `field` is neither ``'high'`` nor ``'zulf'``.
+    """
+    if field not in ('high', 'zulf'):
+        raise ValueError("Invalid field regime. Choose 'high' or 'zulf'.")
+
+    # At zero to ultralow field no term can be neglected on the grounds of a large Zeeman interaction.
+    return keep_non_secular or field == 'zulf'
+
+
+def _check_motional_regime(
+    field: str,
+    fast_motion_limit: bool,
+) -> None:
+    """
+    Check that relaxation at the requested field is implemented for the motional regime.
+
+    Parameters
+    ----------
+    field : {'high', 'zulf'}
+        Field regime.
+    fast_motion_limit : bool
+        Whether the fast-motion limit was requested.
+
+    Raises
+    ------
+    ValueError
+        If `field` is ``'zulf'`` without the fast-motion limit.
+    """
+    # The J(w) of the high-field construction have Larmor frequencies as arguments, which are not
+    # the transition frequencies of H_0 at zero to ultralow field.
+    if field == 'zulf' and not fast_motion_limit:
+        raise ValueError("Relaxation at zero to ultralow field is implemented only in the fast-motion limit, "
+                         "|w| tau_c << 1 for every transition frequency w of H_0. Pass fast_motion_limit=True "
+                         "if that holds for your system. Outside it J(w) is needed at the transition "
+                         "frequencies of H_0, which is not implemented.")
+
+
 def _relaxation_superoperator_in_basis(
     spin_operators: SpinOperators,
     incoherent_interactions: dict,
@@ -186,6 +245,8 @@ def relaxation_superoperator(
     basis: str='T',
     sorting: str | None='v1',
     keep_non_secular: bool=False,
+    field: str='high',
+    fast_motion_limit: bool=False,
 ) -> RelaxationSuperoperator:
     """
     Compute the relaxation superoperator in a product operator
@@ -212,21 +273,43 @@ def relaxation_superoperator(
     keep_non_secular : bool, optional
         Whether to keep non-secular terms in the relaxation superoperator.
         NOTE: Only applicable for the semiclassical relaxation theory. Default is False.
+    field : {'high', 'zulf'}, optional
+        Field regime. ``'high'`` applies the high-field secular approximation unless
+        `keep_non_secular` is True. ``'zulf'``, zero to ultralow field, keeps every term.
+        Requires `fast_motion_limit` and the semiclassical theory.
+        Default is ``'high'``.
+    fast_motion_limit : bool, optional
+        Whether to take every J(w) at zero frequency (see
+        `RelaxationSuperoperator.to_fast_motion_limit`). An assumption about the molecular
+        motion that the field regime does not imply. Default is False.
 
     Returns
     -------
     RelaxationSuperoperator
         Relaxation superoperator object, expressed in the requested product
         operator basis and normalized to correspond to observables.
+
+    Raises
+    ------
+    ValueError
+        If `field` is ``'zulf'`` without `fast_motion_limit`.
     """
+    # Check the field and motional regimes before any work is done.
+    keep_non_secular = _keep_all_terms(field, keep_non_secular)
+    _check_motional_regime(field, fast_motion_limit)
+
     # Create the SpinOperators object for the given spin system.
     Sops = SpinOperators(spin_system)
 
     # Build the requested product operator basis.
     _, symbols, norms, indices = _product_operator_basis(Sops, basis=basis, sorting=sorting)
 
-    return _relaxation_superoperator_in_basis(Sops, incoherent_interactions, basis, symbols,
-                                              norms, indices, keep_non_secular=keep_non_secular)
+    R = _relaxation_superoperator_in_basis(Sops, incoherent_interactions, basis, symbols,
+                                           norms, indices, keep_non_secular=keep_non_secular)
+    if fast_motion_limit:
+        R.to_fast_motion_limit()
+
+    return R
 
 
 def hamiltonian_superoperator(
@@ -235,6 +318,7 @@ def hamiltonian_superoperator(
     basis: str='T',
     sorting: str | None='v1',
     keep_non_secular: bool=False,
+    field: str='high',
 ) -> HamiltonianSuperoperator:
     """
     Compute the Hamiltonian commutation superoperator in a product
@@ -261,6 +345,10 @@ def hamiltonian_superoperator(
     keep_non_secular : bool, optional
         Whether to keep the non-secular terms of the coherent interactions,
         i.e. the flip-flop terms of heteronuclear J-coupled pairs. Default is False.
+    field : {'high', 'zulf'}, optional
+        Field regime. ``'high'`` applies the high-field secular approximation unless
+        `keep_non_secular` is True. ``'zulf'``, zero to ultralow field, keeps every term.
+        Default is ``'high'``.
 
     Returns
     -------
@@ -268,6 +356,8 @@ def hamiltonian_superoperator(
         Hamiltonian superoperator object, expressed in the requested product
         operator basis and normalized to correspond to observables.
     """
+    keep_non_secular = _keep_all_terms(field, keep_non_secular)
+
     # Create the SpinOperators object for the given spin system.
     Sops = SpinOperators(spin_system)
 
@@ -285,6 +375,8 @@ def liouvillian_superoperator(
     basis: str='T',
     sorting: str | None='v1',
     keep_non_secular: bool=False,
+    field: str='high',
+    fast_motion_limit: bool=False,
 ) -> LiouvillianSuperoperator:
     """
     Compute the Liouvillian superoperator, converted to a product operator
@@ -314,13 +406,31 @@ def liouvillian_superoperator(
         incoherent part, i.e. the flip-flop terms of heteronuclear J-coupled
         pairs and the non-secular terms of the relaxation superoperator.
         NOTE: Only applicable for the semiclassical relaxation theory. Default is False.
+    field : {'high', 'zulf'}, optional
+        Field regime. ``'high'`` applies the high-field secular approximation unless
+        `keep_non_secular` is True. ``'zulf'``, zero to ultralow field, keeps every term.
+        For the relaxation part it requires `fast_motion_limit` and the semiclassical theory.
+        Default is ``'high'``.
+    fast_motion_limit : bool, optional
+        Whether to take every J(w) at zero frequency (see
+        `RelaxationSuperoperator.to_fast_motion_limit`). An assumption about the molecular
+        motion that the field regime does not imply. Default is False.
 
     Returns
     -------
     LiouvillianSuperoperator
         Liouvillian superoperator object, expressed in the requested product
         operator basis and normalized to correspond to observables.
+
+    Raises
+    ------
+    ValueError
+        If `field` is ``'zulf'`` without `fast_motion_limit`.
     """
+    # Check the field and motional regimes before any work is done.
+    keep_non_secular = _keep_all_terms(field, keep_non_secular)
+    _check_motional_regime(field, fast_motion_limit)
+
     # Create the SpinOperators object for the given spin system.
     Sops = SpinOperators(spin_system)
 
@@ -332,5 +442,7 @@ def liouvillian_superoperator(
                                             norms, indices, keep_non_secular=keep_non_secular)
     R = _relaxation_superoperator_in_basis(Sops, incoherent_interactions, basis, symbols,
                                            norms, indices, keep_non_secular=keep_non_secular)
+    if fast_motion_limit:
+        R.to_fast_motion_limit()
 
     return LiouvillianSuperoperator(H, R)

@@ -3,8 +3,8 @@ Bases of coupled angular momentum states and the operator bases built from them.
 
 The module builds the Zeeman states of a spin system and couples its
 spins into states of the total angular momentum, and provides the ket-bra
-operators of such states together with the zero-quantum operators of a spin-1/2
-pair. Superoperators and equations of
+operators and the spherical tensor operators of such states together with the
+zero-quantum operators of a spin-1/2 pair. Superoperators and equations of
 motion are expressed in these operators with `Superoperator.to_operator_basis`.
 """
 
@@ -375,3 +375,90 @@ def zero_quantum_operators_and_symbols(spin_operators: SpinOperators) -> tuple[l
     symbols = [smpq.Operator(f'\\hat{{A}}_{{{k}}}') for k in range(1, 4)]
 
     return operators, symbols
+
+
+def multiplet_tensor_operators_and_symbols(
+    spin_operators: SpinOperators,
+    coupling: int | tuple | None=None,
+    spin_half_symbols: bool=False,
+) -> tuple[list[smp.Matrix], list[smp.Expr], list[tuple]]:
+    """
+    Build the spherical tensor operators between the multiplets of the total
+    angular momentum together with their symbols.
+
+    For the multiplets a and b of `coupled_states` the operators are
+    ``T_{K,Q}(a, b) = sum (-1)^(F_b - m_b) <F_a m_a, F_b -m_b | K Q> |a m_a><b m_b|``,
+    with ``|F_a - F_b| <= K <= F_a + F_b``. They form an orthonormal basis of
+    Liouville space, and each is a rank-K, projection-Q spherical tensor under
+    rotations of all spins together. In an isotropic liquid the relaxation
+    superoperator at zero field therefore couples only operators with equal K
+    and Q.
+
+    NOTE: The operators are eigenoperators of the J-coupling Hamiltonian only if
+    the coupled states are its eigenstates, which depends on the couplings and
+    on the order of the coupling. For a pair it always holds. For an X A_n
+    system, couple the equivalent A spins first.
+
+    Parameters
+    ----------
+    spin_operators : SpinOperators
+        Spin system for which to build the operators.
+    coupling : int or tuple, optional
+        Order of the coupling, see `coupled_states`. Default is None.
+    spin_half_symbols : bool, optional
+        Whether to label the multiplets of a pair of spins-1/2 by T and S
+        instead of F. Default is False.
+
+    Returns
+    -------
+    operators : list of sympy.Matrix
+        The operators in the Zeeman product basis, ordered by the multiplets a
+        and b, then by ascending K and descending Q.
+    symbols : list of sympy.Expr
+        Operator symbols. A multiplet is labelled by F, with the intermediate
+        angular momenta as a subscript where several multiplets share F.
+    quantum_numbers : list of tuple
+        One entry ``(K, Q, (F_a, intermediates_a), (F_b, intermediates_b))`` per operator.
+    """
+    states, _, state_quantum_numbers = coupled_states(spin_operators, coupling)
+
+    # Group the states into multiplets, in the order of the states.
+    multiplets = {}
+    for state, (F, m, intermediates) in zip(states, state_quantum_numbers):
+        multiplets.setdefault((F, intermediates), {})[m] = state
+
+    # Label every multiplet.
+    is_pair = list(spin_operators.S) == [1/2, 1/2]
+    shared = [F for F, _ in multiplets]
+    labels = {}
+    for F, intermediates in multiplets:
+        if spin_half_symbols and is_pair:
+            labels[F, intermediates] = 'T' if F == 1 else 'S'
+        elif shared.count(F) > 1:
+            subscript = ', '.join(_quantum_number_label(value) for value in intermediates)
+            labels[F, intermediates] = f'{_quantum_number_label(F)}_{{{subscript}}}'
+        else:
+            labels[F, intermediates] = _quantum_number_label(F)
+
+    operators = []
+    symbols = []
+    quantum_numbers = []
+    for (a, states_a), (b, states_b) in itertools.product(multiplets.items(), repeat=2):
+        F_a, F_b = a[0], b[0]
+
+        # Couple the kets of a with the bras of b to every rank allowed by the triangle condition.
+        for K in range(int(abs(F_a - F_b)), int(F_a + F_b) + 1):
+            for Q in range(K, -K - 1, -1):
+                operator = smp.zeros(spin_operators.N_states)
+                for m_b, state_b in states_b.items():
+                    m_a = m_b + Q
+                    if m_a in states_a:
+                        coefficient = (-1)**int(F_b - m_b)*CG(F_a, m_a, F_b, -m_b, K, Q).doit()
+                        operator += coefficient*states_a[m_a]*state_b.H
+
+                operators.append(operator)
+                projection = _quantum_number_label(smp.Integer(Q), signed=True)
+                symbols.append(smpq.Operator(f'\\hat{{T}}_{{{K}, {projection}}}({labels[a]}, {labels[b]})'))
+                quantum_numbers.append((K, Q, a, b))
+
+    return operators, symbols, quantum_numbers

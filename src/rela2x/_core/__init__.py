@@ -79,6 +79,7 @@ from ._state_basis import (
     coupled_states,
     ket_bra_basis_and_symbols,
     zero_quantum_operators_and_symbols,
+    multiplet_tensor_operators_and_symbols,
 )
 from ._time_evolution import (
     eigenvalues_and_projectors,
@@ -174,6 +175,7 @@ __all__ = [
     "coupled_states",
     "ket_bra_basis_and_symbols",
     "zero_quantum_operators_and_symbols",
+    "multiplet_tensor_operators_and_symbols",
     "eigenvalues_and_projectors",
     "op_propagator",
     "op_time_evolution",
