@@ -44,8 +44,8 @@ def equations_of_motion(
     NOTE: For the semiclassical relaxation theory the equations are written for
     the deviations from thermal equilibrium. Under the high-field secular
     approximation the coherent part commutes with the equilibrium state, so
-    that separation is exact; it holds only approximately if the non-secular
-    terms are retained (see `LiouvillianSuperoperator`).
+    that separation is exact. It holds only approximately if the non-secular
+    terms are retained, as at zero to ultralow field (see `LiouvillianSuperoperator`).
 
     NOTE: The variables are the expectation values ``<B> = Tr(B rho)`` of the
     basis operators B. The superoperators act on the inner products
@@ -184,10 +184,12 @@ def solve_equations_of_motion(
         if not set(initial_values) <= set(basis_symbols):
             raise ValueError("The keys of the initial values have to be basis operator symbols.")
 
-        # A missing unit operator would silently remove the approach to equilibrium of the quantum theory.
+        # A missing unit operator that drives other operators, as in the approach to equilibrium of the
+        # quantum mechanical theory, would silently remove that drive.
         for i in operators:
             is_unit = superoperator.basis_indices is not None and superoperator.basis_indices[i] == ()
-            if is_unit and i not in included_operators and basis_symbols[i] not in initial_values:
+            drives = any(generator[j, i] != 0 for j in operators if j != i)
+            if is_unit and drives and basis_symbols[i] not in initial_values:
                 raise ValueError(f"Give the initial value of the unit operator {basis_symbols[i]}.")
 
         start = smp.Matrix([initial_values.get(basis_symbols[i], 0) for i in operators])

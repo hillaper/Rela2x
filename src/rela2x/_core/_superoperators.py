@@ -622,6 +622,27 @@ class Superoperator(Operator):
 
         status(f'Operator basis changed in {time.time() - time_start:.2f} seconds.\n')
 
+    def _require_product_basis(
+        self,
+        method_name: str,
+    ) -> None:
+        """
+        Check that the superoperator is still in a product operator basis.
+
+        Parameters
+        ----------
+        method_name : str
+            Name of the method that needs the basis operator indices.
+
+        Raises
+        ------
+        ValueError
+            If the basis operator indices are gone, as after `to_operator_basis`.
+        """
+        if self.basis_indices is None:
+            raise ValueError(f"{method_name} needs a product operator basis, which to_operator_basis replaces. "
+                             "Use the matrix op directly.")
+
     def element(
         self,
         spin_index_op_index_1: str,
@@ -654,7 +675,14 @@ class Superoperator(Operator):
         sympy.Expr or None
             Matrix element between the two operators, or None if either
             operator is not found in the basis.
+
+        Raises
+        ------
+        ValueError
+            If the superoperator is no longer in a product operator basis.
         """
+        self._require_product_basis('element')
+
         # Interpret the specifications as Cartesian or as spherical tensor operators.
         if spin_index_op_index_1[-1] in 'xyz':
             to_index = S_index_from_string
@@ -724,7 +752,17 @@ class Superoperator(Operator):
             list of integers, so several orders can be kept at once (e.g.
             ``R.filter('c', [0])`` keeps only the p = 0 subspace). ``'t'``
             takes a single integer, 0 or 1, not a list.
+
+        Raises
+        ------
+        ValueError
+            If `filter_name` is not recognised, or if the superoperator is no
+            longer in a product operator basis.
         """
+        if filter_name not in ('c', 's', 't'):
+            raise ValueError("Invalid filter criterion. Choose 'c', 's' or 't'.")
+        self._require_product_basis('filter')
+
         if filter_name == 'c':
             self.op, self.basis_symbols, self.basis_norms, self.basis_indices = coherence_order_filter(
                 self.op, self.basis_symbols, self.basis_norms, self.basis_indices, filter_value)

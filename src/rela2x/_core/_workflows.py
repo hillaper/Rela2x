@@ -106,6 +106,7 @@ def _keep_all_terms(
 def _check_motional_regime(
     field: str,
     fast_motion_limit: bool,
+    incoherent_interactions: dict,
 ) -> None:
     """
     Check that relaxation at the requested field is implemented for the motional regime.
@@ -116,15 +117,17 @@ def _check_motional_regime(
         Field regime.
     fast_motion_limit : bool
         Whether the fast-motion limit was requested.
+    incoherent_interactions : dict
+        Dictionary of incoherent interactions. Without any, there is no relaxation to check.
 
     Raises
     ------
     ValueError
-        If `field` is ``'zulf'`` without the fast-motion limit.
+        If `field` is ``'zulf'`` without the fast-motion limit and there are incoherent interactions.
     """
     # The J(w) of the high-field construction have Larmor frequencies as arguments, which are not
     # the transition frequencies of H_0 at zero to ultralow field.
-    if field == 'zulf' and not fast_motion_limit:
+    if field == 'zulf' and incoherent_interactions and not fast_motion_limit:
         raise ValueError("Relaxation at zero to ultralow field is implemented only in the fast-motion limit, "
                          "|w| tau_c << 1 for every transition frequency w of H_0. Pass fast_motion_limit=True "
                          "if that holds for your system. Outside it J(w) is needed at the transition "
@@ -174,11 +177,13 @@ def _relaxation_superoperator_in_basis(
     ------
     ValueError
         If `keep_non_secular` is requested together with the quantum
-        mechanical relaxation theory.
+        mechanical relaxation theory and there are incoherent interactions.
     """
     # Check that the relaxation theory is semiclassical if non-secular terms are to be kept.
-    if keep_non_secular and _settings.RELAXATION_THEORY == 'qm':
-        raise ValueError('Non-secular version of the quantum mechanical relaxation theory is not defined.')
+    # NOTE: Without incoherent interactions there is nothing to keep, as for a purely coherent Liouvillian.
+    if keep_non_secular and incoherent_interactions and _settings.RELAXATION_THEORY == 'qm':
+        raise ValueError("The non-secular quantum mechanical relaxation theory is not defined, so relaxation "
+                         "with keep_non_secular=True or field='zulf' requires set_relaxation_theory('sc').")
 
     status_section('Relaxation superoperator (R)')
 
@@ -296,7 +301,7 @@ def relaxation_superoperator(
     """
     # Check the field and motional regimes before any work is done.
     keep_non_secular = _keep_all_terms(field, keep_non_secular)
-    _check_motional_regime(field, fast_motion_limit)
+    _check_motional_regime(field, fast_motion_limit, incoherent_interactions)
 
     # Create the SpinOperators object for the given spin system.
     Sops = SpinOperators(spin_system)
@@ -429,7 +434,7 @@ def liouvillian_superoperator(
     """
     # Check the field and motional regimes before any work is done.
     keep_non_secular = _keep_all_terms(field, keep_non_secular)
-    _check_motional_regime(field, fast_motion_limit)
+    _check_motional_regime(field, fast_motion_limit, incoherent_interactions)
 
     # Create the SpinOperators object for the given spin system.
     Sops = SpinOperators(spin_system)

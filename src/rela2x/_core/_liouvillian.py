@@ -39,13 +39,14 @@ class LiouvillianSuperoperator(Superoperator):
     transform and therefore distributes over the sum
     (see `Superoperator.to_observables`).
 
-    NOTE: Both parts rest on the same high-field assumption. The relaxation
+    NOTE: At high field both parts rest on the same assumption. The relaxation
     superoperator is derived in the interaction frame of the Zeeman
     Hamiltonian, and its secular approximation is made with Zeeman frequency
-    differences; the coherent part applies that same approximation, against the
+    differences. The coherent part applies that same approximation, against the
     same Larmor frequency symbols, so that the J-coupling of a heteronuclear
     pair keeps only its longitudinal term (see `op_H_J`). The `keep_non_secular`
-    argument switches the approximation off in both parts at once.
+    argument switches the approximation off in both parts at once, and so does
+    ``field='zulf'`` at zero to ultralow field.
 
     NOTE: A consequence of applying the approximation consistently is that the
     coherent part commutes with the Zeeman Hamiltonian, and therefore with the
@@ -53,7 +54,9 @@ class LiouvillianSuperoperator(Superoperator):
     equations of motion are written for the deviation from thermal
     equilibrium, and that separation is exact within the high-field limit.
     Retaining the non-secular terms breaks it, to the order of the ratio of the
-    J-coupling to the Larmor frequency.
+    J-coupling to the Larmor frequency. At zero to ultralow field the thermal
+    polarisation is negligible next to a prepolarised or hyperpolarised state,
+    so the deviations are the state itself to a very good approximation.
 
     Parameters
     ----------

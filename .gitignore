@@ -4,3 +4,5 @@ __pycache__/
 build/
 dist/
 /src/*.egg-info/
+docs/build/
+docs/source/examples/

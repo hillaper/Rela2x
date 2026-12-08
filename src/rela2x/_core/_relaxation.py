@@ -1163,31 +1163,23 @@ class RelaxationSuperoperator(Superoperator):
             Name of the second mechanism. If None, `mechanism1` is used. Default is None.
         """
         J_w_functions = [function for function in self.functions_in if str(function.func).startswith(('J^', 'G^'))]
+        interactions = interaction_labels(self.incoherent_interactions)
+        if mechanism2 is None:
+            mechanism2 = mechanism1
 
         neglected = {}
+        for J_function in J_w_functions:
 
-        # Neglect all cross-correlated terms if mechanism1 and mechanism2 are both None.
-        if mechanism1 is None and mechanism2 is None:
-            for J_function in J_w_functions:
-                # See extract_J_w_symbols_and_args.
-                intrs, _, _ = extract_J_w_symbols_and_args(J_function)
-                if ',' in intrs[0]:
-                    neglected[J_function] = smp.S.Zero
+            # A cross-correlated function carries two interaction labels, see extract_J_w_symbols_and_args.
+            intrs, _, _ = extract_J_w_symbols_and_args(J_function)
+            labels = intrs[0].split(', ')
+            if len(labels) < 2:
+                continue
 
-        # Otherwise, neglect cross-correlated terms between mechanism1 and mechanism2 only.
-        else:
-            if mechanism2 is None:
-                mechanism2 = mechanism1
-            for J_function in J_w_functions:
-                # See extract_J_w_symbols_and_args.
-                intrs, _, _ = extract_J_w_symbols_and_args(J_function)
-                if ',' in intrs[0]:
-                    if mechanism1 == mechanism2:
-                        if str(J_function).count(mechanism1) > 1:
-                            neglected[J_function] = smp.S.Zero
-                    else:
-                        if mechanism1 in str(J_function) and mechanism2 in str(J_function):
-                            neglected[J_function] = smp.S.Zero
+            # Compare the mechanisms of the labels as a whole, so that no name matches as part of another.
+            mechanisms = sorted(interactions[label][0] for label in labels)
+            if mechanism1 is None or mechanisms == sorted([mechanism1, mechanism2]):
+                neglected[J_function] = smp.S.Zero
 
         self._replace(neglected)
 
@@ -1202,3 +1194,7 @@ class RelaxationSuperoperator(Superoperator):
         # self.op, as returned by, e.g., simplify().
         self.op = smp.Matrix(op.shape[0], op.shape[1],
                              lambda i, j: op[i, j] if i == j else 0)
+
+        # Update symbols_in and functions_in, since some appeared only off the diagonal.
+        self.symbols_in = self.get_symbols()
+        self.functions_in = self.get_functions()

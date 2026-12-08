@@ -1,0 +1,42 @@
+name: documentation
+
+on:
+  # Allow the workflow to be started manually from the Actions tab.
+  workflow_dispatch:
+
+# Grant permission to push the generated documentation to the gh-pages branch.
+permissions:
+  contents: write
+
+jobs:
+  docs:
+    # Run the documentation build on the latest Ubuntu runner.
+    runs-on: ubuntu-latest
+
+    steps:
+      # Check out the repository.
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      # Install Python for the documentation build.
+      - name: Set-up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+
+      # Install the package itself and the Sphinx dependencies.
+      - name: Install dependencies
+        run: |
+          pip install -e .
+          pip install sphinx sphinx_book_theme myst-nb
+
+      # Build the HTML documentation with Sphinx. The notebooks are not executed.
+      - name: Sphinx build
+        run: make -C docs html
+
+      # Deploy the generated HTML to GitHub Pages.
+      - name: Deploy to GitHub Pages
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          folder: docs/build/html
+          commit-message: "Deploy documentation"

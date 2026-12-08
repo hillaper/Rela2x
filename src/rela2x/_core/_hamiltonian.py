@@ -178,7 +178,7 @@ def op_H_J(
         J-coupling Hamiltonian, ``sum_{i<j} 2*pi*J_ij S_z^i S_z^j`` for
         heteronuclear pairs and
         ``sum_{i<j} 2*pi*J_ij (S_x^i S_x^j + S_y^i S_y^j + S_z^i S_z^j)`` for
-        homonuclear ones.
+        homonuclear ones, or for every pair if `keep_non_secular` is True.
     """
     # Initialize the J-coupling Hamiltonian.
     H_J = smp.zeros(spin_operators.N_states, spin_operators.N_states, complex=True)
@@ -366,6 +366,9 @@ def op_H(
 ) -> smp.MatrixBase:
     """
     Build the total coherent Hamiltonian of a spin system.
+
+    NOTE: At zero to ultralow field use ``keep_non_secular=True``, the
+    Hilbert-space counterpart of ``field='zulf'`` in the superoperator entry points.
 
     Parameters
     ----------
