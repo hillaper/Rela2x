@@ -80,6 +80,12 @@ from ._state_basis import (
     ket_bra_basis_and_symbols,
     zero_quantum_operators_and_symbols,
 )
+from ._time_evolution import (
+    eigenvalues_and_projectors,
+    op_propagator,
+    op_time_evolution,
+    compute_expectation_values,
+)
 from ._visualization import (
     matrix_nonzeros,
     visualize_operator,
@@ -104,6 +110,7 @@ from ._hamiltonian import (
 from ._liouvillian import LiouvillianSuperoperator
 from ._master_equations import (
     equations_of_motion,
+    solve_equations_of_motion,
     equations_of_motion_to_latex,
 )
 from ._workflows import (
@@ -167,6 +174,10 @@ __all__ = [
     "coupled_states",
     "ket_bra_basis_and_symbols",
     "zero_quantum_operators_and_symbols",
+    "eigenvalues_and_projectors",
+    "op_propagator",
+    "op_time_evolution",
+    "compute_expectation_values",
     "Operator",
     "Superoperator",
     "matrix_nonzeros",
@@ -187,6 +198,7 @@ __all__ = [
     "HamiltonianSuperoperator",
     "LiouvillianSuperoperator",
     "equations_of_motion",
+    "solve_equations_of_motion",
     "equations_of_motion_to_latex",
     "relaxation_superoperator",
     "hamiltonian_superoperator",

@@ -3,7 +3,8 @@ Master equations of motion.
 
 The equations of motion for the expectation values of the basis operators are
 assembled here, in the form dictated by the relaxation theory in use and by the
-sign convention of the superoperator generating the motion.
+sign convention of the superoperator generating the motion, and solved
+analytically for small sets of operators.
 """
 
 # NOTE: Postponed evaluation of annotations, so that the modern union syntax can be
@@ -15,8 +16,10 @@ import sympy as smp
 
 from rela2x._core import _settings
 from rela2x._core._constants import t
+from rela2x._core._hamiltonian import HamiltonianSuperoperator
 from rela2x._core._superoperators import Superoperator
-from rela2x._core._symbols import f_expectation_value_t
+from rela2x._core._symbols import expectation_value, f_expectation_value_t
+from rela2x._core._time_evolution import _collect_time_dependence, eigenvalues_and_projectors
 from rela2x._core._utils import pick_from_list, pick_from_matrix
 
 
@@ -102,6 +105,123 @@ def equations_of_motion(
         rhs = rhs.applyfunc(lambda x: f_expectation_value_t(x))
 
     rhs = generator * rhs
+    return smp.Eq(lhs, rhs, evaluate=False)
+
+
+def solve_equations_of_motion(
+    superoperator: Superoperator,
+    initial_values: dict | None=None,
+    included_operators: list[int] | None=None,
+    time: smp.Expr=t,
+) -> smp.Eq:
+    """
+    Solve the equations of motion of the expectation values analytically.
+
+    The solution of the equations of `equations_of_motion` is
+    ``<B>(t) = exp(G t) <B>(0)``, where G is the
+    `expectation_value_generator` of the superoperator. The exponential is built
+    from the eigenvalues and projectors of `eigenvalues_and_projectors`. Only the
+    operators that the included ones couple to, directly or indirectly, enter
+    the problem, so the result is exact also for a subset of operators.
+
+    NOTE: For the semiclassical relaxation theory the variables and the initial
+    values are deviations from thermal equilibrium, as in `equations_of_motion`.
+
+    NOTE: Meant for small sets of operators with simple eigenvalues. The
+    frequencies of a Hamiltonian superoperator are written with cosines and
+    sines. Otherwise only the explicitly imaginary parts of the eigenvalues are,
+    and an eigenvalue that is complex for some values of the symbols stays in an
+    exponential.
+
+    Parameters
+    ----------
+    superoperator : Superoperator
+        Superoperator generating the motion, e.g. a `HamiltonianSuperoperator`
+        or a `LiouvillianSuperoperator`.
+    initial_values : dict, optional
+        Initial expectation values, with the basis operator symbols of the
+        superoperator as keys. Operators that are not listed start from zero.
+        If None, the initial values stay symbolic. Default is None.
+    included_operators : list of int, optional
+        Indices of the basis operators whose solutions are returned. If None,
+        all are returned. Default is None.
+    time : sympy.Expr, optional
+        Time, as a symbol or an expression. Default is the symbol `t` of Rela2x.
+
+    Returns
+    -------
+    sympy.Eq
+        Expectation values as functions of time, as one equation of column
+        vectors. The bare values are its right-hand side `rhs`.
+
+    Raises
+    ------
+    ValueError
+        If a key of `initial_values` is not a basis operator symbol, if the
+        value of the unit operator is needed but not given, or if the generator
+        is not diagonalisable.
+    """
+    generator = superoperator.expectation_value_generator
+    basis_symbols = superoperator.basis_symbols
+    if included_operators is None:
+        included_operators = list(range(len(basis_symbols)))
+
+    # Add the operators that the included ones couple to, until the set is closed.
+    operators = list(included_operators)
+    for i in operators:
+        operators.extend(j for j in range(generator.cols) if generator[i, j] != 0 and j not in operators)
+
+    # Name the variables according to the relaxation theory, as in the equations of motion.
+    names = [basis_symbols[i] for i in operators]
+    if _settings.RELAXATION_THEORY == 'sc':
+        names = [smp.Symbol(f'\\Delta {symbol}'.replace('*', '')) for symbol in names]
+    functions = [smp.Function(expectation_value(name)) for name in names]
+
+    # Set the initial values.
+    if initial_values is None:
+        start = smp.Matrix([function(0) for function in functions])
+    else:
+        if not set(initial_values) <= set(basis_symbols):
+            raise ValueError("The keys of the initial values have to be basis operator symbols.")
+
+        # A missing unit operator would silently remove the approach to equilibrium of the quantum theory.
+        for i in operators:
+            is_unit = superoperator.basis_indices is not None and superoperator.basis_indices[i] == ()
+            if is_unit and i not in included_operators and basis_symbols[i] not in initial_values:
+                raise ValueError(f"Give the initial value of the unit operator {basis_symbols[i]}.")
+
+        start = smp.Matrix([initial_values.get(basis_symbols[i], 0) for i in operators])
+
+    # A coherent generator has imaginary eigenvalues, found most simply as i times real ones.
+    block = generator.extract(operators, operators)
+    if isinstance(superoperator, HamiltonianSuperoperator):
+        eigenvalues, projectors = eigenvalues_and_projectors(smp.I*block)
+        exponents = [-smp.I*eigenvalue for eigenvalue in eigenvalues]
+    else:
+        exponents, projectors = eigenvalues_and_projectors(block)
+
+    solution = smp.zeros(len(operators), 1)
+    for exponent, projector in zip(exponents, projectors):
+
+        # Split the exponent into its real and explicitly imaginary terms.
+        decay = 0
+        frequency = 0
+        for term in smp.Add.make_args(smp.expand_mul(exponent)):
+            coefficient = term.as_coefficient(smp.I)
+            if coefficient is None:
+                decay += term
+            else:
+                frequency += coefficient
+
+        # Write the oscillation with Euler's formula.
+        factor = smp.exp(decay*time)*(smp.cos(frequency*time) + smp.I*smp.sin(frequency*time))
+        solution += factor*(projector*start)
+
+    # Return the included operators only, which are the first ones of the closed set.
+    N = len(included_operators)
+    lhs = smp.Matrix([function(time) for function in functions[:N]])
+    rhs = smp.Matrix([_collect_time_dependence(value, time) for value in solution[:N]])
+
     return smp.Eq(lhs, rhs, evaluate=False)
 
 

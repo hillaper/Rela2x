@@ -93,6 +93,12 @@ from rela2x._core._state_basis import (
     ket_bra_basis_and_symbols,
     zero_quantum_operators_and_symbols,
 )
+from rela2x._core._time_evolution import (
+    eigenvalues_and_projectors,
+    op_propagator,
+    op_time_evolution,
+    compute_expectation_values,
+)
 from rela2x._core._visualization import (
     matrix_nonzeros,
     visualize_operator,
@@ -120,6 +126,7 @@ from rela2x._core._hamiltonian import (
 from rela2x._core._liouvillian import LiouvillianSuperoperator
 from rela2x._core._master_equations import (
     equations_of_motion,
+    solve_equations_of_motion,
     equations_of_motion_to_latex,
 )
 from rela2x._core._workflows import (
@@ -192,6 +199,10 @@ __all__ = [
     "coupled_states",
     "ket_bra_basis_and_symbols",
     "zero_quantum_operators_and_symbols",
+    "eigenvalues_and_projectors",
+    "op_propagator",
+    "op_time_evolution",
+    "compute_expectation_values",
     "Operator",
     "Superoperator",
     "matrix_nonzeros",
@@ -215,6 +226,7 @@ __all__ = [
     "HamiltonianSuperoperator",
     "LiouvillianSuperoperator",
     "equations_of_motion",
+    "solve_equations_of_motion",
     "equations_of_motion_to_latex",
     "relaxation_superoperator",
     "hamiltonian_superoperator",
