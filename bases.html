@@ -1,0 +1,551 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>State and operator bases &#8212; Rela²x 0.0.5</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="_static/documentation_options.js?v=6424ca4d"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'bases';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Symbolic time evolution" href="time_evolution.html" />
+    <link rel="prev" title="Usage" href="usage.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Rela²x 0.0.5</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="usage.html">Usage</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Topics</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">State and operator bases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="time_evolution.html">Symbolic time evolution</a></li>
+<li class="toctree-l1"><a class="reference internal" href="amplitudes.html">The amplitudes G(0)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="high_field_approximation.html">The high-field approximation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="zero_to_ultralow_field.html">Relaxation at zero to ultralow field</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Examples: relaxation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="examples/relaxation/single_spin_csa.html">Relaxation of a single spin by CSA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/relaxation/dipolar_pair.html">Dipolar relaxation of a spin pair</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/relaxation/cross_correlation_and_filtering.html">Cross-correlation and filtering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/relaxation/three_spin_system.html">A three-spin system</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/relaxation/rates_from_interaction_parameters.html">Relaxation rates from the interaction parameters</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Examples: coherent dynamics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="examples/coherent_dynamics/hamiltonian.html">The Hamiltonian superoperator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/coherent_dynamics/liouvillian.html">The Liouvillian</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/coherent_dynamics/residual_couplings.html">Residual dipolar and quadrupolar couplings</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Examples: equations of motion</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="examples/equations_of_motion/expectation_values.html">Expectation values and inner products</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/equations_of_motion/analytic_solution.html">Analytic solution of the equations of motion</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Examples: zero field</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="examples/zero_field/zeeman_and_coupled_states.html">Zeeman and coupled states</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/zero_field/operator_bases.html">Operator bases at zero field</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/zero_field/time_evolution_in_hilbert_space.html">Time evolution in Hilbert space</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/zero_field/relaxation_at_zero_field.html">Relaxation at zero field</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="api.html">API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="releases.html">Releases</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/hillaper/Rela2x" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/bases.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>State and operator bases</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="state-and-operator-bases">
+<h1>State and operator bases<a class="headerlink" href="#state-and-operator-bases" title="Link to this heading">#</a></h1>
+<p>The product operator bases suit high field. When the couplings between the spins are as large as, or larger than, the Zeeman interactions, states and operators of the total angular momentum are more natural. The superoperators are then built with <code class="docutils literal notranslate"><span class="pre">field='zulf'</span></code>, and the Hamiltonian matrix of <code class="docutils literal notranslate"><span class="pre">op_H</span></code> with <code class="docutils literal notranslate"><span class="pre">keep_non_secular=True</span></code>, which keep every term.</p>
+<p><strong>Zeeman states</strong> <span class="math notranslate nohighlight">\(|m_1, \dots, m_N\rangle\)</span>, in the order of the matrices, with the first spin running slowest:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">spins</span> <span class="o">=</span> <span class="n">SpinOperators</span><span class="p">([</span><span class="s1">'1H'</span><span class="p">,</span> <span class="s1">'13C'</span><span class="p">])</span>
+<span class="n">states_Z</span><span class="p">,</span> <span class="n">labels_Z</span><span class="p">,</span> <span class="n">quantum_numbers_Z</span> <span class="o">=</span> <span class="n">zeeman_states</span><span class="p">(</span><span class="n">spins</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The states are labelled by their signed projection quantum numbers, for example <span class="math notranslate nohighlight">\(|{+\tfrac12}, {-\tfrac12}\rangle\)</span> for a pair of spins-1/2, with fractions written as proper fractions. With <code class="docutils literal notranslate"><span class="pre">spin_half_symbols=True</span></code> the states of a spin-1/2 are labelled <span class="math notranslate nohighlight">\(\alpha\)</span> and <span class="math notranslate nohighlight">\(\beta\)</span> instead, those of other spins still by <span class="math notranslate nohighlight">\(m\)</span>.</p>
+<p><strong>Coupled states</strong> <span class="math notranslate nohighlight">\(|F, m_F\rangle\)</span>, with the Condon–Shortley phases:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">smp</span>
+
+<span class="n">spins</span> <span class="o">=</span> <span class="n">SpinOperators</span><span class="p">([</span><span class="s1">'13C'</span><span class="p">,</span> <span class="s1">'1H'</span><span class="p">,</span> <span class="s1">'1H'</span><span class="p">])</span>
+<span class="n">states</span><span class="p">,</span> <span class="n">labels</span><span class="p">,</span> <span class="n">quantum_numbers</span> <span class="o">=</span> <span class="n">coupled_states</span><span class="p">(</span><span class="n">spins</span><span class="p">,</span> <span class="n">coupling</span><span class="o">=</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="mi">0</span><span class="p">))</span>
+<span class="n">V</span> <span class="o">=</span> <span class="n">smp</span><span class="o">.</span><span class="n">Matrix</span><span class="o">.</span><span class="n">hstack</span><span class="p">(</span><span class="o">*</span><span class="n">states</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">coupling</span></code> gives the order of the coupling as nested pairs of spin indices, starting from zero. Above, the two protons are coupled first and the result with carbon. By default the spins are coupled one after another. The states are ordered by descending <span class="math notranslate nohighlight">\(F\)</span>, then descending <span class="math notranslate nohighlight">\(m_F\)</span>, or with <code class="docutils literal notranslate"><span class="pre">sorting='m_F'</span></code> by descending <span class="math notranslate nohighlight">\(m_F\)</span>, then descending <span class="math notranslate nohighlight">\(F\)</span>. The labels read <span class="math notranslate nohighlight">\(F, m_F\)</span>. The angular momenta of the coupled parts precede them, separated by a semicolon, only for values of <span class="math notranslate nohighlight">\(F\)</span> that occur more than once, as for three spins-1/2, where they tell the two <span class="math notranslate nohighlight">\(F = \tfrac12\)</span> multiplets apart. With <code class="docutils literal notranslate"><span class="pre">spin_half_symbols=True</span></code> a single spin-1/2 is labelled <span class="math notranslate nohighlight">\(\alpha\)</span> and <span class="math notranslate nohighlight">\(\beta\)</span> and a pair of spins-1/2 as the triplet states <span class="math notranslate nohighlight">\(T_{+1}\)</span>, <span class="math notranslate nohighlight">\(T_0\)</span>, <span class="math notranslate nohighlight">\(T_{-1}\)</span> and the singlet <span class="math notranslate nohighlight">\(S_0\)</span>. <code class="docutils literal notranslate"><span class="pre">V</span></code> is a <em>SymPy</em> matrix, and an operator <code class="docutils literal notranslate"><span class="pre">A</span></code> in the new basis is <code class="docutils literal notranslate"><span class="pre">V.H*A*V</span></code>.</p>
+<p><strong>Figures of matrices between states</strong> label the rows as bras and the columns as kets, so that each element reads <span class="math notranslate nohighlight">\(\langle a|M|b\rangle\)</span>. The two sets of states may differ, as for the change of basis <code class="docutils literal notranslate"><span class="pre">V</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">smp</span>
+
+<span class="n">spins</span> <span class="o">=</span> <span class="n">SpinOperators</span><span class="p">([</span><span class="s1">'1H'</span><span class="p">,</span> <span class="s1">'13C'</span><span class="p">])</span>
+<span class="n">_</span><span class="p">,</span> <span class="n">labels_Z</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">zeeman_states</span><span class="p">(</span><span class="n">spins</span><span class="p">)</span>
+<span class="n">states</span><span class="p">,</span> <span class="n">labels</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">coupled_states</span><span class="p">(</span><span class="n">spins</span><span class="p">)</span>
+<span class="n">V</span> <span class="o">=</span> <span class="n">smp</span><span class="o">.</span><span class="n">Matrix</span><span class="o">.</span><span class="n">hstack</span><span class="p">(</span><span class="o">*</span><span class="n">states</span><span class="p">)</span>
+<span class="n">H</span> <span class="o">=</span> <span class="n">op_H</span><span class="p">(</span><span class="n">spins</span><span class="p">,</span> <span class="p">{</span><span class="s1">'J'</span><span class="p">:</span> <span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]]},</span> <span class="n">keep_non_secular</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="n">visualize_operator</span><span class="p">(</span><span class="n">V</span><span class="p">,</span> <span class="n">bra_labels</span><span class="o">=</span><span class="n">labels_Z</span><span class="p">,</span> <span class="n">ket_labels</span><span class="o">=</span><span class="n">labels</span><span class="p">,</span> <span class="n">show_elements</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">visualize_operator</span><span class="p">((</span><span class="n">V</span><span class="o">.</span><span class="n">H</span><span class="o">*</span><span class="n">H</span><span class="o">*</span><span class="n">V</span><span class="p">)</span><span class="o">.</span><span class="n">expand</span><span class="p">(),</span> <span class="n">bra_labels</span><span class="o">=</span><span class="n">labels</span><span class="p">,</span> <span class="n">ket_labels</span><span class="o">=</span><span class="n">labels</span><span class="p">,</span> <span class="n">show_elements</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Superoperators in the ket-bra basis</strong> <span class="math notranslate nohighlight">\(|a\rangle\langle b|\)</span> of the states:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">spins</span> <span class="o">=</span> <span class="n">SpinOperators</span><span class="p">([</span><span class="s1">'13C'</span><span class="p">,</span> <span class="s1">'1H'</span><span class="p">,</span> <span class="s1">'1H'</span><span class="p">])</span>
+<span class="n">states</span><span class="p">,</span> <span class="n">labels</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">coupled_states</span><span class="p">(</span><span class="n">spins</span><span class="p">,</span> <span class="n">coupling</span><span class="o">=</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="mi">0</span><span class="p">))</span>
+<span class="n">H</span> <span class="o">=</span> <span class="n">hamiltonian_superoperator</span><span class="p">([</span><span class="s1">'13C'</span><span class="p">,</span> <span class="s1">'1H'</span><span class="p">,</span> <span class="s1">'1H'</span><span class="p">],</span> <span class="p">{</span><span class="s1">'J'</span><span class="p">:</span> <span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]]},</span> <span class="n">keep_non_secular</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">operators</span><span class="p">,</span> <span class="n">symbols</span> <span class="o">=</span> <span class="n">ket_bra_basis_and_symbols</span><span class="p">(</span><span class="n">states</span><span class="p">,</span> <span class="n">labels</span><span class="p">)</span>
+<span class="n">H</span><span class="o">.</span><span class="n">to_operator_basis</span><span class="p">(</span><span class="n">spins</span><span class="p">,</span> <span class="n">operators</span><span class="p">,</span> <span class="n">symbols</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The expectation value of <span class="math notranslate nohighlight">\(|a\rangle\langle b|\)</span> is the density matrix element <span class="math notranslate nohighlight">\(\rho_{ba} = \langle b|\rho|a\rangle\)</span>, and the inner product <span class="math notranslate nohighlight">\(\mathrm{Tr}\big((|a\rangle\langle b|)^\dagger\rho\big)\)</span> that the <code class="docutils literal notranslate"><span class="pre">generator</span></code> acts on is <span class="math notranslate nohighlight">\(\rho_{ab}\)</span>. <code class="docutils literal notranslate"><span class="pre">to_operator_basis</span></code> applies to <em>H</em>, <em>R</em> and <em>L</em> as returned by the entry points, and <code class="docutils literal notranslate"><span class="pre">equations_of_motion</span></code> then gives the equations of the new operators. It works in place, and <code class="docutils literal notranslate"><span class="pre">filter</span></code>, <code class="docutils literal notranslate"><span class="pre">element</span></code>, <code class="docutils literal notranslate"><span class="pre">rate</span></code> and <code class="docutils literal notranslate"><span class="pre">frequency</span></code> are not available afterwards. The cost grows quickly with the size of the system (about 15 s for the Hamiltonian of four spins-1/2).</p>
+<p><strong>The zero-quantum operators of a pair of spins-1/2,</strong> <span class="math notranslate nohighlight">\(A_1 = I_xS_x + I_yS_y\)</span>, <span class="math notranslate nohighlight">\(A_2 = (I_z - S_z)/2\)</span> and <span class="math notranslate nohighlight">\(A_3 = I_xS_y - I_yS_x\)</span>, where <span class="math notranslate nohighlight">\(I\)</span> is the first spin:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">spins</span> <span class="o">=</span> <span class="n">SpinOperators</span><span class="p">([</span><span class="s1">'1H'</span><span class="p">,</span> <span class="s1">'13C'</span><span class="p">])</span>
+<span class="n">H</span> <span class="o">=</span> <span class="n">hamiltonian_superoperator</span><span class="p">([</span><span class="s1">'1H'</span><span class="p">,</span> <span class="s1">'13C'</span><span class="p">],</span> <span class="p">{</span><span class="s1">'Z'</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="s1">'J'</span><span class="p">:</span> <span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]]},</span> <span class="n">keep_non_secular</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">H</span><span class="o">.</span><span class="n">to_operator_basis</span><span class="p">(</span><span class="n">spins</span><span class="p">,</span> <span class="o">*</span><span class="n">zero_quantum_operators_and_symbols</span><span class="p">(</span><span class="n">spins</span><span class="p">))</span>
+<span class="n">H</span><span class="o">.</span><span class="n">visualize</span><span class="p">(</span><span class="n">basis_symbols</span><span class="o">=</span><span class="n">H</span><span class="o">.</span><span class="n">basis_symbols</span><span class="p">,</span> <span class="n">show_elements</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">equations_of_motion</span><span class="p">(</span><span class="n">H</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The equations are those of a vector <span class="math notranslate nohighlight">\(\mathbf r = (\langle A_1\rangle, \langle A_2\rangle, \langle A_3\rangle)\)</span> precessing as <span class="math notranslate nohighlight">\(\dot{\mathbf r} = \boldsymbol\omega \times \mathbf r\)</span> with <span class="math notranslate nohighlight">\(\boldsymbol\omega = (2\pi J, \omega_I - \omega_S, 0)\)</span>. The three operators are closed under these coherent interactions, but not under dipolar relaxation, so <em>R</em> and <em>L</em> need a larger set, such as the complete ket-bra basis.</p>
+<p><strong>Spherical tensor operators between the multiplets</strong> of the total angular momentum,
+<span class="math notranslate nohighlight">\(\hat T_{K,Q}(a, b) = \sum (-1)^{F_b - m_b} \langle F_a m_a, F_b\, {-m_b} | K Q\rangle\, |a\, m_a\rangle\langle b\, m_b|\)</span>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">spins</span> <span class="o">=</span> <span class="n">SpinOperators</span><span class="p">([</span><span class="s1">'1H'</span><span class="p">,</span> <span class="s1">'13C'</span><span class="p">])</span>
+<span class="n">R</span> <span class="o">=</span> <span class="n">relaxation_superoperator</span><span class="p">([</span><span class="s1">'1H'</span><span class="p">,</span> <span class="s1">'13C'</span><span class="p">],</span> <span class="p">{</span><span class="s1">'DD'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'2'</span><span class="p">,</span> <span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]],</span> <span class="p">[</span><span class="mi">2</span><span class="p">])},</span>
+                             <span class="n">field</span><span class="o">=</span><span class="s1">'zulf'</span><span class="p">,</span> <span class="n">fast_motion_limit</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">operators</span><span class="p">,</span> <span class="n">symbols</span><span class="p">,</span> <span class="n">quantum_numbers</span> <span class="o">=</span> <span class="n">multiplet_tensor_operators_and_symbols</span><span class="p">(</span><span class="n">spins</span><span class="p">,</span> <span class="n">spin_half_symbols</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">R</span><span class="o">.</span><span class="n">to_operator_basis</span><span class="p">(</span><span class="n">spins</span><span class="p">,</span> <span class="n">operators</span><span class="p">,</span> <span class="n">symbols</span><span class="p">)</span>
+<span class="n">R</span><span class="o">.</span><span class="n">visualize</span><span class="p">(</span><span class="n">basis_symbols</span><span class="o">=</span><span class="n">R</span><span class="o">.</span><span class="n">basis_symbols</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Here <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> are multiplets of <code class="docutils literal notranslate"><span class="pre">coupled_states</span></code>, with the same <code class="docutils literal notranslate"><span class="pre">coupling</span></code> argument, and each entry of <code class="docutils literal notranslate"><span class="pre">quantum_numbers</span></code> holds <span class="math notranslate nohighlight">\(K\)</span>, <span class="math notranslate nohighlight">\(Q\)</span>, <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span>. The operators are a complete orthonormal basis. In an isotropic liquid at zero field, <em>R</em> couples only operators with equal <span class="math notranslate nohighlight">\(K\)</span> and <span class="math notranslate nohighlight">\(Q\)</span>. The operators are eigenoperators of the J-coupling Hamiltonian only if the coupled states are its eigenstates, which holds for a pair, and for an XA<span class="math notranslate nohighlight">\(_n\)</span> system when the equivalent A spins are coupled first.</p>
+<p>A set of operators that is not complete has to be closed under the dynamics, and the operators have to be mutually orthogonal. Otherwise <code class="docutils literal notranslate"><span class="pre">to_operator_basis</span></code> raises an error. Any other such set can be given in the same way.</p>
+<p><strong>Note:</strong> the semiclassical equations of motion are written for deviations from thermal equilibrium, which is exact only in the high-field limit. Set <code class="docutils literal notranslate"><span class="pre">set_relaxation_theory('qm')</span></code> to write the coherent equations for the expectation values themselves.</p>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="usage.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Usage</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="time_evolution.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Symbolic time evolution</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Perttu Hilla, Joni Eronen
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Perttu Hilla, Joni Eronen.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

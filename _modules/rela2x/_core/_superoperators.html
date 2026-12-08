@@ -1,0 +1,1255 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>rela2x._core._superoperators &#8212; Rela²x 0.0.5</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../../_static/documentation_options.js?v=6424ca4d"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/rela2x/_core/_superoperators';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Rela²x 0.0.5</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../usage.html">Usage</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Topics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../bases.html">State and operator bases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../time_evolution.html">Symbolic time evolution</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../amplitudes.html">The amplitudes G(0)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../high_field_approximation.html">The high-field approximation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../zero_to_ultralow_field.html">Relaxation at zero to ultralow field</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Examples: relaxation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/relaxation/single_spin_csa.html">Relaxation of a single spin by CSA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/relaxation/dipolar_pair.html">Dipolar relaxation of a spin pair</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/relaxation/cross_correlation_and_filtering.html">Cross-correlation and filtering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/relaxation/three_spin_system.html">A three-spin system</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/relaxation/rates_from_interaction_parameters.html">Relaxation rates from the interaction parameters</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Examples: coherent dynamics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/coherent_dynamics/hamiltonian.html">The Hamiltonian superoperator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/coherent_dynamics/liouvillian.html">The Liouvillian</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/coherent_dynamics/residual_couplings.html">Residual dipolar and quadrupolar couplings</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Examples: equations of motion</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/equations_of_motion/expectation_values.html">Expectation values and inner products</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/equations_of_motion/analytic_solution.html">Analytic solution of the equations of motion</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Examples: zero field</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/zero_field/zeeman_and_coupled_states.html">Zeeman and coupled states</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/zero_field/operator_bases.html">Operator bases at zero field</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/zero_field/time_evolution_in_hilbert_space.html">Time evolution in Hilbert space</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/zero_field/relaxation_at_zero_field.html">Relaxation at zero field</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../api.html">API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../releases.html">Releases</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/hillaper/Rela2x" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1></h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for rela2x._core._superoperators</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""</span>
+<span class="sd">Superoperators for Liouville space.</span>
+
+<span class="sd">The module contains the vectorization of Hilbert-space operators together with</span>
+<span class="sd">the left- and right-multiplication, commutation, and</span>
+<span class="sd">double-commutation superoperators built from them, and the `Operator` and</span>
+<span class="sd">`Superoperator` classes that wrap a matrix representation of either into a</span>
+<span class="sd">physics object with its own symbols, functions and basis machinery.</span>
+<span class="sd">"""</span>
+
+<span class="c1"># NOTE: Postponed evaluation of annotations, so that the modern union syntax can be</span>
+<span class="c1"># used in type hints while the package keeps supporting the Python versions declared</span>
+<span class="c1"># in pyproject.toml.</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">defaultdict</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">smp</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">rela2x._core._basis</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">S_index_from_string</span><span class="p">,</span>
+    <span class="n">T_index_from_string</span><span class="p">,</span>
+    <span class="n">basis_index_position</span><span class="p">,</span>
+    <span class="n">basis_operators_from_indices</span><span class="p">,</span>
+    <span class="n">coherence_order_filter</span><span class="p">,</span>
+    <span class="n">spin_order_filter</span><span class="p">,</span>
+    <span class="n">type_filter</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rela2x._core._la</span><span class="w"> </span><span class="kn">import</span> <span class="n">Kronecker_product</span><span class="p">,</span> <span class="n">op_change_of_basis</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rela2x._core._operators</span><span class="w"> </span><span class="kn">import</span> <span class="n">SpinOperators</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rela2x._core._product_basis</span><span class="w"> </span><span class="kn">import</span> <span class="n">_nonzero_elements</span><span class="p">,</span> <span class="n">sparse_add</span><span class="p">,</span> <span class="n">sparse_matmul</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rela2x._core._status</span><span class="w"> </span><span class="kn">import</span> <span class="n">status</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rela2x._core._visualization</span><span class="w"> </span><span class="kn">import</span> <span class="n">visualize_operator</span>
+
+
+<span class="c1"># Vectorizations:</span>
+<div class="viewcode-block" id="vectorize">
+<a class="viewcode-back" href="../../../api.html#rela2x.vectorize">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">vectorize</span><span class="p">(</span><span class="n">op</span><span class="p">:</span> <span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">Matrix</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Vectorize a matrix into a Liouville-space (super)vector.</span>
+
+<span class="sd">    NOTE: Uses the row-wise vectorization convention, consistent with the</span>
+<span class="sd">    rest of the superoperator definitions in this module.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    op : sympy.Matrix</span>
+<span class="sd">        Matrix (Hilbert-space operator) to be vectorized.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    sympy.Matrix</span>
+<span class="sd">        Column vector containing the row-flattened elements of `op`.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">smp</span><span class="o">.</span><span class="n">Matrix</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">op</span><span class="p">)</span><span class="o">.</span><span class="n">flatten</span><span class="p">())</span></div>
+
+
+
+<div class="viewcode-block" id="vectorize_all">
+<a class="viewcode-back" href="../../../api.html#rela2x.vectorize_all">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">vectorize_all</span><span class="p">(</span><span class="n">ops</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Matrix</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Vectorize a list of matrices into Liouville-space (super)vectors.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    ops : list of sympy.Matrix</span>
+<span class="sd">        Matrices (Hilbert-space operators) to be vectorized.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    list of sympy.Matrix</span>
+<span class="sd">        Vectorized form of each operator in `ops`.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">vectorize</span><span class="p">(</span><span class="n">op</span><span class="p">)</span> <span class="k">for</span> <span class="n">op</span> <span class="ow">in</span> <span class="n">ops</span><span class="p">]</span></div>
+
+
+
+<span class="c1"># Liouville-space matrix representations:</span>
+<div class="viewcode-block" id="sop_right_mul">
+<a class="viewcode-back" href="../../../api.html#rela2x.sop_right_mul">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">sop_right_mul</span><span class="p">(</span><span class="n">op</span><span class="p">:</span> <span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build the right-multiplication superoperator of a Hilbert-space operator.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    op : sympy.Matrix</span>
+<span class="sd">        Hilbert-space operator.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    sympy.Matrix</span>
+<span class="sd">        Right-multiplication superoperator corresponding to `op`.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">Kronecker_product</span><span class="p">(</span><span class="n">smp</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">op</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="n">op</span><span class="o">.</span><span class="n">T</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="sop_left_mul">
+<a class="viewcode-back" href="../../../api.html#rela2x.sop_left_mul">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">sop_left_mul</span><span class="p">(</span><span class="n">op</span><span class="p">:</span> <span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build the left-multiplication superoperator of a Hilbert-space operator.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    op : sympy.Matrix</span>
+<span class="sd">        Hilbert-space operator.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    sympy.Matrix</span>
+<span class="sd">        Left-multiplication superoperator corresponding to `op`.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">Kronecker_product</span><span class="p">(</span><span class="n">op</span><span class="p">,</span> <span class="n">smp</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">op</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span></div>
+
+
+
+<div class="viewcode-block" id="sop_commutator">
+<a class="viewcode-back" href="../../../api.html#rela2x.sop_commutator">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">sop_commutator</span><span class="p">(</span><span class="n">op</span><span class="p">:</span> <span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build the commutation superoperator of a Hilbert-space operator.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    op : sympy.Matrix</span>
+<span class="sd">        Hilbert-space operator.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    sympy.Matrix</span>
+<span class="sd">        Commutation superoperator corresponding to `op`.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">sop_left_mul</span><span class="p">(</span><span class="n">op</span><span class="p">)</span> <span class="o">-</span> <span class="n">sop_right_mul</span><span class="p">(</span><span class="n">op</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="sop_double_commutator">
+<a class="viewcode-back" href="../../../api.html#rela2x.sop_double_commutator">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">sop_double_commutator</span><span class="p">(</span>
+    <span class="n">op1</span><span class="p">:</span> <span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">,</span>
+    <span class="n">op2</span><span class="p">:</span> <span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build the double-commutation superoperator of two Hilbert-space operators.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    op1 : sympy.Matrix</span>
+<span class="sd">        First Hilbert-space operator.</span>
+<span class="sd">    op2 : sympy.Matrix</span>
+<span class="sd">        Second Hilbert-space operator.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    sympy.Matrix</span>
+<span class="sd">        Double-commutation superoperator, i.e. the product of the</span>
+<span class="sd">        commutation superoperators of `op1` and `op2`.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">sop_commutator</span><span class="p">(</span><span class="n">op1</span><span class="p">)</span> <span class="o">@</span> <span class="n">sop_commutator</span><span class="p">(</span><span class="n">op2</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="sop_D">
+<a class="viewcode-back" href="../../../api.html#rela2x.sop_D">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">sop_D</span><span class="p">(</span>
+    <span class="n">op1</span><span class="p">:</span> <span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">,</span>
+    <span class="n">op2</span><span class="p">:</span> <span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build the Lindbladian dissipation superoperator of two Hilbert-space operators.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    op1 : sympy.Matrix</span>
+<span class="sd">        First Hilbert-space operator.</span>
+<span class="sd">    op2 : sympy.Matrix</span>
+<span class="sd">        Second Hilbert-space operator.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    sympy.Matrix</span>
+<span class="sd">        Lindbladian dissipation superoperator corresponding to `op1` and `op2`.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">sop_left_mul</span><span class="p">(</span><span class="n">op1</span><span class="p">)</span> <span class="o">@</span> <span class="n">sop_right_mul</span><span class="p">(</span><span class="n">op2</span><span class="p">)</span>\
+           <span class="o">-</span> <span class="n">smp</span><span class="o">.</span><span class="n">Rational</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">sop_left_mul</span><span class="p">(</span><span class="n">op2</span> <span class="o">@</span> <span class="n">op1</span><span class="p">)</span> <span class="o">+</span> <span class="n">sop_right_mul</span><span class="p">(</span><span class="n">op2</span> <span class="o">@</span> <span class="n">op1</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="Operator">
+<a class="viewcode-back" href="../../../api.html#rela2x.Operator">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Operator</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    General class for operators.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    op : sympy.Matrix</span>
+<span class="sd">        Matrix representation of the operator.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    op : sympy.Matrix</span>
+<span class="sd">        Matrix representation of the operator.</span>
+<span class="sd">    symbols_in : list of sympy.Symbol</span>
+<span class="sd">        Symbols appearing in the matrix representation of the operator.</span>
+<span class="sd">    functions_in : list of sympy.Function</span>
+<span class="sd">        Functions appearing in the matrix representation of the operator.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If `op` is not a SymPy matrix.</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">op</span><span class="p">:</span> <span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Initialise the operator and extract its symbols and functions.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        op : sympy.Matrix</span>
+<span class="sd">            Matrix representation of the operator.</span>
+<span class="sd">        """</span>
+
+        <span class="c1"># Check that the input is a SymPy matrix.</span>
+        <span class="c1"># NOTE: MatrixBase covers both the mutable and the immutable dense matrix types.</span>
+        <span class="c1"># SymPy operations such as simplify() return immutable matrices, so both occur in practice.</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">op</span><span class="p">,</span> <span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"The operator input for the Operator class has to be a SymPy matrix."</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">op</span> <span class="o">=</span> <span class="n">op</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">symbols_in</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_symbols</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">functions_in</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_functions</span><span class="p">()</span>
+
+    <span class="c1"># Matrix algebra</span>
+<div class="viewcode-block" id="Operator.to_basis">
+<a class="viewcode-back" href="../../../api.html#rela2x.Operator.to_basis">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_basis</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">basis</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">],</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Convert `self.op` to a different basis.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        basis : list of sympy.Matrix</span>
+<span class="sd">            New basis operators.</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">op</span> <span class="o">=</span> <span class="n">op_change_of_basis</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">op</span><span class="p">,</span> <span class="n">basis</span><span class="p">)</span></div>
+
+
+    <span class="c1"># Symbols, functions and substitutions</span>
+<div class="viewcode-block" id="Operator.get_symbols">
+<a class="viewcode-back" href="../../../api.html#rela2x.Operator.get_symbols">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_symbols</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Get the symbols appearing in `self.op`.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        list of sympy.Symbol</span>
+<span class="sd">            Symbols appearing in the operator, sorted alphabetically.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">op</span><span class="o">.</span><span class="n">free_symbols</span><span class="p">),</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">x</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="Operator.get_functions">
+<a class="viewcode-back" href="../../../api.html#rela2x.Operator.get_functions">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_functions</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Function</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Get the functions appearing in `self.op`.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        list of sympy.Function</span>
+<span class="sd">            Functions appearing in the operator, sorted alphabetically.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">op</span><span class="o">.</span><span class="n">atoms</span><span class="p">(</span><span class="n">smp</span><span class="o">.</span><span class="n">Function</span><span class="p">)),</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">x</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="Operator.substitute">
+<a class="viewcode-back" href="../../../api.html#rela2x.Operator.substitute">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">substitute</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">substitutions_dict</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Substitute symbols and functions in `self.op` with numerical values.</span>
+
+<span class="sd">        NOTE: Useful for converting a symbolic SymPy expression to a</span>
+<span class="sd">        numerical NumPy array.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        substitutions_dict : dict</span>
+<span class="sd">            Substitutions of the form ``{symbol: value}``.</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">op</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">op</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">substitutions_dict</span><span class="p">)</span>
+
+        <span class="c1"># Update symbols_in and functions_in to reflect the substitution.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">symbols_in</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_symbols</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">functions_in</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_functions</span><span class="p">()</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_replace</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">replacements</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Replace symbols and functions in `self.op` by other expressions.</span>
+
+<span class="sd">        NOTE: Exact replacement of whole subexpressions, much faster than the</span>
+<span class="sd">        algebraic matching of `substitute`. All replacements are made at once.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        replacements : dict</span>
+<span class="sd">            Replacements of the form ``{symbol or function: SymPy expression}``.</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">op</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">op</span><span class="o">.</span><span class="n">xreplace</span><span class="p">(</span><span class="n">replacements</span><span class="p">)</span>
+
+        <span class="c1"># Update symbols_in and functions_in to reflect the replacement.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">symbols_in</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_symbols</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">functions_in</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_functions</span><span class="p">()</span>
+
+    <span class="c1"># Visualization</span>
+<div class="viewcode-block" id="Operator.visualize">
+<a class="viewcode-back" href="../../../api.html#rela2x.Operator.visualize">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">visualize</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">rows_start</span><span class="p">:</span> <span class="nb">int</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+        <span class="n">rows_end</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">basis_symbols</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">fontsize</span><span class="p">:</span> <span class="nb">int</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
+        <span class="n">show_elements</span><span class="p">:</span> <span class="nb">bool</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Visualize `self.op`. See `visualize_operator` for more information.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        rows_start : int, optional</span>
+<span class="sd">            Starting row/column index for the visualization. Default is 0.</span>
+<span class="sd">        rows_end : int, optional</span>
+<span class="sd">            Ending row/column index for the visualization. Default is None (last index).</span>
+<span class="sd">        basis_symbols : list of sympy.Symbol, optional</span>
+<span class="sd">            Basis operator symbols, drawn as a legend for the basis states. Default is None.</span>
+<span class="sd">        fontsize : int, optional</span>
+<span class="sd">            Font size for the basis symbol labels and the matrix elements. Default is 8.</span>
+<span class="sd">        show_elements : bool, optional</span>
+<span class="sd">            Whether to write the nonzero matrix elements into the figure. Default is False.</span>
+<span class="sd">        """</span>
+        <span class="n">visualize_operator</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">op</span><span class="p">,</span> <span class="n">rows_start</span><span class="o">=</span><span class="n">rows_start</span><span class="p">,</span> <span class="n">rows_end</span><span class="o">=</span><span class="n">rows_end</span><span class="p">,</span>
+                           <span class="n">basis_symbols</span><span class="o">=</span><span class="n">basis_symbols</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="n">fontsize</span><span class="p">,</span> <span class="n">show_elements</span><span class="o">=</span><span class="n">show_elements</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="Superoperator">
+<a class="viewcode-back" href="../../../api.html#rela2x.Superoperator">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Superoperator</span><span class="p">(</span><span class="n">Operator</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    General class for superoperators. Inherits from `Operator`.</span>
+
+<span class="sd">    See `Operator` for more information.</span>
+
+<span class="sd">    NOTE: The basis the superoperator is expressed in is carried alongside its</span>
+<span class="sd">    matrix representation, so that matrix elements can be looked up and</span>
+<span class="sd">    filtered by the operators they connect.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    sop : sympy.Matrix</span>
+<span class="sd">        Matrix representation of the superoperator.</span>
+<span class="sd">    basis_symbols : list of sympy.Symbol, optional</span>
+<span class="sd">        Basis operator symbols. Default is None.</span>
+<span class="sd">    basis_norms : list of sympy.Expr, optional</span>
+<span class="sd">        Liouville norms of the (unnormalized) basis operators. Default is None.</span>
+<span class="sd">    basis_indices : list of tuple, optional</span>
+<span class="sd">        Basis operator indices, used for matrix element lookups and filtering. Default is None.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    basis_symbols : list of sympy.Symbol</span>
+<span class="sd">        Basis operator symbols.</span>
+<span class="sd">    basis_norms : list of sympy.Expr</span>
+<span class="sd">        Liouville norms of the (unnormalized) basis operators.</span>
+<span class="sd">    basis_indices : list of tuple</span>
+<span class="sd">        Basis operator indices, used for matrix element lookups and filtering.</span>
+<span class="sd">    """</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">sop</span><span class="p">:</span> <span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">,</span>
+        <span class="n">basis_symbols</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">basis_norms</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">basis_indices</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Initialise the superoperator and extract its symbols and functions.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        sop : sympy.Matrix</span>
+<span class="sd">            Matrix representation of the superoperator.</span>
+<span class="sd">        basis_symbols : list of sympy.Symbol, optional</span>
+<span class="sd">            Basis operator symbols. Default is None.</span>
+<span class="sd">        basis_norms : list of sympy.Expr, optional</span>
+<span class="sd">            Liouville norms of the (unnormalized) basis operators. Default is None.</span>
+<span class="sd">        basis_indices : list of tuple, optional</span>
+<span class="sd">            Basis operator indices, used for matrix element lookups and filtering. Default is None.</span>
+<span class="sd">        """</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">sop</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">basis_symbols</span> <span class="o">=</span> <span class="n">basis_symbols</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">basis_norms</span> <span class="o">=</span> <span class="n">basis_norms</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">basis_indices</span> <span class="o">=</span> <span class="n">basis_indices</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">generator</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Generator of the equation of motion, defined by ``d/dt v = generator @ v``.</span>
+
+<span class="sd">        NOTE: The vector v holds the Liouville-space inner products</span>
+<span class="sd">        ``v_k = Tr(B_k^dagger rho)`` of the basis operators B_k with the density</span>
+<span class="sd">        operator, the coordinates of rho along the basis. For a Hermitian B_k</span>
+<span class="sd">        this is the expectation value ``&lt;B_k&gt; = Tr(B_k rho)``, and in general</span>
+<span class="sd">        its complex conjugate, see `expectation_value_generator`.</span>
+
+<span class="sd">        NOTE: Subclasses whose sign convention differs from that of the</span>
+<span class="sd">        generator override this property, so that every superoperator carries</span>
+<span class="sd">        its own convention and the equations of motion can be assembled from</span>
+<span class="sd">        any of them without further branching.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        sympy.Matrix</span>
+<span class="sd">            Matrix representation of the generator.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">op</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">expectation_value_generator</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Generator of the equation of motion of the expectation values,</span>
+<span class="sd">        ``d/dt &lt;B&gt; = expectation_value_generator @ &lt;B&gt;``, with ``&lt;B_k&gt; = Tr(B_k rho)``.</span>
+
+<span class="sd">        NOTE: Since rho is Hermitian, ``&lt;B_k&gt; = Tr(B_k rho)`` is the complex</span>
+<span class="sd">        conjugate of the inner product ``Tr(B_k^dagger rho)`` that `generator`</span>
+<span class="sd">        acts on, and it follows the complex conjugate of `generator`. The</span>
+<span class="sd">        conjugation is made by replacing the imaginary unit with its negative,</span>
+<span class="sd">        which assumes that all symbols and functions of the superoperator</span>
+<span class="sd">        (frequencies, couplings, spectral densities) are real. The two</span>
+<span class="sd">        generators are equal for a basis of Hermitian operators, such as the</span>
+<span class="sd">        Cartesian one, and differ for the others, for example the</span>
+<span class="sd">        spherical tensor operators with a nonzero projection q.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        sympy.Matrix</span>
+<span class="sd">            Matrix representation of the generator of the expectation values.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">generator</span><span class="o">.</span><span class="n">xreplace</span><span class="p">({</span><span class="n">smp</span><span class="o">.</span><span class="n">I</span><span class="p">:</span> <span class="o">-</span><span class="n">smp</span><span class="o">.</span><span class="n">I</span><span class="p">})</span>
+
+    <span class="c1"># Change of basis for superoperators</span>
+<div class="viewcode-block" id="Superoperator.to_basis">
+<a class="viewcode-back" href="../../../api.html#rela2x.Superoperator.to_basis">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_basis</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">basis</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">],</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Convert `self.op` to a different basis.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        basis : list of sympy.Matrix</span>
+<span class="sd">            New basis operators (in Hilbert space; vectorized internally</span>
+<span class="sd">            before the Liouville-space change of basis).</span>
+<span class="sd">        """</span>
+        <span class="n">basis_vectorized</span> <span class="o">=</span> <span class="n">vectorize_all</span><span class="p">(</span><span class="n">basis</span><span class="p">)</span>
+
+        <span class="c1"># Record the start time for status reporting.</span>
+        <span class="n">time_start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+        <span class="n">status</span><span class="p">(</span><span class="s1">'Changing basis...'</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">op</span> <span class="o">=</span> <span class="n">op_change_of_basis</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">op</span><span class="p">,</span> <span class="n">basis_vectorized</span><span class="p">)</span>
+
+        <span class="n">status</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Basis changed in </span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">time_start</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> seconds.</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Superoperator.to_observables">
+<a class="viewcode-back" href="../../../api.html#rela2x.Superoperator.to_observables">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_observables</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Fix the basis operator normalization in `self.op`, in order to obtain</span>
+<span class="sd">        matrix elements and equations of motion that correspond to observables.</span>
+
+<span class="sd">        NOTE: The rescaling is the diagonal similarity transform</span>
+<span class="sd">        ``diag(basis_norms) @ self.op @ diag(basis_norms)^-1``, and is</span>
+<span class="sd">        therefore linear in `self.op`. Applying it separately to the coherent</span>
+<span class="sd">        and incoherent parts of a Liouvillian and combining them afterwards is</span>
+<span class="sd">        thus equivalent to applying it to their combination.</span>
+
+<span class="sd">        NOTE: Not idempotent. Calling this method twice on the same object</span>
+<span class="sd">        rescales `self.op` a second time, silently producing incorrect</span>
+<span class="sd">        matrix elements and equations of motion.</span>
+<span class="sd">        """</span>
+        <span class="n">op</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">op</span>
+        <span class="n">norms</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">basis_norms</span>
+
+        <span class="c1"># Rescale every matrix element by the norms of its row and column basis operators.</span>
+        <span class="c1"># NOTE: A new matrix is constructed, so that the method also accepts an immutable</span>
+        <span class="c1"># self.op, as returned by, e.g., simplify().</span>
+        <span class="n">rescaled</span> <span class="o">=</span> <span class="n">smp</span><span class="o">.</span><span class="n">Matrix</span><span class="p">(</span><span class="n">op</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">op</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+                              <span class="k">lambda</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">:</span> <span class="n">op</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">norms</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">/</span> <span class="n">norms</span><span class="p">[</span><span class="n">j</span><span class="p">]))</span>
+
+        <span class="c1"># Simplify the superoperator.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">op</span> <span class="o">=</span> <span class="n">smp</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="n">rescaled</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Superoperator.to_operator_basis">
+<a class="viewcode-back" href="../../../api.html#rela2x.Superoperator.to_operator_basis">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_operator_basis</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">spin_operators</span><span class="p">:</span> <span class="n">SpinOperators</span><span class="p">,</span>
+        <span class="n">operators</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">],</span>
+        <span class="n">symbols</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">],</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Express the superoperator, and thereby its equations of motion, in a</span>
+<span class="sd">        given set of operators.</span>
+
+<span class="sd">        The Liouville-space inner products of the new operators with the density</span>
+<span class="sd">        operator, ``Tr(O^dagger rho)``, are linear combinations of those of the</span>
+<span class="sd">        current product basis, and the superoperator is transformed accordingly.</span>
+<span class="sd">        The expectation values ``Tr(O rho)`` are their complex conjugates, see</span>
+<span class="sd">        `expectation_value_generator`. The operators may be a</span>
+<span class="sd">        complete basis, e.g. from `ket_bra_basis_and_symbols`, or a subset that</span>
+<span class="sd">        is closed under the dynamics, e.g. from `zero_quantum_operators_and_symbols`.</span>
+
+<span class="sd">        NOTE: Applies to a superoperator in a product operator basis that is</span>
+<span class="sd">        normalised to observables, as returned by the entry points such as</span>
+<span class="sd">        `hamiltonian_superoperator`. This differs from `to_basis`, which starts</span>
+<span class="sd">        from the Zeeman-basis representation.</span>
+
+<span class="sd">        NOTE: In-place and irreversible. The new operators have no basis</span>
+<span class="sd">        operator indices, so that `filter`, `element`, `rate` and `frequency`</span>
+<span class="sd">        are not available afterwards, and `to_observables` must not be called</span>
+<span class="sd">        on the result, because the matrix is already in the normalisation of the new operators.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        spin_operators : SpinOperators</span>
+<span class="sd">            Spin system of the superoperator.</span>
+<span class="sd">        operators : list of sympy.Matrix</span>
+<span class="sd">            Mutually orthogonal operators in the Zeeman product basis.</span>
+<span class="sd">        symbols : list of sympy.Expr</span>
+<span class="sd">            Symbols of the operators.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If the superoperator is no longer in a product operator basis, if</span>
+<span class="sd">            the operators are not mutually orthogonal or not contained in the</span>
+<span class="sd">            basis, or if the set is not closed under the dynamics.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">basis_indices</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"The superoperator has to be in a product operator basis."</span><span class="p">)</span>
+
+        <span class="c1"># Record the start time for status reporting.</span>
+        <span class="n">time_start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+        <span class="n">status</span><span class="p">(</span><span class="s1">'Changing to the operator basis...'</span><span class="p">)</span>
+
+        <span class="n">new</span> <span class="o">=</span> <span class="p">[</span><span class="n">_nonzero_elements</span><span class="p">(</span><span class="n">op</span><span class="p">)</span> <span class="k">for</span> <span class="n">op</span> <span class="ow">in</span> <span class="n">operators</span><span class="p">]</span>
+        <span class="n">old</span> <span class="o">=</span> <span class="p">[</span><span class="n">_nonzero_elements</span><span class="p">(</span><span class="n">op</span><span class="p">)</span> <span class="k">for</span> <span class="n">op</span> <span class="ow">in</span> <span class="n">basis_operators_from_indices</span><span class="p">(</span><span class="n">spin_operators</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">basis_indices</span><span class="p">)]</span>
+
+        <span class="c1"># Collect the product basis operators that are nonzero at each matrix position.</span>
+        <span class="n">old_at_position</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">elements</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">old</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">position</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">elements</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                <span class="n">old_at_position</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">position</span><span class="p">,</span> <span class="p">[])</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">i</span><span class="p">,</span> <span class="n">value</span><span class="p">))</span>
+
+        <span class="c1"># Check the orthogonality of the new operators and collect their squared norms.</span>
+        <span class="n">norms_squared</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">elements_k</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">new</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">l</span><span class="p">,</span> <span class="n">elements_l</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">new</span><span class="p">[:</span><span class="n">k</span><span class="o">+</span><span class="mi">1</span><span class="p">]):</span>
+                <span class="n">bracket</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">((</span><span class="n">smp</span><span class="o">.</span><span class="n">conjugate</span><span class="p">(</span><span class="n">value</span><span class="p">)</span><span class="o">*</span><span class="n">elements_l</span><span class="p">[</span><span class="n">position</span><span class="p">]</span>
+                               <span class="k">for</span> <span class="n">position</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">elements_k</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">position</span> <span class="ow">in</span> <span class="n">elements_l</span><span class="p">),</span> <span class="n">smp</span><span class="o">.</span><span class="n">S</span><span class="o">.</span><span class="n">Zero</span><span class="p">)</span>
+                <span class="n">bracket</span> <span class="o">=</span> <span class="n">smp</span><span class="o">.</span><span class="n">expand</span><span class="p">(</span><span class="n">bracket</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">l</span> <span class="o">==</span> <span class="n">k</span><span class="p">:</span>
+                    <span class="n">norms_squared</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">bracket</span><span class="p">)</span>
+                <span class="k">elif</span> <span class="n">smp</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="n">bracket</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"The operators </span><span class="si">{</span><span class="n">l</span><span class="si">}</span><span class="s2"> and </span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2"> are not orthogonal."</span><span class="p">)</span>
+
+        <span class="c1"># Build the maps between the two sets of expectation values, stored as columns.</span>
+        <span class="n">to_new</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">from_new</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">elements</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">new</span><span class="p">):</span>
+            <span class="n">overlaps</span> <span class="o">=</span> <span class="p">{}</span>
+            <span class="k">for</span> <span class="n">position</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">elements</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">value_old</span> <span class="ow">in</span> <span class="n">old_at_position</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">position</span><span class="p">,</span> <span class="p">[]):</span>
+                    <span class="n">overlaps</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">overlaps</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="n">smp</span><span class="o">.</span><span class="n">conjugate</span><span class="p">(</span><span class="n">value_old</span><span class="p">)</span><span class="o">*</span><span class="n">value</span>
+            <span class="n">overlaps</span> <span class="o">=</span> <span class="p">{</span><span class="n">i</span><span class="p">:</span> <span class="n">smp</span><span class="o">.</span><span class="n">expand</span><span class="p">(</span><span class="n">overlap</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">overlap</span> <span class="ow">in</span> <span class="n">overlaps</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+
+            <span class="c1"># A filtered basis may not contain every operator needed.</span>
+            <span class="n">inside</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">((</span><span class="n">smp</span><span class="o">.</span><span class="n">conjugate</span><span class="p">(</span><span class="n">overlap</span><span class="p">)</span><span class="o">*</span><span class="n">overlap</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">basis_norms</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">**</span><span class="mi">2</span>
+                          <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">overlap</span> <span class="ow">in</span> <span class="n">overlaps</span><span class="o">.</span><span class="n">items</span><span class="p">()),</span> <span class="n">smp</span><span class="o">.</span><span class="n">S</span><span class="o">.</span><span class="n">Zero</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">smp</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="n">inside</span> <span class="o">-</span> <span class="n">norms_squared</span><span class="p">[</span><span class="n">k</span><span class="p">])</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"The operator </span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2"> is not contained in the basis of the superoperator."</span><span class="p">)</span>
+
+            <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">overlap</span> <span class="ow">in</span> <span class="n">overlaps</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                <span class="k">if</span> <span class="n">overlap</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="n">to_new</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="p">{})[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">smp</span><span class="o">.</span><span class="n">conjugate</span><span class="p">(</span><span class="n">overlap</span><span class="p">)</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">basis_norms</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">**</span><span class="mi">2</span>
+                    <span class="n">from_new</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="p">{})[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">overlap</span> <span class="o">/</span> <span class="n">norms_squared</span><span class="p">[</span><span class="n">k</span><span class="p">]</span>
+
+        <span class="c1"># Split the superoperator into numerical matrices, one for every symbolic factor.</span>
+        <span class="c1"># NOTE: This keeps the arithmetic of the transformation numerical, which is much faster.</span>
+        <span class="n">parts</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">),</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">_nonzero_elements</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">op</span><span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="k">for</span> <span class="n">term</span> <span class="ow">in</span> <span class="n">smp</span><span class="o">.</span><span class="n">Add</span><span class="o">.</span><span class="n">make_args</span><span class="p">(</span><span class="n">smp</span><span class="o">.</span><span class="n">expand</span><span class="p">(</span><span class="n">value</span><span class="p">)):</span>
+                <span class="n">dependencies</span> <span class="o">=</span> <span class="n">term</span><span class="o">.</span><span class="n">free_symbols</span> <span class="o">|</span> <span class="n">term</span><span class="o">.</span><span class="n">atoms</span><span class="p">(</span><span class="n">smp</span><span class="o">.</span><span class="n">Function</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">dependencies</span><span class="p">:</span>
+                    <span class="n">number</span><span class="p">,</span> <span class="n">factor</span> <span class="o">=</span> <span class="n">term</span><span class="o">.</span><span class="n">as_independent</span><span class="p">(</span><span class="o">*</span><span class="n">dependencies</span><span class="p">,</span> <span class="n">as_Add</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">number</span><span class="p">,</span> <span class="n">factor</span> <span class="o">=</span> <span class="n">term</span><span class="p">,</span> <span class="n">smp</span><span class="o">.</span><span class="n">S</span><span class="o">.</span><span class="n">One</span>
+                <span class="n">column</span> <span class="o">=</span> <span class="n">parts</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">factor</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">j</span><span class="p">,</span> <span class="p">{})</span>
+                <span class="n">column</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">column</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="n">number</span>
+
+        <span class="c1"># Transform every part and test whether the new expectation values evolve among themselves.</span>
+        <span class="c1"># NOTE: A complete set is always closed.</span>
+        <span class="n">incomplete</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">operators</span><span class="p">)</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">basis_indices</span><span class="p">)</span>
+        <span class="n">elements</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">list</span><span class="p">)</span>
+        <span class="n">leftovers</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">list</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">factor</span><span class="p">,</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">parts</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">rows</span> <span class="o">=</span> <span class="n">sparse_matmul</span><span class="p">(</span><span class="n">to_new</span><span class="p">,</span> <span class="n">part</span><span class="p">)</span>
+            <span class="n">transformed</span> <span class="o">=</span> <span class="n">sparse_matmul</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">from_new</span><span class="p">)</span>
+            <span class="n">collected</span> <span class="o">=</span> <span class="p">[(</span><span class="n">elements</span><span class="p">,</span> <span class="n">transformed</span><span class="p">)]</span>
+            <span class="k">if</span> <span class="n">incomplete</span><span class="p">:</span>
+                <span class="n">collected</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">leftovers</span><span class="p">,</span> <span class="n">sparse_add</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">sparse_matmul</span><span class="p">(</span><span class="n">transformed</span><span class="p">,</span> <span class="n">to_new</span><span class="p">),</span> <span class="o">-</span><span class="mi">1</span><span class="p">)))</span>
+            <span class="k">for</span> <span class="n">target</span><span class="p">,</span> <span class="n">matrix</span> <span class="ow">in</span> <span class="n">collected</span><span class="p">:</span>
+                <span class="k">for</span> <span class="n">column</span><span class="p">,</span> <span class="n">values</span> <span class="ow">in</span> <span class="n">matrix</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                    <span class="k">for</span> <span class="n">row</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">values</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                        <span class="n">target</span><span class="p">[</span><span class="n">row</span><span class="p">,</span> <span class="n">column</span><span class="p">]</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">factor</span><span class="o">*</span><span class="n">term</span>
+                                                   <span class="k">for</span> <span class="n">term</span> <span class="ow">in</span> <span class="n">smp</span><span class="o">.</span><span class="n">Add</span><span class="o">.</span><span class="n">make_args</span><span class="p">(</span><span class="n">smp</span><span class="o">.</span><span class="n">expand_mul</span><span class="p">(</span><span class="n">value</span><span class="p">)))</span>
+
+        <span class="c1"># A nonzero residual means that further operators take part in the dynamics.</span>
+        <span class="n">residual</span> <span class="o">=</span> <span class="p">(</span><span class="n">smp</span><span class="o">.</span><span class="n">Add</span><span class="p">(</span><span class="o">*</span><span class="n">terms</span><span class="p">)</span> <span class="k">for</span> <span class="n">terms</span> <span class="ow">in</span> <span class="n">leftovers</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+        <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">value</span> <span class="o">!=</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">smp</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">residual</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"The set of operators is not closed under the dynamics. "</span>
+                             <span class="s2">"Add the missing operators or use a complete basis."</span><span class="p">)</span>
+
+        <span class="c1"># Assemble the matrix.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">op</span> <span class="o">=</span> <span class="n">smp</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">operators</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">operators</span><span class="p">))</span>
+        <span class="k">for</span> <span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">column</span><span class="p">),</span> <span class="n">terms</span> <span class="ow">in</span> <span class="n">elements</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">op</span><span class="p">[</span><span class="n">row</span><span class="p">,</span> <span class="n">column</span><span class="p">]</span> <span class="o">=</span> <span class="n">smp</span><span class="o">.</span><span class="n">Add</span><span class="p">(</span><span class="o">*</span><span class="n">terms</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">basis_symbols</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">symbols</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">basis_norms</span> <span class="o">=</span> <span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">norm_squared</span><span class="p">)</span> <span class="k">for</span> <span class="n">norm_squared</span> <span class="ow">in</span> <span class="n">norms_squared</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">basis_indices</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="c1"># Update symbols_in and functions_in to reflect the change of basis.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">symbols_in</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_symbols</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">functions_in</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_functions</span><span class="p">()</span>
+
+        <span class="n">status</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Operator basis changed in </span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">time_start</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> seconds.</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_require_product_basis</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">method_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Check that the superoperator is still in a product operator basis.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        method_name : str</span>
+<span class="sd">            Name of the method that needs the basis operator indices.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If the basis operator indices are gone, as after `to_operator_basis`.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">basis_indices</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">method_name</span><span class="si">}</span><span class="s2"> needs a product operator basis, which to_operator_basis replaces. "</span>
+                             <span class="s2">"Use the matrix op directly."</span><span class="p">)</span>
+
+<div class="viewcode-block" id="Superoperator.element">
+<a class="viewcode-back" href="../../../api.html#rela2x.Superoperator.element">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">element</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">spin_index_op_index_1</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">spin_index_op_index_2</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">Expr</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Get the matrix element of the superoperator between two basis operators.</span>
+
+<span class="sd">        NOTE: `RelaxationSuperoperator.rate` and `HamiltonianSuperoperator.frequency`</span>
+<span class="sd">        are the physics-specific names for this same lookup, on *R* and *H*</span>
+<span class="sd">        respectively; both delegate to this method and to its argument format.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        spin_index_op_index_1 : str</span>
+<span class="sd">            Spin index and operator index of the first basis operator. For</span>
+<span class="sd">            spherical tensor operators: the spin index, then the spherical</span>
+<span class="sd">            tensor rank, then the projection, as in ``'110'``. A negative</span>
+<span class="sd">            projection carries its minus sign, as in ``'11-1'``. For</span>
+<span class="sd">            Cartesian operators: a string of 2 characters, the first being</span>
+<span class="sd">            the spin index and the second being the Cartesian direction</span>
+<span class="sd">            (x, y or z). Product operators are separated by ``'*'``.</span>
+<span class="sd">        spin_index_op_index_2 : str, optional</span>
+<span class="sd">            Spin index and operator index of the second basis operator, in</span>
+<span class="sd">            the same format as `spin_index_op_index_1`. If None, the diagonal</span>
+<span class="sd">            element of `spin_index_op_index_1` is returned. Default is None.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        sympy.Expr or None</span>
+<span class="sd">            Matrix element between the two operators, or None if either</span>
+<span class="sd">            operator is not found in the basis.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If the superoperator is no longer in a product operator basis.</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_require_product_basis</span><span class="p">(</span><span class="s1">'element'</span><span class="p">)</span>
+
+        <span class="c1"># Interpret the specifications as Cartesian or as spherical tensor operators.</span>
+        <span class="k">if</span> <span class="n">spin_index_op_index_1</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="ow">in</span> <span class="s1">'xyz'</span><span class="p">:</span>
+            <span class="n">to_index</span> <span class="o">=</span> <span class="n">S_index_from_string</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">to_index</span> <span class="o">=</span> <span class="n">T_index_from_string</span>
+
+        <span class="c1"># Locate the requested operators in the basis.</span>
+        <span class="n">index_1</span> <span class="o">=</span> <span class="n">basis_index_position</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">basis_indices</span><span class="p">,</span> <span class="n">to_index</span><span class="p">(</span><span class="n">spin_index_op_index_1</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">spin_index_op_index_2</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">index_2</span> <span class="o">=</span> <span class="n">index_1</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">index_2</span> <span class="o">=</span> <span class="n">basis_index_position</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">basis_indices</span><span class="p">,</span>
+                                             <span class="n">to_index</span><span class="p">(</span><span class="n">spin_index_op_index_2</span><span class="p">))</span>
+
+        <span class="c1"># Return nothing if either operator was not found in the basis.</span>
+        <span class="c1"># NOTE: The lookup function above reports the failure and returns None.</span>
+        <span class="k">if</span> <span class="n">index_1</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">index_2</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">op</span><span class="p">[</span><span class="n">index_1</span><span class="p">,</span> <span class="n">index_2</span><span class="p">]</span></div>
+
+
+<div class="viewcode-block" id="Superoperator.filter">
+<a class="viewcode-back" href="../../../api.html#rela2x.Superoperator.filter">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">filter</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">filter_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">filter_value</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Filter the superoperator and its basis down to a physically relevant subspace.</span>
+
+<span class="sd">        NOTE: Works only for the irreducible spherical tensor basis, since spin</span>
+<span class="sd">        order, coherence order and type are properties of the (spin index, l, q)</span>
+<span class="sd">        triples making up that basis, with no counterpart in the Cartesian basis.</span>
+
+<span class="sd">        NOTE: In-place and irreversible. The rows/columns of `self.op` whose</span>
+<span class="sd">        basis operator index fails the criterion are discarded, together with</span>
+<span class="sd">        the corresponding entries of `self.basis_symbols`, `self.basis_norms`</span>
+<span class="sd">        and `self.basis_indices`, so the four stay in step. There is no way to</span>
+<span class="sd">        recover the discarded rows/columns afterwards; recompute the</span>
+<span class="sd">        superoperator if a different filter is needed.</span>
+
+<span class="sd">        Three criteria are available, each read directly off a basis operator's</span>
+<span class="sd">        ``(spin index, l, q)`` index (see `T_index_spin_order`,</span>
+<span class="sd">        `T_index_coherence_order` and `T_index_type`):</span>
+
+<span class="sd">        - ``'c'``, coherence order: the sum of the projections q of the basis</span>
+<span class="sd">          operator's single-spin factors, ``p = sum_i q_i``. The standard NMR</span>
+<span class="sd">          quantum number: p = 0 for the longitudinal/zero-quantum subspace,</span>
+<span class="sd">          p = +-1 for the observable single-quantum coherences, p = +-2 for</span>
+<span class="sd">          double-quantum coherences, and so on.</span>
+<span class="sd">        - ``'s'``, spin order: the number of spins carrying a non-identity</span>
+<span class="sd">          operator in the product, i.e. how many-body the term is (1 for a</span>
+<span class="sd">          single-spin operator, 2 for a bilinear one, etc.).</span>
+<span class="sd">        - ``'t'``, type: population (0) if every single-spin factor carries</span>
+<span class="sd">          q = 0, coherence (1) otherwise. NOTE: This is not the same split as</span>
+<span class="sd">          coherence order 0 vs. non-zero. A zero-quantum coherence such as</span>
+<span class="sd">          ``T_{1,1}^(1) T_{1,-1}^(2)`` has coherence order 0 but is a</span>
+<span class="sd">          coherence (type 1), because its individual spins carry non-zero</span>
+<span class="sd">          projections that happen to cancel in the sum.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        filter_name : {'c', 's', 't'}</span>
+<span class="sd">            Filter criterion: ``'c'`` for coherence order, ``'s'`` for spin</span>
+<span class="sd">            order, ``'t'`` for type.</span>
+<span class="sd">        filter_value : int or list of int</span>
+<span class="sd">            Values of the criterion to retain. ``'c'`` and ``'s'`` take a</span>
+<span class="sd">            list of integers, so several orders can be kept at once (e.g.</span>
+<span class="sd">            ``R.filter('c', [0])`` keeps only the p = 0 subspace). ``'t'``</span>
+<span class="sd">            takes a single integer, 0 or 1, not a list.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If `filter_name` is not recognised, or if the superoperator is no</span>
+<span class="sd">            longer in a product operator basis.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">filter_name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'c'</span><span class="p">,</span> <span class="s1">'s'</span><span class="p">,</span> <span class="s1">'t'</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Invalid filter criterion. Choose 'c', 's' or 't'."</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_require_product_basis</span><span class="p">(</span><span class="s1">'filter'</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">filter_name</span> <span class="o">==</span> <span class="s1">'c'</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">op</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">basis_symbols</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">basis_norms</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">basis_indices</span> <span class="o">=</span> <span class="n">coherence_order_filter</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">op</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">basis_symbols</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">basis_norms</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">basis_indices</span><span class="p">,</span> <span class="n">filter_value</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">filter_name</span> <span class="o">==</span> <span class="s1">'s'</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">op</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">basis_symbols</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">basis_norms</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">basis_indices</span> <span class="o">=</span> <span class="n">spin_order_filter</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">op</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">basis_symbols</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">basis_norms</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">basis_indices</span><span class="p">,</span> <span class="n">filter_value</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">filter_name</span> <span class="o">==</span> <span class="s1">'t'</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">op</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">basis_symbols</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">basis_norms</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">basis_indices</span> <span class="o">=</span> <span class="n">type_filter</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">op</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">basis_symbols</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">basis_norms</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">basis_indices</span><span class="p">,</span> <span class="n">filter_value</span><span class="p">)</span>
+
+        <span class="c1"># Update symbols_in and functions_in to reflect the filtering.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">symbols_in</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_symbols</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">functions_in</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_functions</span><span class="p">()</span></div>
+</div>
+
+</pre></div>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Perttu Hilla, Joni Eronen
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Perttu Hilla, Joni Eronen.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

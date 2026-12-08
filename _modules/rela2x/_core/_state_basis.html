@@ -1,0 +1,899 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>rela2x._core._state_basis &#8212; Rela²x 0.0.5</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../../_static/documentation_options.js?v=6424ca4d"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/rela2x/_core/_state_basis';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Rela²x 0.0.5</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../usage.html">Usage</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Topics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../bases.html">State and operator bases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../time_evolution.html">Symbolic time evolution</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../amplitudes.html">The amplitudes G(0)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../high_field_approximation.html">The high-field approximation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../zero_to_ultralow_field.html">Relaxation at zero to ultralow field</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Examples: relaxation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/relaxation/single_spin_csa.html">Relaxation of a single spin by CSA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/relaxation/dipolar_pair.html">Dipolar relaxation of a spin pair</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/relaxation/cross_correlation_and_filtering.html">Cross-correlation and filtering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/relaxation/three_spin_system.html">A three-spin system</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/relaxation/rates_from_interaction_parameters.html">Relaxation rates from the interaction parameters</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Examples: coherent dynamics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/coherent_dynamics/hamiltonian.html">The Hamiltonian superoperator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/coherent_dynamics/liouvillian.html">The Liouvillian</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/coherent_dynamics/residual_couplings.html">Residual dipolar and quadrupolar couplings</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Examples: equations of motion</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/equations_of_motion/expectation_values.html">Expectation values and inner products</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/equations_of_motion/analytic_solution.html">Analytic solution of the equations of motion</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Examples: zero field</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/zero_field/zeeman_and_coupled_states.html">Zeeman and coupled states</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/zero_field/operator_bases.html">Operator bases at zero field</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/zero_field/time_evolution_in_hilbert_space.html">Time evolution in Hilbert space</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/zero_field/relaxation_at_zero_field.html">Relaxation at zero field</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../api.html">API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../releases.html">Releases</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/hillaper/Rela2x" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1></h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for rela2x._core._state_basis</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""</span>
+<span class="sd">Bases of coupled angular momentum states and the operator bases built from them.</span>
+
+<span class="sd">The module builds the Zeeman states of a spin system and couples its</span>
+<span class="sd">spins into states of the total angular momentum, and provides the ket-bra</span>
+<span class="sd">operators and the spherical tensor operators of such states together with the</span>
+<span class="sd">zero-quantum operators of a spin-1/2 pair. Superoperators and equations of</span>
+<span class="sd">motion are expressed in these operators with `Superoperator.to_operator_basis`.</span>
+<span class="sd">"""</span>
+
+<span class="c1"># NOTE: Postponed evaluation of annotations, so that the modern union syntax can be</span>
+<span class="c1"># used in type hints while the package keeps supporting the Python versions declared</span>
+<span class="c1"># in pyproject.toml.</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">itertools</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">sympy.physics.quantum.cg</span><span class="w"> </span><span class="kn">import</span> <span class="n">CG</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">smp</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sympy.physics.quantum</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">smpq</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">rela2x._core._operators</span><span class="w"> </span><span class="kn">import</span> <span class="n">SpinOperators</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_spins_in_coupling</span><span class="p">(</span><span class="n">coupling</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Collect the spin indices appearing in a coupling scheme.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    coupling : int or tuple</span>
+<span class="sd">        Spin index, or a pair of coupling schemes.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    list of int</span>
+<span class="sd">        Spin indices in the order they appear.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">coupling</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">coupling</span><span class="p">]</span>
+
+    <span class="k">return</span> <span class="p">[</span><span class="n">spin</span> <span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">coupling</span> <span class="k">for</span> <span class="n">spin</span> <span class="ow">in</span> <span class="n">_spins_in_coupling</span><span class="p">(</span><span class="n">part</span><span class="p">)]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_quantum_number_label</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n">smp</span><span class="o">.</span><span class="n">Rational</span><span class="p">,</span> <span class="n">signed</span><span class="p">:</span> <span class="nb">bool</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Write a quantum number as a LaTeX label, with fractions as proper fractions.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    value : sympy.Rational</span>
+<span class="sd">        Quantum number, e.g. 1/2.</span>
+<span class="sd">    signed : bool, optional</span>
+<span class="sd">        Whether positive values are written with a plus sign. Default is False.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    str</span>
+<span class="sd">        The quantum number, e.g. ``'{+}\\frac{1}{2}'``, ``'{-}1'`` or ``'0'``.</span>
+<span class="sd">    """</span>
+    <span class="c1"># The braces make the sign unary, so that no space is inserted after a bracket or a comma.</span>
+    <span class="n">sign</span> <span class="o">=</span> <span class="s1">'{-}'</span> <span class="k">if</span> <span class="n">value</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="s1">'{+}'</span> <span class="k">if</span> <span class="n">signed</span> <span class="ow">and</span> <span class="n">value</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="s1">''</span>
+
+    <span class="k">return</span> <span class="n">sign</span> <span class="o">+</span> <span class="n">smp</span><span class="o">.</span><span class="n">latex</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">value</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_couple_multiplets</span><span class="p">(</span>
+    <span class="n">coupling</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">,</span>
+    <span class="n">spins</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Rational</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build the angular momentum multiplets of a coupling scheme.</span>
+
+<span class="sd">    NOTE: Each state is stored sparsely as ``{assignment: coefficient}``, where</span>
+<span class="sd">    an assignment is a tuple of (spin index, m) pairs sorted by the spin index,</span>
+<span class="sd">    so that the order of the coupling is independent of the order of the spins</span>
+<span class="sd">    in the system.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    coupling : int or tuple</span>
+<span class="sd">        Spin index, or a pair of coupling schemes.</span>
+<span class="sd">    spins : list of sympy.Rational</span>
+<span class="sd">        Spin quantum numbers of the system.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    list of tuple</span>
+<span class="sd">        One entry ``(F, intermediates, states)`` per multiplet, where</span>
+<span class="sd">        `intermediates` holds the total angular momenta of the coupled parts</span>
+<span class="sd">        and `states` is ``{m_F: state}``.</span>
+<span class="sd">    """</span>
+    <span class="c1"># A single spin forms one multiplet of its own Zeeman states.</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">coupling</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
+        <span class="n">S</span> <span class="o">=</span> <span class="n">spins</span><span class="p">[</span><span class="n">coupling</span><span class="p">]</span>
+        <span class="n">states</span> <span class="o">=</span> <span class="p">{</span><span class="n">S</span> <span class="o">-</span> <span class="n">k</span><span class="p">:</span> <span class="p">{((</span><span class="n">coupling</span><span class="p">,</span> <span class="n">S</span> <span class="o">-</span> <span class="n">k</span><span class="p">),):</span> <span class="n">smp</span><span class="o">.</span><span class="n">S</span><span class="o">.</span><span class="n">One</span><span class="p">}</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">S</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)}</span>
+        <span class="k">return</span> <span class="p">[(</span><span class="n">S</span><span class="p">,</span> <span class="p">(),</span> <span class="n">states</span><span class="p">)]</span>
+
+    <span class="n">multiplets</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">first</span><span class="p">,</span> <span class="n">second</span> <span class="o">=</span> <span class="n">coupling</span>
+
+    <span class="c1"># Couple every multiplet of the first part with every multiplet of the second part.</span>
+    <span class="k">for</span> <span class="n">j1</span><span class="p">,</span> <span class="n">intermediates_1</span><span class="p">,</span> <span class="n">states_1</span> <span class="ow">in</span> <span class="n">_couple_multiplets</span><span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="n">spins</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">j2</span><span class="p">,</span> <span class="n">intermediates_2</span><span class="p">,</span> <span class="n">states_2</span> <span class="ow">in</span> <span class="n">_couple_multiplets</span><span class="p">(</span><span class="n">second</span><span class="p">,</span> <span class="n">spins</span><span class="p">):</span>
+
+            <span class="c1"># Record the angular momenta of those parts that are themselves coupled.</span>
+            <span class="n">intermediates</span> <span class="o">=</span> <span class="n">intermediates_1</span> <span class="o">+</span> <span class="p">(()</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="k">else</span> <span class="p">(</span><span class="n">j1</span><span class="p">,))</span>\
+                            <span class="o">+</span> <span class="n">intermediates_2</span> <span class="o">+</span> <span class="p">(()</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">second</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="k">else</span> <span class="p">(</span><span class="n">j2</span><span class="p">,))</span>
+
+            <span class="c1"># Build every total angular momentum allowed by the triangle condition.</span>
+            <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">j1</span> <span class="o">+</span> <span class="n">j2</span> <span class="o">-</span> <span class="nb">abs</span><span class="p">(</span><span class="n">j1</span> <span class="o">-</span> <span class="n">j2</span><span class="p">))</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+                <span class="n">F</span> <span class="o">=</span> <span class="n">j1</span> <span class="o">+</span> <span class="n">j2</span> <span class="o">-</span> <span class="n">k</span>
+                <span class="n">states</span> <span class="o">=</span> <span class="p">{}</span>
+
+                <span class="c1"># Combine the states of the two parts with the Clebsch-Gordan coefficients.</span>
+                <span class="k">for</span> <span class="n">m_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">F</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+                    <span class="n">m</span> <span class="o">=</span> <span class="n">F</span> <span class="o">-</span> <span class="n">m_index</span>
+                    <span class="n">state</span> <span class="o">=</span> <span class="p">{}</span>
+                    <span class="k">for</span> <span class="n">m1</span><span class="p">,</span> <span class="n">state_1</span> <span class="ow">in</span> <span class="n">states_1</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                        <span class="n">m2</span> <span class="o">=</span> <span class="n">m</span> <span class="o">-</span> <span class="n">m1</span>
+                        <span class="k">if</span> <span class="n">m2</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">states_2</span><span class="p">:</span>
+                            <span class="k">continue</span>
+                        <span class="n">coefficient</span> <span class="o">=</span> <span class="n">CG</span><span class="p">(</span><span class="n">j1</span><span class="p">,</span> <span class="n">m1</span><span class="p">,</span> <span class="n">j2</span><span class="p">,</span> <span class="n">m2</span><span class="p">,</span> <span class="n">F</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span><span class="o">.</span><span class="n">doit</span><span class="p">()</span>
+                        <span class="k">if</span> <span class="n">coefficient</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                            <span class="k">continue</span>
+                        <span class="k">for</span> <span class="n">assignment_1</span><span class="p">,</span> <span class="n">value_1</span> <span class="ow">in</span> <span class="n">state_1</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                            <span class="k">for</span> <span class="n">assignment_2</span><span class="p">,</span> <span class="n">value_2</span> <span class="ow">in</span> <span class="n">states_2</span><span class="p">[</span><span class="n">m2</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                                <span class="n">assignment</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">assignment_1</span> <span class="o">+</span> <span class="n">assignment_2</span><span class="p">))</span>
+                                <span class="n">state</span><span class="p">[</span><span class="n">assignment</span><span class="p">]</span> <span class="o">=</span> <span class="n">state</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">assignment</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="n">coefficient</span><span class="o">*</span><span class="n">value_1</span><span class="o">*</span><span class="n">value_2</span>
+                    <span class="n">states</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">=</span> <span class="n">state</span>
+
+                <span class="n">multiplets</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">F</span><span class="p">,</span> <span class="n">intermediates</span><span class="p">,</span> <span class="n">states</span><span class="p">))</span>
+
+    <span class="k">return</span> <span class="n">multiplets</span>
+
+
+<div class="viewcode-block" id="zeeman_states">
+<a class="viewcode-back" href="../../../api.html#rela2x.zeeman_states">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">zeeman_states</span><span class="p">(</span>
+    <span class="n">spin_operators</span><span class="p">:</span> <span class="n">SpinOperators</span><span class="p">,</span>
+    <span class="n">spin_half_symbols</span><span class="p">:</span> <span class="nb">bool</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Matrix</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build the Zeeman states, ``|m_1, ..., m_N&gt;``, of a spin system.</span>
+
+<span class="sd">    The states are in the order of the matrix representations, with the first</span>
+<span class="sd">    spin running slowest and m descending. By default they are labelled by the</span>
+<span class="sd">    signed projection quantum numbers, e.g. ``+1/2, -1/2``.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spin_operators : SpinOperators</span>
+<span class="sd">        Spin system for which to build the states.</span>
+<span class="sd">    spin_half_symbols : bool, optional</span>
+<span class="sd">        Whether to label the states of a spin-1/2 with m = +1/2 and m = -1/2 as</span>
+<span class="sd">        alpha and beta, which is the usual notation for spins-1/2 only. The</span>
+<span class="sd">        states of other spins are still labelled by m. Default is False.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    states : list of sympy.Matrix</span>
+<span class="sd">        Column vectors of the states.</span>
+<span class="sd">    labels : list of str</span>
+<span class="sd">        LaTeX labels of the states, for use inside a ket.</span>
+<span class="sd">    quantum_numbers : list of tuple</span>
+<span class="sd">        One tuple ``(m_1, ..., m_N)`` per state.</span>
+<span class="sd">    """</span>
+    <span class="n">spins</span> <span class="o">=</span> <span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Rational</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">S</span><span class="p">),</span> <span class="mi">2</span><span class="p">)</span> <span class="k">for</span> <span class="n">S</span> <span class="ow">in</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">S</span><span class="p">]</span>
+
+    <span class="c1"># List the combinations of the projections, with the last spin running fastest.</span>
+    <span class="n">quantum_numbers</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">itertools</span><span class="o">.</span><span class="n">product</span><span class="p">(</span><span class="o">*</span><span class="p">[[</span><span class="n">S</span> <span class="o">-</span> <span class="n">k</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">S</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)]</span> <span class="k">for</span> <span class="n">S</span> <span class="ow">in</span> <span class="n">spins</span><span class="p">]))</span>
+    <span class="n">states</span> <span class="o">=</span> <span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">spin_operators</span><span class="o">.</span><span class="n">N_states</span><span class="p">)</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="n">position</span><span class="p">)</span> <span class="k">for</span> <span class="n">position</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">spin_operators</span><span class="o">.</span><span class="n">N_states</span><span class="p">)]</span>
+
+    <span class="c1"># The symbols alpha and beta are written without separators for a system of spins-1/2 only.</span>
+    <span class="n">half</span> <span class="o">=</span> <span class="n">smp</span><span class="o">.</span><span class="n">Rational</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="n">symbols</span> <span class="o">=</span> <span class="p">{</span><span class="n">half</span><span class="p">:</span> <span class="sa">r</span><span class="s1">'\alpha'</span><span class="p">,</span> <span class="o">-</span><span class="n">half</span><span class="p">:</span> <span class="sa">r</span><span class="s1">'\beta'</span><span class="p">}</span>
+    <span class="n">separator</span> <span class="o">=</span> <span class="s1">''</span> <span class="k">if</span> <span class="n">spin_half_symbols</span> <span class="ow">and</span> <span class="nb">all</span><span class="p">(</span><span class="n">S</span> <span class="o">==</span> <span class="n">half</span> <span class="k">for</span> <span class="n">S</span> <span class="ow">in</span> <span class="n">spins</span><span class="p">)</span> <span class="k">else</span> <span class="s1">', '</span>
+    <span class="n">labels</span> <span class="o">=</span> <span class="p">[</span><span class="n">separator</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">symbols</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="k">if</span> <span class="n">spin_half_symbols</span> <span class="ow">and</span> <span class="n">S</span> <span class="o">==</span> <span class="n">half</span> <span class="k">else</span> <span class="n">_quantum_number_label</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">signed</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+                             <span class="k">for</span> <span class="n">S</span><span class="p">,</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">spins</span><span class="p">,</span> <span class="n">projections</span><span class="p">))</span>
+              <span class="k">for</span> <span class="n">projections</span> <span class="ow">in</span> <span class="n">quantum_numbers</span><span class="p">]</span>
+
+    <span class="k">return</span> <span class="n">states</span><span class="p">,</span> <span class="n">labels</span><span class="p">,</span> <span class="n">quantum_numbers</span></div>
+
+
+
+<div class="viewcode-block" id="coupled_states">
+<a class="viewcode-back" href="../../../api.html#rela2x.coupled_states">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">coupled_states</span><span class="p">(</span>
+    <span class="n">spin_operators</span><span class="p">:</span> <span class="n">SpinOperators</span><span class="p">,</span>
+    <span class="n">coupling</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">tuple</span> <span class="o">|</span> <span class="kc">None</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">sorting</span><span class="p">:</span> <span class="nb">str</span><span class="o">=</span><span class="s1">'F'</span><span class="p">,</span>
+    <span class="n">spin_half_symbols</span><span class="p">:</span> <span class="nb">bool</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Matrix</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build the states of the total angular momentum, ``|F, m_F&gt;``, of a spin system.</span>
+
+<span class="sd">    The states follow the Condon-Shortley phase convention. For a pair of</span>
+<span class="sd">    spins-1/2 they are the triplet and singlet states, with</span>
+<span class="sd">    ``S_0 = (|ab&gt; - |ba&gt;)/sqrt(2)``, where a and b are the states with</span>
+<span class="sd">    m = +1/2 and m = -1/2 and the first position refers to the first spin.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spin_operators : SpinOperators</span>
+<span class="sd">        Spin system for which to build the states.</span>
+<span class="sd">    coupling : int or tuple, optional</span>
+<span class="sd">        Order of the coupling as nested pairs of spin indices, starting from</span>
+<span class="sd">        zero. For example, ``((1, 2), 0)`` couples spins 1 and 2 first and the</span>
+<span class="sd">        result with spin 0. Default is None, which couples the spins one after</span>
+<span class="sd">        another in the order of the system.</span>
+<span class="sd">    sorting : str, optional</span>
+<span class="sd">        Order of the states, ``'F'`` or ``'m_F'``. With ``'F'`` they are ordered</span>
+<span class="sd">        by descending F, then descending m_F, so that a pair of spins-1/2 gives</span>
+<span class="sd">        T_{+1}, T_0, T_{-1}, S_0. With ``'m_F'`` they are ordered by descending</span>
+<span class="sd">        m_F, then descending F, which gives T_{+1}, T_0, S_0, T_{-1}. In both,</span>
+<span class="sd">        remaining ties are ordered by descending intermediate angular momenta.</span>
+<span class="sd">        Default is ``'F'``.</span>
+<span class="sd">    spin_half_symbols : bool, optional</span>
+<span class="sd">        Whether to use the symbols of spins-1/2, which is the usual notation for</span>
+<span class="sd">        these only: alpha and beta for a single spin-1/2, and T_{+1}, T_0, T_{-1}</span>
+<span class="sd">        and S_0 for a pair of spins-1/2. Other systems are not affected.</span>
+<span class="sd">        Default is False.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    states : list of sympy.Matrix</span>
+<span class="sd">        Column vectors of the states in the Zeeman product basis.</span>
+<span class="sd">    labels : list of str</span>
+<span class="sd">        LaTeX labels of the states, for use inside a ket. By default they read</span>
+<span class="sd">        ``F, m_F``. The intermediate angular momenta of the coupled parts precede</span>
+<span class="sd">        a semicolon, but only for the values of F that occur in more than one</span>
+<span class="sd">        multiplet, where they are needed to tell the states apart.</span>
+<span class="sd">    quantum_numbers : list of tuple</span>
+<span class="sd">        One entry ``(F, m_F, intermediates)`` per state.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If `coupling` does not contain every spin of the system exactly once, or</span>
+<span class="sd">        if `sorting` is not a recognised scheme.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">sorting</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'F'</span><span class="p">,</span> <span class="s1">'m_F'</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Invalid sorting scheme. Choose 'F' or 'm_F'."</span><span class="p">)</span>
+
+    <span class="n">N_spins</span> <span class="o">=</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">N_spins</span>
+    <span class="n">spins</span> <span class="o">=</span> <span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Rational</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">S</span><span class="p">),</span> <span class="mi">2</span><span class="p">)</span> <span class="k">for</span> <span class="n">S</span> <span class="ow">in</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">S</span><span class="p">]</span>
+
+    <span class="c1"># Couple the spins one after another unless a scheme is given.</span>
+    <span class="k">if</span> <span class="n">coupling</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">coupling</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">spin</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">N_spins</span><span class="p">):</span>
+            <span class="n">coupling</span> <span class="o">=</span> <span class="p">(</span><span class="n">coupling</span><span class="p">,</span> <span class="n">spin</span><span class="p">)</span>
+
+    <span class="c1"># A missing or repeated spin would give wrong states without any other error.</span>
+    <span class="k">if</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">_spins_in_coupling</span><span class="p">(</span><span class="n">coupling</span><span class="p">))</span> <span class="o">!=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">N_spins</span><span class="p">)):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"The coupling scheme has to contain every spin index exactly once."</span><span class="p">)</span>
+
+    <span class="c1"># List the states of all multiplets with their quantum numbers.</span>
+    <span class="n">entries</span> <span class="o">=</span> <span class="p">[((</span><span class="n">F</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">intermediates</span><span class="p">),</span> <span class="n">state</span><span class="p">)</span>
+               <span class="k">for</span> <span class="n">F</span><span class="p">,</span> <span class="n">intermediates</span><span class="p">,</span> <span class="n">states</span> <span class="ow">in</span> <span class="n">_couple_multiplets</span><span class="p">(</span><span class="n">coupling</span><span class="p">,</span> <span class="n">spins</span><span class="p">)</span>
+               <span class="k">for</span> <span class="n">m</span><span class="p">,</span> <span class="n">state</span> <span class="ow">in</span> <span class="n">states</span><span class="o">.</span><span class="n">items</span><span class="p">()]</span>
+
+    <span class="c1"># Order the states by F and m_F in the chosen order, then by the intermediate angular momenta.</span>
+    <span class="k">if</span> <span class="n">sorting</span> <span class="o">==</span> <span class="s1">'F'</span><span class="p">:</span>
+        <span class="n">entries</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">entry</span><span class="p">:</span> <span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span> <span class="n">entry</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">],</span> <span class="n">entry</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">2</span><span class="p">]),</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">entries</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">entry</span><span class="p">:</span> <span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">],</span> <span class="n">entry</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span> <span class="n">entry</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">2</span><span class="p">]),</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="c1"># Symbols for the spins-1/2 are optional, because the general case is not restricted to them.</span>
+    <span class="n">half</span> <span class="o">=</span> <span class="n">smp</span><span class="o">.</span><span class="n">Rational</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="n">pair_symbols</span> <span class="o">=</span> <span class="p">{(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span> <span class="s1">'T_{+1}'</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">):</span> <span class="s1">'T_</span><span class="si">{0}</span><span class="s1">'</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">):</span> <span class="s1">'S_</span><span class="si">{0}</span><span class="s1">'</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">):</span> <span class="s1">'T_{-1}'</span><span class="p">}</span>
+    <span class="n">single_symbols</span> <span class="o">=</span> <span class="p">{(</span><span class="n">half</span><span class="p">,</span> <span class="n">half</span><span class="p">):</span> <span class="sa">r</span><span class="s1">'\alpha'</span><span class="p">,</span> <span class="p">(</span><span class="n">half</span><span class="p">,</span> <span class="o">-</span><span class="n">half</span><span class="p">):</span> <span class="sa">r</span><span class="s1">'\beta'</span><span class="p">}</span>
+    <span class="n">is_pair</span> <span class="o">=</span> <span class="n">spins</span> <span class="o">==</span> <span class="p">[</span><span class="n">half</span><span class="p">,</span> <span class="n">half</span><span class="p">]</span>
+    <span class="n">is_single</span> <span class="o">=</span> <span class="n">spins</span> <span class="o">==</span> <span class="p">[</span><span class="n">half</span><span class="p">]</span>
+
+    <span class="c1"># The intermediate angular momenta are needed only where several multiplets share F.</span>
+    <span class="n">multiplets_per_F</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="p">(</span><span class="n">F</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">intermediates</span><span class="p">),</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">entries</span><span class="p">:</span>
+        <span class="n">multiplets_per_F</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">F</span><span class="p">,</span> <span class="nb">set</span><span class="p">())</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">intermediates</span><span class="p">)</span>
+
+    <span class="n">states</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">labels</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">quantum_numbers</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="p">(</span><span class="n">F</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">intermediates</span><span class="p">),</span> <span class="n">assignments</span> <span class="ow">in</span> <span class="n">entries</span><span class="p">:</span>
+
+        <span class="c1"># Place the coefficients at the positions of the Zeeman product states.</span>
+        <span class="n">state</span> <span class="o">=</span> <span class="n">smp</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">spin_operators</span><span class="o">.</span><span class="n">N_states</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">assignment</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">assignments</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">position</span> <span class="o">=</span> <span class="mi">0</span>
+            <span class="k">for</span> <span class="n">spin</span><span class="p">,</span> <span class="n">m_spin</span> <span class="ow">in</span> <span class="n">assignment</span><span class="p">:</span>
+                <span class="n">position</span> <span class="o">=</span> <span class="n">position</span><span class="o">*</span><span class="nb">int</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">spins</span><span class="p">[</span><span class="n">spin</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="nb">int</span><span class="p">(</span><span class="n">spins</span><span class="p">[</span><span class="n">spin</span><span class="p">]</span> <span class="o">-</span> <span class="n">m_spin</span><span class="p">)</span>
+            <span class="n">state</span><span class="p">[</span><span class="n">position</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+        <span class="n">states</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
+
+        <span class="c1"># Write the label of the state.</span>
+        <span class="k">if</span> <span class="n">spin_half_symbols</span> <span class="ow">and</span> <span class="n">is_pair</span><span class="p">:</span>
+            <span class="n">label</span> <span class="o">=</span> <span class="n">pair_symbols</span><span class="p">[(</span><span class="n">F</span><span class="p">,</span> <span class="n">m</span><span class="p">)]</span>
+        <span class="k">elif</span> <span class="n">spin_half_symbols</span> <span class="ow">and</span> <span class="n">is_single</span><span class="p">:</span>
+            <span class="n">label</span> <span class="o">=</span> <span class="n">single_symbols</span><span class="p">[(</span><span class="n">F</span><span class="p">,</span> <span class="n">m</span><span class="p">)]</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">label</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">_quantum_number_label</span><span class="p">(</span><span class="n">F</span><span class="p">)</span><span class="si">}</span><span class="s1">, </span><span class="si">{</span><span class="n">_quantum_number_label</span><span class="p">(</span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">signed</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="si">}</span><span class="s1">'</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">multiplets_per_F</span><span class="p">[</span><span class="n">F</span><span class="p">])</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="n">label</span> <span class="o">=</span> <span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">_quantum_number_label</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">intermediates</span><span class="p">)</span> <span class="o">+</span> <span class="s1">'; '</span> <span class="o">+</span> <span class="n">label</span>
+        <span class="n">labels</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">label</span><span class="p">)</span>
+        <span class="n">quantum_numbers</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">F</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">intermediates</span><span class="p">))</span>
+
+    <span class="k">return</span> <span class="n">states</span><span class="p">,</span> <span class="n">labels</span><span class="p">,</span> <span class="n">quantum_numbers</span></div>
+
+
+
+<div class="viewcode-block" id="ket_bra_basis_and_symbols">
+<a class="viewcode-back" href="../../../api.html#rela2x.ket_bra_basis_and_symbols">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">ket_bra_basis_and_symbols</span><span class="p">(</span>
+    <span class="n">states</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Matrix</span><span class="p">],</span>
+    <span class="n">labels</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Matrix</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build the ket-bra operators ``|a&gt;&lt;b|`` of a set of states together with their symbols.</span>
+
+<span class="sd">    NOTE: The Liouville-space inner product of ``|a&gt;&lt;b|`` with the density</span>
+<span class="sd">    operator, ``Tr((|a&gt;&lt;b|)^dagger rho)``, is the density matrix element</span>
+<span class="sd">    ``&lt;a|rho|b&gt;``, which the superoperators evolve. The expectation value of</span>
+<span class="sd">    ``|a&gt;&lt;b|``, ``Tr(|a&gt;&lt;b| rho)``, is the element ``&lt;b|rho|a&gt;`` instead.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    states : list of sympy.Matrix</span>
+<span class="sd">        Column vectors of orthonormal states, e.g. from `coupled_states`.</span>
+<span class="sd">    labels : list of str</span>
+<span class="sd">        LaTeX labels of the states.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    operators : list of sympy.Matrix</span>
+<span class="sd">        Ket-bra operators, with the bra index running fastest.</span>
+<span class="sd">    symbols : list of sympy.Expr</span>
+<span class="sd">        Operator symbols.</span>
+<span class="sd">    """</span>
+    <span class="n">operators</span> <span class="o">=</span> <span class="p">[</span><span class="n">ket</span><span class="o">*</span><span class="n">bra</span><span class="o">.</span><span class="n">H</span> <span class="k">for</span> <span class="n">ket</span> <span class="ow">in</span> <span class="n">states</span> <span class="k">for</span> <span class="n">bra</span> <span class="ow">in</span> <span class="n">states</span><span class="p">]</span>
+    <span class="n">symbols</span> <span class="o">=</span> <span class="p">[</span><span class="n">smpq</span><span class="o">.</span><span class="n">Operator</span><span class="p">(</span><span class="sa">f</span><span class="s1">'|</span><span class="si">{</span><span class="n">ket</span><span class="si">}</span><span class="se">\\</span><span class="s1">rangle</span><span class="se">\\</span><span class="s1">langle </span><span class="si">{</span><span class="n">bra</span><span class="si">}</span><span class="s1">|'</span><span class="p">)</span> <span class="k">for</span> <span class="n">ket</span> <span class="ow">in</span> <span class="n">labels</span> <span class="k">for</span> <span class="n">bra</span> <span class="ow">in</span> <span class="n">labels</span><span class="p">]</span>
+
+    <span class="k">return</span> <span class="n">operators</span><span class="p">,</span> <span class="n">symbols</span></div>
+
+
+
+<div class="viewcode-block" id="zero_quantum_operators_and_symbols">
+<a class="viewcode-back" href="../../../api.html#rela2x.zero_quantum_operators_and_symbols">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">zero_quantum_operators_and_symbols</span><span class="p">(</span><span class="n">spin_operators</span><span class="p">:</span> <span class="n">SpinOperators</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Matrix</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build the zero-quantum operators of a pair of spins-1/2, I and S, together</span>
+<span class="sd">    with their symbols.</span>
+
+<span class="sd">    The operators are ``A_1 = Ix Sx + Iy Sy``, ``A_2 = (Iz - Sz)/2`` and</span>
+<span class="sd">    ``A_3 = Ix Sy - Iy Sx``, where I is the first spin of the system. They act</span>
+<span class="sd">    only on the states ``T_0`` and ``S_0``, where ``(A_2, A_3, A_1)`` equal one</span>
+<span class="sd">    half of the Pauli matrices, so that ``(A_1, A_2, A_3)`` obey the commutation</span>
+<span class="sd">    rules of the angular momentum components x, y and z.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spin_operators : SpinOperators</span>
+<span class="sd">        Spin system of two spins-1/2.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    operators : list of sympy.Matrix</span>
+<span class="sd">        The operators A_1, A_2 and A_3.</span>
+<span class="sd">    symbols : list of sympy.Expr</span>
+<span class="sd">        Operator symbols.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If the spin system is not a pair of spins-1/2.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="nb">list</span><span class="p">(</span><span class="n">spin_operators</span><span class="o">.</span><span class="n">S</span><span class="p">)</span> <span class="o">!=</span> <span class="p">[</span><span class="mi">1</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="o">/</span><span class="mi">2</span><span class="p">]:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"The A operators are defined for a pair of spins-1/2 only."</span><span class="p">)</span>
+
+    <span class="n">I_x</span><span class="p">,</span> <span class="n">S_x</span> <span class="o">=</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">Sx</span>
+    <span class="n">I_y</span><span class="p">,</span> <span class="n">S_y</span> <span class="o">=</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">Sy</span>
+    <span class="n">I_z</span><span class="p">,</span> <span class="n">S_z</span> <span class="o">=</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">Sz</span>
+
+    <span class="n">operators</span> <span class="o">=</span> <span class="p">[</span><span class="n">I_x</span><span class="o">*</span><span class="n">S_x</span> <span class="o">+</span> <span class="n">I_y</span><span class="o">*</span><span class="n">S_y</span><span class="p">,</span>
+                 <span class="p">(</span><span class="n">I_z</span> <span class="o">-</span> <span class="n">S_z</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span>
+                 <span class="n">I_x</span><span class="o">*</span><span class="n">S_y</span> <span class="o">-</span> <span class="n">I_y</span><span class="o">*</span><span class="n">S_x</span><span class="p">]</span>
+    <span class="n">symbols</span> <span class="o">=</span> <span class="p">[</span><span class="n">smpq</span><span class="o">.</span><span class="n">Operator</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="se">\\</span><span class="s1">hat</span><span class="se">{{</span><span class="s1">A</span><span class="se">}}</span><span class="s1">_</span><span class="se">{{</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="se">}}</span><span class="s1">'</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">)]</span>
+
+    <span class="k">return</span> <span class="n">operators</span><span class="p">,</span> <span class="n">symbols</span></div>
+
+
+
+<div class="viewcode-block" id="multiplet_tensor_operators_and_symbols">
+<a class="viewcode-back" href="../../../api.html#rela2x.multiplet_tensor_operators_and_symbols">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">multiplet_tensor_operators_and_symbols</span><span class="p">(</span>
+    <span class="n">spin_operators</span><span class="p">:</span> <span class="n">SpinOperators</span><span class="p">,</span>
+    <span class="n">coupling</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">tuple</span> <span class="o">|</span> <span class="kc">None</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">spin_half_symbols</span><span class="p">:</span> <span class="nb">bool</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Matrix</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build the spherical tensor operators between the multiplets of the total</span>
+<span class="sd">    angular momentum together with their symbols.</span>
+
+<span class="sd">    For the multiplets a and b of `coupled_states` the operators are</span>
+<span class="sd">    ``T_{K,Q}(a, b) = sum (-1)^(F_b - m_b) &lt;F_a m_a, F_b -m_b | K Q&gt; |a m_a&gt;&lt;b m_b|``,</span>
+<span class="sd">    with ``|F_a - F_b| &lt;= K &lt;= F_a + F_b``. They form an orthonormal basis of</span>
+<span class="sd">    Liouville space, and each is a rank-K, projection-Q spherical tensor under</span>
+<span class="sd">    rotations of all spins together. In an isotropic liquid the relaxation</span>
+<span class="sd">    superoperator at zero field therefore couples only operators with equal K</span>
+<span class="sd">    and Q.</span>
+
+<span class="sd">    NOTE: The operators are eigenoperators of the J-coupling Hamiltonian only if</span>
+<span class="sd">    the coupled states are its eigenstates, which depends on the couplings and</span>
+<span class="sd">    on the order of the coupling. For a pair it always holds. For an X A_n</span>
+<span class="sd">    system, couple the equivalent A spins first.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spin_operators : SpinOperators</span>
+<span class="sd">        Spin system for which to build the operators.</span>
+<span class="sd">    coupling : int or tuple, optional</span>
+<span class="sd">        Order of the coupling, see `coupled_states`. Default is None.</span>
+<span class="sd">    spin_half_symbols : bool, optional</span>
+<span class="sd">        Whether to label the multiplets of a pair of spins-1/2 by T and S</span>
+<span class="sd">        instead of F. Default is False.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    operators : list of sympy.Matrix</span>
+<span class="sd">        The operators in the Zeeman product basis, ordered by the multiplets a</span>
+<span class="sd">        and b, then by ascending K and descending Q.</span>
+<span class="sd">    symbols : list of sympy.Expr</span>
+<span class="sd">        Operator symbols. A multiplet is labelled by F, with the intermediate</span>
+<span class="sd">        angular momenta as a subscript where several multiplets share F.</span>
+<span class="sd">    quantum_numbers : list of tuple</span>
+<span class="sd">        One entry ``(K, Q, (F_a, intermediates_a), (F_b, intermediates_b))`` per operator.</span>
+<span class="sd">    """</span>
+    <span class="n">states</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">state_quantum_numbers</span> <span class="o">=</span> <span class="n">coupled_states</span><span class="p">(</span><span class="n">spin_operators</span><span class="p">,</span> <span class="n">coupling</span><span class="p">)</span>
+
+    <span class="c1"># Group the states into multiplets, in the order of the states.</span>
+    <span class="n">multiplets</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">state</span><span class="p">,</span> <span class="p">(</span><span class="n">F</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">intermediates</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">states</span><span class="p">,</span> <span class="n">state_quantum_numbers</span><span class="p">):</span>
+        <span class="n">multiplets</span><span class="o">.</span><span class="n">setdefault</span><span class="p">((</span><span class="n">F</span><span class="p">,</span> <span class="n">intermediates</span><span class="p">),</span> <span class="p">{})[</span><span class="n">m</span><span class="p">]</span> <span class="o">=</span> <span class="n">state</span>
+
+    <span class="c1"># Label every multiplet.</span>
+    <span class="n">is_pair</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">spin_operators</span><span class="o">.</span><span class="n">S</span><span class="p">)</span> <span class="o">==</span> <span class="p">[</span><span class="mi">1</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="o">/</span><span class="mi">2</span><span class="p">]</span>
+    <span class="n">shared</span> <span class="o">=</span> <span class="p">[</span><span class="n">F</span> <span class="k">for</span> <span class="n">F</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">multiplets</span><span class="p">]</span>
+    <span class="n">labels</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">F</span><span class="p">,</span> <span class="n">intermediates</span> <span class="ow">in</span> <span class="n">multiplets</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">spin_half_symbols</span> <span class="ow">and</span> <span class="n">is_pair</span><span class="p">:</span>
+            <span class="n">labels</span><span class="p">[</span><span class="n">F</span><span class="p">,</span> <span class="n">intermediates</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'T'</span> <span class="k">if</span> <span class="n">F</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="s1">'S'</span>
+        <span class="k">elif</span> <span class="n">shared</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="n">F</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">subscript</span> <span class="o">=</span> <span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">_quantum_number_label</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">intermediates</span><span class="p">)</span>
+            <span class="n">labels</span><span class="p">[</span><span class="n">F</span><span class="p">,</span> <span class="n">intermediates</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">_quantum_number_label</span><span class="p">(</span><span class="n">F</span><span class="p">)</span><span class="si">}</span><span class="s1">_</span><span class="se">{{</span><span class="si">{</span><span class="n">subscript</span><span class="si">}</span><span class="se">}}</span><span class="s1">'</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">labels</span><span class="p">[</span><span class="n">F</span><span class="p">,</span> <span class="n">intermediates</span><span class="p">]</span> <span class="o">=</span> <span class="n">_quantum_number_label</span><span class="p">(</span><span class="n">F</span><span class="p">)</span>
+
+    <span class="n">operators</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">symbols</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">quantum_numbers</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">states_a</span><span class="p">),</span> <span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">states_b</span><span class="p">)</span> <span class="ow">in</span> <span class="n">itertools</span><span class="o">.</span><span class="n">product</span><span class="p">(</span><span class="n">multiplets</span><span class="o">.</span><span class="n">items</span><span class="p">(),</span> <span class="n">repeat</span><span class="o">=</span><span class="mi">2</span><span class="p">):</span>
+        <span class="n">F_a</span><span class="p">,</span> <span class="n">F_b</span> <span class="o">=</span> <span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">b</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+
+        <span class="c1"># Couple the kets of a with the bras of b to every rank allowed by the triangle condition.</span>
+        <span class="k">for</span> <span class="n">K</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">F_a</span> <span class="o">-</span> <span class="n">F_b</span><span class="p">)),</span> <span class="nb">int</span><span class="p">(</span><span class="n">F_a</span> <span class="o">+</span> <span class="n">F_b</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">Q</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">K</span><span class="p">,</span> <span class="o">-</span><span class="n">K</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">):</span>
+                <span class="n">operator</span> <span class="o">=</span> <span class="n">smp</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">spin_operators</span><span class="o">.</span><span class="n">N_states</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">m_b</span><span class="p">,</span> <span class="n">state_b</span> <span class="ow">in</span> <span class="n">states_b</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                    <span class="n">m_a</span> <span class="o">=</span> <span class="n">m_b</span> <span class="o">+</span> <span class="n">Q</span>
+                    <span class="k">if</span> <span class="n">m_a</span> <span class="ow">in</span> <span class="n">states_a</span><span class="p">:</span>
+                        <span class="n">coefficient</span> <span class="o">=</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">**</span><span class="nb">int</span><span class="p">(</span><span class="n">F_b</span> <span class="o">-</span> <span class="n">m_b</span><span class="p">)</span><span class="o">*</span><span class="n">CG</span><span class="p">(</span><span class="n">F_a</span><span class="p">,</span> <span class="n">m_a</span><span class="p">,</span> <span class="n">F_b</span><span class="p">,</span> <span class="o">-</span><span class="n">m_b</span><span class="p">,</span> <span class="n">K</span><span class="p">,</span> <span class="n">Q</span><span class="p">)</span><span class="o">.</span><span class="n">doit</span><span class="p">()</span>
+                        <span class="n">operator</span> <span class="o">+=</span> <span class="n">coefficient</span><span class="o">*</span><span class="n">states_a</span><span class="p">[</span><span class="n">m_a</span><span class="p">]</span><span class="o">*</span><span class="n">state_b</span><span class="o">.</span><span class="n">H</span>
+
+                <span class="n">operators</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">operator</span><span class="p">)</span>
+                <span class="n">projection</span> <span class="o">=</span> <span class="n">_quantum_number_label</span><span class="p">(</span><span class="n">smp</span><span class="o">.</span><span class="n">Integer</span><span class="p">(</span><span class="n">Q</span><span class="p">),</span> <span class="n">signed</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+                <span class="n">symbols</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">smpq</span><span class="o">.</span><span class="n">Operator</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="se">\\</span><span class="s1">hat</span><span class="se">{{</span><span class="s1">T</span><span class="se">}}</span><span class="s1">_</span><span class="se">{{</span><span class="si">{</span><span class="n">K</span><span class="si">}</span><span class="s1">, </span><span class="si">{</span><span class="n">projection</span><span class="si">}</span><span class="se">}}</span><span class="s1">(</span><span class="si">{</span><span class="n">labels</span><span class="p">[</span><span class="n">a</span><span class="p">]</span><span class="si">}</span><span class="s1">, </span><span class="si">{</span><span class="n">labels</span><span class="p">[</span><span class="n">b</span><span class="p">]</span><span class="si">}</span><span class="s1">)'</span><span class="p">))</span>
+                <span class="n">quantum_numbers</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">K</span><span class="p">,</span> <span class="n">Q</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">))</span>
+
+    <span class="k">return</span> <span class="n">operators</span><span class="p">,</span> <span class="n">symbols</span><span class="p">,</span> <span class="n">quantum_numbers</span></div>
+
+</pre></div>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Perttu Hilla, Joni Eronen
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Perttu Hilla, Joni Eronen.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

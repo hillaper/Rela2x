@@ -1,0 +1,894 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>rela2x._core._spectral_density &#8212; Rela²x 0.0.5</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../../_static/documentation_options.js?v=6424ca4d"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/rela2x/_core/_spectral_density';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Rela²x 0.0.5</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../usage.html">Usage</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Topics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../bases.html">State and operator bases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../time_evolution.html">Symbolic time evolution</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../amplitudes.html">The amplitudes G(0)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../high_field_approximation.html">The high-field approximation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../zero_to_ultralow_field.html">Relaxation at zero to ultralow field</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Examples: relaxation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/relaxation/single_spin_csa.html">Relaxation of a single spin by CSA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/relaxation/dipolar_pair.html">Dipolar relaxation of a spin pair</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/relaxation/cross_correlation_and_filtering.html">Cross-correlation and filtering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/relaxation/three_spin_system.html">A three-spin system</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/relaxation/rates_from_interaction_parameters.html">Relaxation rates from the interaction parameters</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Examples: coherent dynamics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/coherent_dynamics/hamiltonian.html">The Hamiltonian superoperator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/coherent_dynamics/liouvillian.html">The Liouvillian</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/coherent_dynamics/residual_couplings.html">Residual dipolar and quadrupolar couplings</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Examples: equations of motion</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/equations_of_motion/expectation_values.html">Expectation values and inner products</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/equations_of_motion/analytic_solution.html">Analytic solution of the equations of motion</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Examples: zero field</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/zero_field/zeeman_and_coupled_states.html">Zeeman and coupled states</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/zero_field/operator_bases.html">Operator bases at zero field</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/zero_field/time_evolution_in_hilbert_space.html">Time evolution in Hilbert space</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/zero_field/relaxation_at_zero_field.html">Relaxation at zero field</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../api.html">API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../releases.html">Releases</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/hillaper/Rela2x" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1></h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for rela2x._core._spectral_density</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""</span>
+<span class="sd">Spectral density functions and relaxation constants.</span>
+
+<span class="sd">The module provides the Lorentzian spectral density, the Schofield factor that</span>
+<span class="sd">distinguishes the quantum mechanical theory from the semiclassical one, the</span>
+<span class="sd">symbolic spectral density functions attached to pairs of interactions, and the</span>
+<span class="sd">expressions for their amplitudes G(0) in terms of the interaction parameters.</span>
+<span class="sd">"""</span>
+
+<span class="c1"># NOTE: Postponed evaluation of annotations, so that the modern union syntax can be</span>
+<span class="c1"># used in type hints while the package keeps supporting the Python versions declared</span>
+<span class="c1"># in pyproject.toml.</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">smp</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">rela2x._core</span><span class="w"> </span><span class="kn">import</span> <span class="n">_settings</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rela2x._core._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">beta</span><span class="p">,</span> <span class="n">tau_c</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rela2x._core._nmr_isotopes</span><span class="w"> </span><span class="kn">import</span> <span class="n">spin_quantum_numbers</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rela2x._core._symbols</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">C_Q_symbol</span><span class="p">,</span>
+    <span class="n">Delta_J_symbol</span><span class="p">,</span>
+    <span class="n">Delta_sigma_symbol</span><span class="p">,</span>
+    <span class="n">J_a_symbol</span><span class="p">,</span>
+    <span class="n">amplitude_symbol</span><span class="p">,</span>
+    <span class="n">b_coupling_symbol</span><span class="p">,</span>
+    <span class="n">sigma_a_symbol</span><span class="p">,</span>
+    <span class="n">w_symbol</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rela2x._core._utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">sort_interactions</span>
+
+
+<span class="c1"># Mechanism names that `interaction_amplitude` understands, with the interaction type each of them requires.</span>
+<span class="n">RECOGNISED_MECHANISMS</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'CSA'</span><span class="p">:</span> <span class="s1">'1L'</span><span class="p">,</span> <span class="s1">'SH'</span><span class="p">:</span> <span class="s1">'1L'</span><span class="p">,</span> <span class="s1">'DD'</span><span class="p">:</span> <span class="s1">'2'</span><span class="p">,</span> <span class="s1">'Q'</span><span class="p">:</span> <span class="s1">'1Q'</span><span class="p">,</span> <span class="s1">'J'</span><span class="p">:</span> <span class="s1">'2'</span><span class="p">}</span>
+
+
+<div class="viewcode-block" id="Lorentzian">
+<a class="viewcode-back" href="../../../api.html#rela2x.Lorentzian">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">Lorentzian</span><span class="p">(</span>
+    <span class="n">w</span><span class="p">:</span> <span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">,</span>
+    <span class="n">tau_c</span><span class="p">:</span> <span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">,</span>
+    <span class="n">fast_motion_limit</span><span class="p">:</span> <span class="nb">bool</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="n">slow_motion_limit</span><span class="p">:</span> <span class="nb">bool</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Evaluate a Lorentzian function (normalized to `tau_c` at w = 0), used for</span>
+<span class="sd">    spectral density functions.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    w : sympy.Expr</span>
+<span class="sd">        Frequency.</span>
+<span class="sd">    tau_c : sympy.Expr</span>
+<span class="sd">        Correlation time.</span>
+<span class="sd">    fast_motion_limit : bool, optional</span>
+<span class="sd">        Whether to use the fast-motion limit where ``(w * tau_c) &lt;&lt; 1``. Default is False.</span>
+<span class="sd">    slow_motion_limit : bool, optional</span>
+<span class="sd">        Whether to use the slow-motion limit where ``(w * tau_c) &gt;&gt; 1``. Default is False.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    sympy.Expr</span>
+<span class="sd">        ``J(w) = tau_c / (1 + (w * tau_c)^2)``, or the requested motional-limit approximation thereof.</span>
+<span class="sd">    """</span>
+    <span class="c1"># Handle division by zero at w = 0.</span>
+    <span class="k">if</span> <span class="n">w</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">tau_c</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">fast_motion_limit</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">tau_c</span>
+        <span class="k">elif</span> <span class="n">slow_motion_limit</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="n">w</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="n">tau_c</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">tau_c</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="p">(</span><span class="n">w</span> <span class="o">*</span> <span class="n">tau_c</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="Schofield_theta">
+<a class="viewcode-back" href="../../../api.html#rela2x.Schofield_theta">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">Schofield_theta</span><span class="p">(</span><span class="n">w</span><span class="p">:</span> <span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Evaluate the Schofield thermal correction factor used in the quantum</span>
+<span class="sd">    mechanical spectral density function.</span>
+
+<span class="sd">    NOTE: ``beta = hbar / (k_B * T)``, defined in `_constants.py`.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    w : sympy.Expr</span>
+<span class="sd">        Frequency.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    sympy.Expr</span>
+<span class="sd">        ``exp(-beta * w / 2)``.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">smp</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">beta</span> <span class="o">*</span> <span class="n">w</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_even_function</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">function</span><span class="o">.</span><span class="n">UndefinedFunction</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Create an undefined function that is even in its argument.</span>
+
+<span class="sd">    The spectral density functions satisfy J(w) = J(-w) when the imaginary </span>
+<span class="sd">    part of the Fourier transform of the time correlation function</span>
+<span class="sd">    (responsible for the dynamic frequency shift) is neglected. Building that symmetry</span>
+<span class="sd">    into the function itself means the two arguments collapse onto a single expression,</span>
+<span class="sd">    without an absolute value having to be written around every frequency.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    name : str</span>
+<span class="sd">        Name of the function.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    sympy.core.function.UndefinedFunction</span>
+<span class="sd">        Undefined function that canonicalises the sign of its argument.</span>
+<span class="sd">    """</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">eval_even</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">argument</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Rewrite a negated argument, leaving anything else for SymPy to handle.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        cls : sympy.core.function.UndefinedFunction</span>
+<span class="sd">            The function being applied.</span>
+<span class="sd">        argument : sympy.Expr</span>
+<span class="sd">            Argument the function is applied to.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        sympy.Expr or None</span>
+<span class="sd">            The function of the negated argument if the argument carries a leading minus</span>
+<span class="sd">            sign, and None otherwise, which leaves the application unevaluated.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">argument</span><span class="o">.</span><span class="n">could_extract_minus_sign</span><span class="p">():</span>
+            <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="o">-</span><span class="n">argument</span><span class="p">)</span>
+
+    <span class="n">function</span> <span class="o">=</span> <span class="n">smp</span><span class="o">.</span><span class="n">Function</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+    <span class="n">function</span><span class="o">.</span><span class="n">eval</span> <span class="o">=</span> <span class="nb">classmethod</span><span class="p">(</span><span class="n">eval_even</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">function</span>
+
+
+<div class="viewcode-block" id="J_w">
+<a class="viewcode-back" href="../../../api.html#rela2x.J_w">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">J_w</span><span class="p">(</span>
+    <span class="n">intr1</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">intr2</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">l</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">argument</span><span class="p">:</span> <span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build the symbolic spectral density function J(w) for a pair of interactions.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    intr1 : str</span>
+<span class="sd">        Name of the first interaction.</span>
+<span class="sd">    intr2 : str</span>
+<span class="sd">        Name of the second interaction.</span>
+<span class="sd">    l : int</span>
+<span class="sd">        Rank of the spherical tensor operator (the projection q = 0, by Hubbard's result).</span>
+<span class="sd">    argument : sympy.Expr</span>
+<span class="sd">        Argument of the spectral density function (a combination of angular frequencies).</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    sympy.Expr</span>
+<span class="sd">        ``J(w)`` for the semiclassical theory, or ``J(w) * exp(-beta * w / 2)``</span>
+<span class="sd">        for the quantum mechanical theory, depending on `_settings.RELAXATION_THEORY`.</span>
+<span class="sd">    """</span>
+    <span class="n">intr_sorted</span> <span class="o">=</span> <span class="n">sort_interactions</span><span class="p">(</span><span class="n">intr1</span><span class="p">,</span> <span class="n">intr2</span><span class="p">)</span>
+
+    <span class="c1"># The projection carried by the subscript is zero for every spectral density function,</span>
+    <span class="c1"># as a consequence of Hubbard's result for time-correlation functions of</span>
+    <span class="c1"># irreducible spherical tensor components. </span>
+    <span class="n">q</span> <span class="o">=</span> <span class="mi">0</span>
+
+    <span class="c1"># If the same interaction appears twice, use it only once in the superscript.</span>
+    <span class="c1"># NOTE: The function is even in its argument, so J(w) and J(-w) collapse onto the same</span>
+    <span class="c1"># expression without the argument having to be wrapped in an absolute value.</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">intr_sorted</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="n">expr</span> <span class="o">=</span> <span class="n">_even_function</span><span class="p">(</span><span class="sa">f</span><span class="s1">'J^</span><span class="se">{{</span><span class="si">{</span><span class="n">intr_sorted</span><span class="si">}</span><span class="se">}}</span><span class="s1">_</span><span class="se">{{</span><span class="si">{</span><span class="n">l</span><span class="si">}{</span><span class="n">q</span><span class="si">}</span><span class="se">}}</span><span class="s1">'</span><span class="p">)(</span><span class="n">argument</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">expr</span> <span class="o">=</span> <span class="n">_even_function</span><span class="p">(</span><span class="sa">f</span><span class="s1">'J^</span><span class="se">{{</span><span class="si">{</span><span class="n">intr_sorted</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s1">, </span><span class="si">{</span><span class="n">intr_sorted</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="se">}}</span><span class="s1">_</span><span class="se">{{</span><span class="si">{</span><span class="n">l</span><span class="si">}{</span><span class="n">q</span><span class="si">}</span><span class="se">}}</span><span class="s1">'</span><span class="p">)(</span><span class="n">argument</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">_settings</span><span class="o">.</span><span class="n">RELAXATION_THEORY</span> <span class="o">==</span> <span class="s1">'sc'</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">expr</span>
+    <span class="k">elif</span> <span class="n">_settings</span><span class="o">.</span><span class="n">RELAXATION_THEORY</span> <span class="o">==</span> <span class="s1">'qm'</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">expr</span> <span class="o">*</span> <span class="n">Schofield_theta</span><span class="p">(</span><span class="n">argument</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="J_w_isotropic_rotational_diffusion">
+<a class="viewcode-back" href="../../../api.html#rela2x.J_w_isotropic_rotational_diffusion">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">J_w_isotropic_rotational_diffusion</span><span class="p">(</span>
+    <span class="n">intr1</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">intr2</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">l</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">argument</span><span class="p">:</span> <span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">,</span>
+    <span class="n">fast_motion_limit</span><span class="p">:</span> <span class="nb">bool</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="n">slow_motion_limit</span><span class="p">:</span> <span class="nb">bool</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build the isotropic rotational diffusion spectral density function, which</span>
+<span class="sd">    takes the form of a Lorentzian function.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    intr1 : str</span>
+<span class="sd">        Name of the first interaction.</span>
+<span class="sd">    intr2 : str</span>
+<span class="sd">        Name of the second interaction.</span>
+<span class="sd">    l : int</span>
+<span class="sd">        Rank of the spherical tensor operator. NOTE: applies only for l &gt; 0.</span>
+<span class="sd">    argument : sympy.Expr</span>
+<span class="sd">        Argument of the spectral density function (a combination of angular frequencies).</span>
+<span class="sd">    fast_motion_limit : bool, optional</span>
+<span class="sd">        Whether to use the fast-motion limit where ``(w * tau_c) &lt;&lt; 1``. Default is False.</span>
+<span class="sd">    slow_motion_limit : bool, optional</span>
+<span class="sd">        Whether to use the slow-motion limit where ``(w * tau_c) &gt;&gt; 1``. Default is False.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    sympy.Expr</span>
+<span class="sd">        Spectral density function J(w) in the isotropic rotational diffusion model.</span>
+<span class="sd">    """</span>
+    <span class="n">intr_sorted</span> <span class="o">=</span> <span class="n">sort_interactions</span><span class="p">(</span><span class="n">intr1</span><span class="p">,</span> <span class="n">intr2</span><span class="p">)</span>
+    <span class="n">tau_c_l</span> <span class="o">=</span> <span class="mi">6</span><span class="o">*</span><span class="n">tau_c</span> <span class="o">/</span> <span class="p">(</span><span class="n">l</span><span class="o">*</span><span class="p">(</span><span class="n">l</span><span class="o">+</span><span class="mi">1</span><span class="p">))</span>
+
+    <span class="c1"># The projection carried by the subscript is zero, matching the spectral density functions.</span>
+    <span class="n">q</span> <span class="o">=</span> <span class="mi">0</span>
+
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">intr_sorted</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="n">G</span> <span class="o">=</span> <span class="n">smp</span><span class="o">.</span><span class="n">Function</span><span class="p">(</span><span class="sa">f</span><span class="s1">'G^</span><span class="se">{{</span><span class="si">{</span><span class="n">intr_sorted</span><span class="si">}</span><span class="se">}}</span><span class="s1">_</span><span class="se">{{</span><span class="si">{</span><span class="n">l</span><span class="si">}{</span><span class="n">q</span><span class="si">}</span><span class="se">}}</span><span class="s1">'</span><span class="p">)(</span><span class="mi">0</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">G</span> <span class="o">=</span> <span class="n">smp</span><span class="o">.</span><span class="n">Function</span><span class="p">(</span><span class="sa">f</span><span class="s1">'G^</span><span class="se">{{</span><span class="si">{</span><span class="n">intr_sorted</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s1">, </span><span class="si">{</span><span class="n">intr_sorted</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="se">}}</span><span class="s1">_</span><span class="se">{{</span><span class="si">{</span><span class="n">l</span><span class="si">}{</span><span class="n">q</span><span class="si">}</span><span class="se">}}</span><span class="s1">'</span><span class="p">)(</span><span class="mi">0</span><span class="p">)</span>
+
+    <span class="n">J_w</span> <span class="o">=</span> <span class="mi">2</span><span class="o">*</span><span class="n">G</span> <span class="o">*</span> <span class="n">Lorentzian</span><span class="p">(</span><span class="n">argument</span><span class="p">,</span> <span class="n">tau_c_l</span><span class="p">,</span> <span class="n">fast_motion_limit</span><span class="o">=</span><span class="n">fast_motion_limit</span><span class="p">,</span> <span class="n">slow_motion_limit</span><span class="o">=</span><span class="n">slow_motion_limit</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">J_w</span></div>
+
+
+
+<span class="c1"># Amplitudes G(0) of the spectral density functions</span>
+<div class="viewcode-block" id="axial_tensor">
+<a class="viewcode-back" href="../../../api.html#rela2x.axial_tensor">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">axial_tensor</span><span class="p">(</span>
+    <span class="n">delta</span><span class="p">:</span> <span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">,</span>
+    <span class="n">axis</span><span class="p">:</span> <span class="nb">list</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">Matrix</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build an axially symmetric, traceless rank-2 coupling tensor.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    delta : sympy.Expr</span>
+<span class="sd">        Anisotropy ``A_parallel - A_perpendicular`` of the tensor, as an</span>
+<span class="sd">        angular frequency.</span>
+<span class="sd">    axis : list</span>
+<span class="sd">        Cartesian components of the symmetry axis. The length is irrelevant.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    sympy.Matrix</span>
+<span class="sd">        The tensor ``delta * (n n^T - 1/3)``, with `n` the unit vector along `axis`.</span>
+<span class="sd">    """</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">smp</span><span class="o">.</span><span class="n">Matrix</span><span class="p">(</span><span class="n">axis</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">delta</span> <span class="o">*</span> <span class="p">(</span><span class="n">n</span> <span class="o">*</span> <span class="n">n</span><span class="o">.</span><span class="n">T</span> <span class="o">/</span> <span class="n">n</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">-</span> <span class="n">smp</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span> <span class="o">/</span> <span class="mi">3</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="G0_from_tensors">
+<a class="viewcode-back" href="../../../api.html#rela2x.G0_from_tensors">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">G0_from_tensors</span><span class="p">(</span>
+    <span class="n">A_1</span><span class="p">:</span> <span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">,</span>
+    <span class="n">A_2</span><span class="p">:</span> <span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">,</span>
+    <span class="n">l</span><span class="p">:</span> <span class="nb">int</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Evaluate the amplitude G(0) of two interactions from their coupling tensors.</span>
+
+<span class="sd">    NOTE: Holds for a rigid molecule in an isotropic liquid,</span>
+<span class="sd">    ``G(0) = (A_1 : A_2) / (2l + 1)``, where ``:`` is the sum of the products of</span>
+<span class="sd">    the corresponding elements of the rank-l parts of the two tensors. Both</span>
+<span class="sd">    tensors must be given in the same molecular frame. No axial symmetry is</span>
+<span class="sd">    assumed.</span>
+
+<span class="sd">    NOTE: The tensors enter the Hamiltonian, in angular frequency units, as</span>
+<span class="sd">    ``I . A . S`` (two spins), ``I . A . n`` (spin and magnetic field, with `n`</span>
+<span class="sd">    the unit vector along the field and the field strength contained in `A`) or</span>
+<span class="sd">    ``S . A . S`` (quadrupolar).</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    A_1 : sympy.Matrix or array_like</span>
+<span class="sd">        3x3 Cartesian coupling tensor of the first interaction.</span>
+<span class="sd">    A_2 : sympy.Matrix or array_like</span>
+<span class="sd">        3x3 Cartesian coupling tensor of the second interaction.</span>
+<span class="sd">    l : int, optional</span>
+<span class="sd">        Rank: 1 for the antisymmetric parts, 2 for the symmetric traceless</span>
+<span class="sd">        parts of the tensors. Default is 2.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    sympy.Expr</span>
+<span class="sd">        Amplitude G(0).</span>
+<span class="sd">    """</span>
+    <span class="c1"># Extract the rank-l part of both tensors.</span>
+    <span class="n">parts</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">A</span> <span class="ow">in</span> <span class="p">(</span><span class="n">A_1</span><span class="p">,</span> <span class="n">A_2</span><span class="p">):</span>
+        <span class="n">A</span> <span class="o">=</span> <span class="n">smp</span><span class="o">.</span><span class="n">Matrix</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">l</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">A</span> <span class="o">-</span> <span class="n">A</span><span class="o">.</span><span class="n">T</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">A</span> <span class="o">+</span> <span class="n">A</span><span class="o">.</span><span class="n">T</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">-</span> <span class="n">A</span><span class="o">.</span><span class="n">trace</span><span class="p">()</span> <span class="o">/</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">smp</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+
+    <span class="c1"># Contract the two parts and average over the 2l + 1 components.</span>
+    <span class="k">return</span> <span class="n">smp</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">parts</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">multiply_elementwise</span><span class="p">(</span><span class="n">parts</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">l</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="G0_from_amplitudes">
+<a class="viewcode-back" href="../../../api.html#rela2x.G0_from_amplitudes">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">G0_from_amplitudes</span><span class="p">(</span>
+    <span class="n">amplitude_1</span><span class="p">:</span> <span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">,</span>
+    <span class="n">amplitude_2</span><span class="p">:</span> <span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">,</span>
+    <span class="n">theta</span><span class="p">:</span> <span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+    <span class="n">l</span><span class="p">:</span> <span class="nb">int</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Evaluate the amplitude G(0) of two axially symmetric interactions.</span>
+
+<span class="sd">    NOTE: The special case of `G0_from_tensors` for ``l = 2`` tensors of axial</span>
+<span class="sd">    symmetry, ``G(0) = (2/15) delta_1 delta_2 P_2(cos(theta))``, and for</span>
+<span class="sd">    ``l = 1`` antisymmetric tensors, ``G(0) = (2/3) a_1 a_2 cos(theta)``.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    amplitude_1 : sympy.Expr</span>
+<span class="sd">        For ``l = 2`` the anisotropy of the first coupling tensor, for ``l = 1``</span>
+<span class="sd">        the length of its axial vector, as an angular frequency.</span>
+<span class="sd">    amplitude_2 : sympy.Expr</span>
+<span class="sd">        The same for the second coupling tensor.</span>
+<span class="sd">    theta : sympy.Expr, optional</span>
+<span class="sd">        Angle between the two axes. Default is 0, as for an auto-correlation.</span>
+<span class="sd">    l : int, optional</span>
+<span class="sd">        Rank, 1 or 2. Default is 2.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    sympy.Expr</span>
+<span class="sd">        Amplitude G(0).</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">l</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">smp</span><span class="o">.</span><span class="n">Rational</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span> <span class="o">*</span> <span class="n">amplitude_1</span> <span class="o">*</span> <span class="n">amplitude_2</span> <span class="o">*</span> <span class="n">smp</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">smp</span><span class="o">.</span><span class="n">Rational</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">15</span><span class="p">)</span> <span class="o">*</span> <span class="n">amplitude_1</span> <span class="o">*</span> <span class="n">amplitude_2</span> <span class="o">*</span> <span class="p">(</span><span class="mi">3</span> <span class="o">*</span> <span class="n">smp</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">interaction_amplitude</span><span class="p">(</span>
+    <span class="n">mechanism</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">interaction_type</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">spin_indices</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+    <span class="n">spin_system</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">l</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build the symbolic amplitude of an axially symmetric interaction from its mechanism name.</span>
+
+<span class="sd">    NOTE: A mechanism is recognised if its name is a key of</span>
+<span class="sd">    `RECOGNISED_MECHANISMS` and its interaction type is the one listed there.</span>
+<span class="sd">    Any other mechanism gets a generic amplitude.</span>
+
+<span class="sd">    NOTE: The amplitude is the anisotropy ``A_parallel - A_perpendicular``</span>
+<span class="sd">    (``l = 2``) or the length of the axial vector of the antisymmetric part</span>
+<span class="sd">    (``l = 1``) of the coupling tensor of `G0_from_tensors`:</span>
+
+<span class="sd">    ============  =========================  ===============================</span>
+<span class="sd">    Mechanism     l = 2                      l = 1</span>
+<span class="sd">    ============  =========================  ===============================</span>
+<span class="sd">    CSA, SH       ``-w * Delta_sigma``       ``-w * sigma_a``</span>
+<span class="sd">    DD            ``-3 * b``                 0</span>
+<span class="sd">    Q             ``3 pi C_Q / (2S(2S-1))``  0</span>
+<span class="sd">    J             ``2 pi Delta_J``           ``2 pi J_a``</span>
+<span class="sd">    ============  =========================  ===============================</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    mechanism : str</span>
+<span class="sd">        Name of the mechanism, e.g. ``'CSA'``.</span>
+<span class="sd">    interaction_type : str</span>
+<span class="sd">        Interaction type: ``'1L'``, ``'1Q'`` or ``'2'``.</span>
+<span class="sd">    spin_indices : tuple of int</span>
+<span class="sd">        Indices of the spins of the interaction, 0-based.</span>
+<span class="sd">    spin_system : list of str</span>
+<span class="sd">        Nuclear isotopes that define the spin system.</span>
+<span class="sd">    l : int</span>
+<span class="sd">        Rank, 1 or 2.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    amplitude : sympy.Expr</span>
+<span class="sd">        Amplitude of the interaction, as an angular frequency.</span>
+<span class="sd">    description : str</span>
+<span class="sd">        What the mechanism was taken to be.</span>
+<span class="sd">    """</span>
+    <span class="n">indices</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">spin_indices</span><span class="p">]</span>
+
+    <span class="c1"># Give any unrecognised mechanism a generic amplitude.</span>
+    <span class="k">if</span> <span class="n">RECOGNISED_MECHANISMS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">mechanism</span><span class="p">)</span> <span class="o">!=</span> <span class="n">interaction_type</span><span class="p">:</span>
+        <span class="n">label</span> <span class="o">=</span> <span class="n">mechanism</span> <span class="o">+</span> <span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">indices</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">amplitude_symbol</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">l</span><span class="p">),</span> <span class="s1">'unrecognised, generic amplitude'</span>
+
+    <span class="k">if</span> <span class="n">mechanism</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'CSA'</span><span class="p">,</span> <span class="s1">'SH'</span><span class="p">):</span>
+        <span class="c1"># NOTE: The Hamiltonian -y I . (1 - sigma) . B gives the coupling tensor -w sigma, with w = -y B.</span>
+        <span class="n">w</span> <span class="o">=</span> <span class="n">w_symbol</span><span class="p">(</span><span class="n">spin_system</span><span class="p">[</span><span class="n">spin_indices</span><span class="p">[</span><span class="mi">0</span><span class="p">]])</span>
+        <span class="n">anisotropy</span> <span class="o">=</span> <span class="n">Delta_sigma_symbol</span><span class="p">(</span><span class="o">*</span><span class="n">indices</span><span class="p">)</span> <span class="k">if</span> <span class="n">l</span> <span class="o">==</span> <span class="mi">2</span> <span class="k">else</span> <span class="n">sigma_a_symbol</span><span class="p">(</span><span class="o">*</span><span class="n">indices</span><span class="p">)</span>
+        <span class="k">return</span> <span class="o">-</span><span class="n">w</span> <span class="o">*</span> <span class="n">anisotropy</span><span class="p">,</span> <span class="s1">'nuclear shielding'</span>
+
+    <span class="k">if</span> <span class="n">mechanism</span> <span class="o">==</span> <span class="s1">'DD'</span><span class="p">:</span>
+        <span class="n">amplitude</span> <span class="o">=</span> <span class="o">-</span><span class="mi">3</span> <span class="o">*</span> <span class="n">b_coupling_symbol</span><span class="p">(</span><span class="o">*</span><span class="n">indices</span><span class="p">)</span> <span class="k">if</span> <span class="n">l</span> <span class="o">==</span> <span class="mi">2</span> <span class="k">else</span> <span class="mi">0</span>
+        <span class="k">return</span> <span class="n">amplitude</span><span class="p">,</span> <span class="s1">'dipole-dipole coupling'</span>
+
+    <span class="k">if</span> <span class="n">mechanism</span> <span class="o">==</span> <span class="s1">'Q'</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">l</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">'quadrupole coupling'</span>
+        <span class="n">S</span> <span class="o">=</span> <span class="n">smp</span><span class="o">.</span><span class="n">nsimplify</span><span class="p">(</span><span class="n">spin_quantum_numbers</span><span class="p">([</span><span class="n">spin_system</span><span class="p">[</span><span class="n">spin_indices</span><span class="p">[</span><span class="mi">0</span><span class="p">]]])[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="k">return</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">smp</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">C_Q_symbol</span><span class="p">(</span><span class="o">*</span><span class="n">indices</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">S</span> <span class="o">*</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">S</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)),</span> <span class="s1">'quadrupole coupling'</span>
+
+    <span class="n">anisotropy</span> <span class="o">=</span> <span class="n">Delta_J_symbol</span><span class="p">(</span><span class="o">*</span><span class="n">indices</span><span class="p">)</span> <span class="k">if</span> <span class="n">l</span> <span class="o">==</span> <span class="mi">2</span> <span class="k">else</span> <span class="n">J_a_symbol</span><span class="p">(</span><span class="o">*</span><span class="n">indices</span><span class="p">)</span>
+    <span class="k">return</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">smp</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">anisotropy</span><span class="p">,</span> <span class="s1">'J-coupling'</span>
+
+
+<span class="c1"># Helper functions for RelaxationSuperoperator object</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">extract_J_w_symbols_and_args</span><span class="p">(</span><span class="n">J</span><span class="p">:</span> <span class="n">smp</span><span class="o">.</span><span class="n">Function</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Extract the interaction names, (l, q) indices and argument encoded in a</span>
+<span class="sd">    spectral density function symbol J(w) (or G(0) in the case of isotropic</span>
+<span class="sd">    rotational diffusion).</span>
+
+<span class="sd">    NOTE: Used when substituting symbols and functions in the relaxation superoperator.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    J : sympy.Function</span>
+<span class="sd">        Spectral density function symbol.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    intrs : tuple of str</span>
+<span class="sd">        Interaction names encoded in `J`.</span>
+<span class="sd">    lq : tuple of int</span>
+<span class="sd">        Rank and projection ``(l, q)`` of the spherical tensor operator encoded in `J`.</span>
+<span class="sd">    arg : sympy.Expr</span>
+<span class="sd">        Argument of the spectral density function.</span>
+<span class="sd">    """</span>
+    <span class="n">J_str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">J</span><span class="o">.</span><span class="n">func</span><span class="p">)</span>
+
+    <span class="n">intrs</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s1">'\^{(.*?)}'</span><span class="p">,</span> <span class="n">J_str</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">lq_string</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s1">'\_\{(\d+)\}'</span><span class="p">,</span> <span class="n">J_str</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+
+    <span class="n">intrs</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">intrs</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">', '</span><span class="p">))</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">intrs</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">)</span> <span class="k">else</span> <span class="nb">tuple</span><span class="p">([</span><span class="n">intrs</span><span class="p">,</span> <span class="n">intrs</span><span class="p">])</span>
+
+    <span class="c1"># The subscript holds the rank followed by the projection. The projection is the single</span>
+    <span class="c1"># digit zero for every spectral density function, so it occupies the final character alone.</span>
+    <span class="n">lq</span> <span class="o">=</span> <span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">lq_string</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]),</span> <span class="nb">int</span><span class="p">(</span><span class="n">lq_string</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]))</span>
+    <span class="n">arg</span> <span class="o">=</span> <span class="n">J</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+
+    <span class="k">return</span> <span class="n">intrs</span><span class="p">,</span> <span class="n">lq</span><span class="p">,</span> <span class="n">arg</span>
+</pre></div>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Perttu Hilla, Joni Eronen
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Perttu Hilla, Joni Eronen.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

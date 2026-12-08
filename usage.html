@@ -1,0 +1,704 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Usage &#8212; Rela²x 0.0.5</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="_static/documentation_options.js?v=6424ca4d"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'usage';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="State and operator bases" href="bases.html" />
+    <link rel="prev" title="Installation" href="installation.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Rela²x 0.0.5</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Usage</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Topics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="bases.html">State and operator bases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="time_evolution.html">Symbolic time evolution</a></li>
+<li class="toctree-l1"><a class="reference internal" href="amplitudes.html">The amplitudes G(0)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="high_field_approximation.html">The high-field approximation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="zero_to_ultralow_field.html">Relaxation at zero to ultralow field</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Examples: relaxation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="examples/relaxation/single_spin_csa.html">Relaxation of a single spin by CSA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/relaxation/dipolar_pair.html">Dipolar relaxation of a spin pair</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/relaxation/cross_correlation_and_filtering.html">Cross-correlation and filtering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/relaxation/three_spin_system.html">A three-spin system</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/relaxation/rates_from_interaction_parameters.html">Relaxation rates from the interaction parameters</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Examples: coherent dynamics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="examples/coherent_dynamics/hamiltonian.html">The Hamiltonian superoperator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/coherent_dynamics/liouvillian.html">The Liouvillian</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/coherent_dynamics/residual_couplings.html">Residual dipolar and quadrupolar couplings</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Examples: equations of motion</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="examples/equations_of_motion/expectation_values.html">Expectation values and inner products</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/equations_of_motion/analytic_solution.html">Analytic solution of the equations of motion</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Examples: zero field</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="examples/zero_field/zeeman_and_coupled_states.html">Zeeman and coupled states</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/zero_field/operator_bases.html">Operator bases at zero field</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/zero_field/time_evolution_in_hilbert_space.html">Time evolution in Hilbert space</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/zero_field/relaxation_at_zero_field.html">Relaxation at zero field</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="api.html">API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="releases.html">Releases</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/hillaper/Rela2x" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/usage.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Usage</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#warnings">Warnings</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="usage">
+<h1>Usage<a class="headerlink" href="#usage" title="Link to this heading">#</a></h1>
+<p>The usage of Rela²x is summarised below, step by step. The example notebooks (in the side bar and in the <code class="docutils literal notranslate"><span class="pre">examples</span></code> folder of the repository) show the same steps for many spin systems.</p>
+<p><strong>Import Rela²x:</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">rela2x</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+</pre></div>
+</div>
+<p>Although wildcard imports (<code class="docutils literal notranslate"><span class="pre">*</span></code>) are generally not recommended, Rela²x is a relatively small library, so this is not an issue. It is quite convenient to have all the functions in Jupyter Notebook’s memory space for automatic recommendations and, for example, function docstrings while coding.</p>
+<p><strong>Define the spin system:</strong></p>
+<p>Spin systems are defined via a list of isotope names. For instance:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">spin_system</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'14N'</span><span class="p">,</span> <span class="s1">'1H'</span><span class="p">,</span> <span class="s1">'1H'</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>A collection of NMR isotopes and their spin quantum numbers is held in the <code class="docutils literal notranslate"><span class="pre">ISOTOPES</span></code> dictionary, which is brought into your namespace by the import above. Each entry maps an isotope label to a <code class="docutils literal notranslate"><span class="pre">[spin</span> <span class="pre">quantum</span> <span class="pre">number,</span> <span class="pre">gyromagnetic</span> <span class="pre">ratio</span> <span class="pre">in</span> <span class="pre">MHz/T]</span></code> pair. If your preferred nucleus is not listed, feel free to add it.</p>
+<p>Adding a suffixed copy of an existing isotope is also how chemically inequivalent nuclei of the same isotope are given distinct Zeeman frequencies (i.e., chemical shifts).</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ISOTOPES</span><span class="p">[</span><span class="s1">'1H_X'</span><span class="p">]</span> <span class="o">=</span> <span class="n">ISOTOPES</span><span class="p">[</span><span class="s1">'1H'</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>The distinct label is what produces a distinct Zeeman frequency symbol <span class="math notranslate nohighlight">\(\omega_{\mathrm{1H}}\)</span>, and that symbol is shared by <em>H</em> and <em>R</em> alike (see <code class="docutils literal notranslate"><span class="pre">w_symbol</span></code>). This is how the chemical shift enters: there is no separate shielding or chemical-shift symbol.</p>
+<p><strong>Choose general settings (optional):</strong></p>
+<p>Rela²x currently supports two general settings, held in <code class="docutils literal notranslate"><span class="pre">_core/_settings.py</span></code>.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">RELAXATION_THEORY</span></code> handles the level of theory used: semiclassical <code class="docutils literal notranslate"><span class="pre">'sc'</span></code>, or quantum mechanical (Lindbladian) <code class="docutils literal notranslate"><span class="pre">'qm'</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">VERBOSE</span></code> controls whether the entry points print their progress (section headers, timing, and per-mechanism messages) while building <em>R</em>, <em>H</em> or <em>L</em>.</p></li>
+</ul>
+<p>The default values are <code class="docutils literal notranslate"><span class="pre">'sc'</span></code> and <code class="docutils literal notranslate"><span class="pre">True</span></code>. Note that neither <code class="docutils literal notranslate"><span class="pre">RELAXATION_THEORY</span></code> nor <code class="docutils literal notranslate"><span class="pre">VERBOSE</span></code> is brought into your namespace by <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">rela2x</span> <span class="pre">import</span> <span class="pre">*</span></code>, so assigning to a bare name in your own script has no effect. Set them through <code class="docutils literal notranslate"><span class="pre">set_relaxation_theory</span></code> and <code class="docutils literal notranslate"><span class="pre">set_verbose</span></code> instead. For instance:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">set_relaxation_theory</span><span class="p">(</span><span class="s1">'qm'</span><span class="p">)</span>
+<span class="n">set_verbose</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>selects the Lindbladian description of <em>R</em> and silences the progress output.</p>
+<p><strong>Define the coherent interactions:</strong></p>
+<p>Coherent interactions are defined via a Python dictionary, in a 0/1-flag style. For the example ¹⁴N–¹H–¹H spin system, we could have</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">coh_intrs</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">'Z'</span><span class="p">:</span>   <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
+    <span class="s1">'J'</span><span class="p">:</span>   <span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
+            <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
+            <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]],</span>
+    <span class="s1">'RDC'</span><span class="p">:</span> <span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
+            <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
+            <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]],</span>
+    <span class="s1">'RQC'</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">'Z'</span></code> is the Zeeman interaction, including the chemical shift. Its value is a list of <code class="docutils literal notranslate"><span class="pre">1</span></code>s and <code class="docutils literal notranslate"><span class="pre">0</span></code>s defining which spins carry the interaction. The Hamiltonian is <span class="math notranslate nohighlight">\(\hat H_Z = \sum_i \omega_i \hat S_z^{(i)}\)</span>, in the laboratory frame and in angular frequency units.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">'J'</span></code> is the J-coupling interaction. Its value is a coupling matrix whose <code class="docutils literal notranslate"><span class="pre">1</span></code>s define which spins are coupled; <strong>only the upper triangle is read.</strong> The coupling constants <span class="math notranslate nohighlight">\(J_{ij}\)</span> are ordinary frequencies (in Hz), converted internally by the factor of <span class="math notranslate nohighlight">\(2\pi\)</span>.</p>
+<p>The high-field secular approximation is applied here (see <a class="reference internal" href="high_field_approximation.html"><span class="std std-doc">The high-field approximation</span></a> for the same treatment applied to <em>R</em>, below). The longitudinal term <span class="math notranslate nohighlight">\(\hat S_z^{(i)}\hat S_z^{(j)}\)</span> commutes with the Zeeman Hamiltonian and is always retained, whereas the flip-flop term <span class="math notranslate nohighlight">\(\hat S_x^{(i)}\hat S_x^{(j)} + \hat S_y^{(i)}\hat S_y^{(j)}\)</span> oscillates at the difference of the two Larmor frequencies and is retained only when that difference (approximately) vanishes. So</p>
+<div class="math notranslate nohighlight">
+\[\hat H_J = \sum_{i&lt;j} 2\pi J_{ij}\, \hat S_z^{(i)}\hat S_z^{(j)} \quad\text{(heteronuclear, weak coupling)},\]</div>
+<div class="math notranslate nohighlight">
+\[\hat H_J = \sum_{i&lt;j} 2\pi J_{ij}\, \hat{\mathbf S}^{(i)} \cdot \hat{\mathbf S}^{(j)} \quad\text{(homonuclear, strong coupling)}.\]</div>
+<p>The test is made on the same Larmor frequency symbols that the secular approximation of <em>R</em> uses below, so spins sharing an isotope label are degenerate and spins carrying distinct labels are not. <code class="docutils literal notranslate"><span class="pre">keep_non_secular=True</span></code> restores the full dot product for every pair.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">'RDC'</span></code> is the residual dipolar coupling — the part of the dipole-dipole interaction that survives incomplete motional averaging, as in partially oriented or otherwise anisotropic environments. Its value is a coupling matrix, exactly as for <code class="docutils literal notranslate"><span class="pre">'J'</span></code>, and its constants <span class="math notranslate nohighlight">\(D_{ij}\)</span> are likewise ordinary frequencies (in Hz).</p>
+<p>The interaction is the rank-2, projection-0 spherical tensor of the two spin vectors, <span class="math notranslate nohighlight">\(\hat T_{20} \propto 3\hat S_z^{(i)}\hat S_z^{(j)} - \hat{\mathbf S}^{(i)} \cdot \hat{\mathbf S}^{(j)}\)</span>, so its secular approximation works exactly as the J-coupling one does, on the same Larmor frequency symbols:</p>
+<div class="math notranslate nohighlight">
+\[\hat H_{\mathrm{RDC}} = \sum_{i&lt;j} 2\pi D_{ij}\, \hat S_z^{(i)}\hat S_z^{(j)} \quad\text{(heteronuclear)},\]</div>
+<div class="math notranslate nohighlight">
+\[\hat H_{\mathrm{RDC}} = \sum_{i&lt;j} \pi D_{ij} \left( 3\hat S_z^{(i)}\hat S_z^{(j)} - \hat{\mathbf S}^{(i)} \cdot \hat{\mathbf S}^{(j)} \right) \quad\text{(homonuclear)}.\]</div>
+<p>Written this way, the residual dipolar coupling is the J-coupling with the weight of the flip-flop term changed from <span class="math notranslate nohighlight">\(1\)</span> to <span class="math notranslate nohighlight">\(-1/2\)</span>, and <span class="math notranslate nohighlight">\(D_{ij}\)</span> is by construction the splitting it produces in the spectrum of a heteronuclear pair. A heteronuclear pair carrying both couplings therefore splits by <span class="math notranslate nohighlight">\(J_{ij} + D_{ij}\)</span>, the familiar result, whereas a homonuclear pair keeps the two distinct.</p>
+<p>Explicitly, <span class="math notranslate nohighlight">\(D_{ij}\)</span> is the ensemble-averaged dipolar coupling</p>
+<div class="math notranslate nohighlight">
+\[D_{ij} = -\frac{\mu_0 \gamma_i \gamma_j \hbar}{4\pi^2 r_{ij}^3} \left\langle \frac{3\cos^2\theta_{ij} - 1}{2} \right\rangle = -\frac{\mu_0 \gamma_i \gamma_j h}{8\pi^3 r_{ij}^3} \left\langle \frac{3\cos^2\theta_{ij} - 1}{2} \right\rangle,\]</div>
+<p>where <span class="math notranslate nohighlight">\(r_{ij}\)</span> is the internuclear distance, <span class="math notranslate nohighlight">\(\theta_{ij}\)</span> the angle between the internuclear vector and the magnetic field, and <span class="math notranslate nohighlight">\(\langle\cdot\rangle\)</span> the ensemble average. This is the standard convention of the residual dipolar coupling: <span class="math notranslate nohighlight">\(D_{ij}\)</span> is exactly the quantity obtained by subtracting the isotropic splitting <span class="math notranslate nohighlight">\(J_{ij}\)</span> from the splitting measured in an aligned sample. It vanishes under isotropic motion, which is why the dipole-dipole interaction contributes only to <em>R</em> in ordinary liquid-state NMR.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">'RQC'</span></code> is the residual quadrupolar coupling, the single-spin counterpart of the above for spin <span class="math notranslate nohighlight">\(I&gt;1/2\)</span> nuclei. Its value is a list of <code class="docutils literal notranslate"><span class="pre">1</span></code>s and <code class="docutils literal notranslate"><span class="pre">0</span></code>s, exactly as for <code class="docutils literal notranslate"><span class="pre">'Z'</span></code>. The interaction is the rank-2, projection-0 spherical tensor of a single spin, <span class="math notranslate nohighlight">\(\hat T_{20} \propto 3(\hat S_z)^2 - S(S+1)\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\hat H_{\mathrm{RQC}} = \sum_i \frac{\omega_Q^{(i)}}{6} \left( 3\left(\hat S_z^{(i)}\right)^2 - S_i(S_i+1) \right).\]</div>
+<p>Only the projection-0 component survives the secular approximation, so this Hamiltonian is secular as it stands and <code class="docutils literal notranslate"><span class="pre">keep_non_secular</span></code> does not affect it. Unlike <span class="math notranslate nohighlight">\(J_{ij}\)</span> and <span class="math notranslate nohighlight">\(D_{ij}\)</span>, the constants <span class="math notranslate nohighlight">\(\omega_Q^{(i)}\)</span> are <strong>angular</strong> frequencies, following the usual convention in which the constant is the spacing it produces between adjacent single-quantum transitions of the spin; the central transition of a half-integer spin is left unshifted, as it must be to first order. A spin-1/2 nucleus carries no quadrupole moment, so including one raises a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> rather than contributing nothing.</p>
+<p>Explicitly, <span class="math notranslate nohighlight">\(\omega_Q^{(i)}\)</span> is the motionally averaged quadrupolar coupling</p>
+<div class="math notranslate nohighlight">
+\[\omega_Q^{(i)} = \frac{3\, e^2 q_i Q_i}{2 S_i (2 S_i - 1)\, \hbar} \left\langle \frac{3\cos^2\theta_i - 1}{2} + \frac{\eta_i}{2}\sin^2\theta_i \cos 2\phi_i \right\rangle,\]</div>
+<p>where <span class="math notranslate nohighlight">\(C_Q^{(i)} = e^2 q_i Q_i / h\)</span> is the quadrupolar coupling constant, <span class="math notranslate nohighlight">\(\eta_i\)</span> the asymmetry of the electric field gradient tensor, and <span class="math notranslate nohighlight">\(\theta_i\)</span>, <span class="math notranslate nohighlight">\(\phi_i\)</span> the polar angles of the magnetic field in the principal axis frame of that tensor. For an axially symmetric electric field gradient on a spin-1 nucleus this reduces to the familiar deuterium result, a splitting of <span class="math notranslate nohighlight">\(\tfrac{3}{2} C_Q \langle P_2(\cos\theta) \rangle\)</span>. Like the residual dipolar coupling, it vanishes under isotropic motion.</p>
+<p>Note that the residual quadrupolar coupling constants are keyed by the spin <em>index</em> rather than by the isotope label, unlike the Larmor frequencies, because they are properties of the local environment of an individual nucleus.</p>
+</li>
+</ul>
+<p>The two definitions above are given so that it is unambiguous what number to substitute for each symbol; Rela²x itself never evaluates them, and treats <span class="math notranslate nohighlight">\(D_{ij}\)</span> and <span class="math notranslate nohighlight">\(\omega_Q^{(i)}\)</span> as the free symbolic parameters you manipulate, exactly as it does <span class="math notranslate nohighlight">\(J_{ij}\)</span>.</p>
+<p>A missing key means the mechanism is absent, so <code class="docutils literal notranslate"><span class="pre">{}</span></code> gives a vanishing Hamiltonian and <code class="docutils literal notranslate"><span class="pre">{'J':</span> <span class="pre">...}</span></code> alone gives J-coupling without Zeeman terms.</p>
+<p><strong>Compute the matrix representation of <em>H</em>, convert it to the product operator basis, and create a <code class="docutils literal notranslate"><span class="pre">HamiltonianSuperoperator</span></code> object:</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">H</span> <span class="o">=</span> <span class="n">hamiltonian_superoperator</span><span class="p">(</span><span class="n">spin_system</span><span class="p">,</span> <span class="n">coh_intrs</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="s1">'T'</span><span class="p">,</span> <span class="n">sorting</span><span class="o">=</span><span class="s1">'v1'</span><span class="p">,</span> <span class="n">keep_non_secular</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">hamiltonian_superoperator</span></code> function takes as input the <code class="docutils literal notranslate"><span class="pre">spin_system</span></code> and <code class="docutils literal notranslate"><span class="pre">coh_intrs</span></code> variables as defined above, information about which product operator basis to use, and optionally about how to sort the basis via <code class="docutils literal notranslate"><span class="pre">sorting</span></code>. It is useful to represent <em>H</em> in a basis where it achieves a block-diagonal form. A good basis for this purpose is the direct product basis of spherical tensor operators, provided via <code class="docutils literal notranslate"><span class="pre">basis='T'</span></code>. For a system of spin-1/2 nuclei, the Cartesian product operator basis can also be used by choosing <code class="docutils literal notranslate"><span class="pre">basis='C'</span></code>.</p>
+<p>Three options are available for <code class="docutils literal notranslate"><span class="pre">sorting</span></code> (currently only supported for the spherical tensor basis): <code class="docutils literal notranslate"><span class="pre">'v1'</span></code>, <code class="docutils literal notranslate"><span class="pre">'v2'</span></code>, or <code class="docutils literal notranslate"><span class="pre">None</span></code> (for details, see the documentation in <code class="docutils literal notranslate"><span class="pre">_core/_basis.py</span></code>). <code class="docutils literal notranslate"><span class="pre">keep_non_secular</span></code> allows keeping non-secular terms, exactly as above. <code class="docutils literal notranslate"><span class="pre">field='zulf'</span></code> keeps them too (see <a class="reference internal" href="zero_to_ultralow_field.html"><span class="std std-doc">Relaxation at zero to ultralow field</span></a>), and the default is <code class="docutils literal notranslate"><span class="pre">field='high'</span></code>.</p>
+<p>The function returns a <code class="docutils literal notranslate"><span class="pre">HamiltonianSuperoperator</span></code> object.</p>
+<p><em>Attributes.</em> These come from the shared <code class="docutils literal notranslate"><span class="pre">Superoperator</span></code> base class, so they are present on <em>R</em> and <em>L</em> in exactly the same way:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">op</span></code> — the matrix representation of <em>H</em>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">symbols_in</span></code> — all symbols appearing in <em>H</em>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">functions_in</span></code> — all functions appearing in <em>H</em>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">basis_symbols</span></code> — the basis operator symbols of the chosen product operator basis.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">basis_norms</span></code> — the Liouville norms of the (unnormalized) basis operators.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">basis_indices</span></code> — the basis operator indices. Each entry is a tuple describing one basis operator, holding one item per spin that carries something other than the identity operator. For the spherical tensor basis the items are <code class="docutils literal notranslate"><span class="pre">(spin</span> <span class="pre">index,</span> <span class="pre">l,</span> <span class="pre">q)</span></code> triples, and for the Cartesian basis they are <code class="docutils literal notranslate"><span class="pre">(spin</span> <span class="pre">index,</span> <span class="pre">direction)</span></code> pairs. Spin indices start from 1, matching the operator symbols. The identity operator of the whole system is the empty tuple. For instance, in a two-spin system, <span class="math notranslate nohighlight">\(\hat T_{10}^{(1)} \hat T_{1-1}^{(2)}\)</span> has the index <code class="docutils literal notranslate"><span class="pre">((1,</span> <span class="pre">1,</span> <span class="pre">0),</span> <span class="pre">(2,</span> <span class="pre">1,</span> <span class="pre">-1))</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">generator</span></code> — the matrix that actually drives the equations of motion. Each superoperator carries its own sign convention here: for <em>H</em> it is <span class="math notranslate nohighlight">\(-i[\hat H, \cdot]\)</span>, for <em>R</em> it is <span class="math notranslate nohighlight">\(-R\)</span>, and for <em>L</em> it is <em>L</em> itself. This is what <code class="docutils literal notranslate"><span class="pre">equations_of_motion</span></code> reads.</p></li>
+</ul>
+<p><em>Shared methods.</em> Also provided by <code class="docutils literal notranslate"><span class="pre">Superoperator</span></code>, and likewise available on <em>R</em> and <em>L</em>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">to_basis(basis)</span></code> performs a change of basis using a list of basis operators <code class="docutils literal notranslate"><span class="pre">basis</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">to_operator_basis(spin_operators,</span> <span class="pre">operators,</span> <span class="pre">symbols)</span></code> expresses the superoperator in a chosen set of operators (see <a class="reference internal" href="bases.html"><span class="std std-doc">State and operator bases</span></a>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">to_observables()</span></code> fixes the basis operator normalization, so that the matrix elements correspond to observables. The entry points call this for you.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">substitute(substitutions_dict)</span></code> substitutes symbols and functions with given numerical values. This allows easy conversion to NumPy arrays for numerical use.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">visualize(rows_start=0,</span> <span class="pre">rows_end=None,</span> <span class="pre">basis_symbols=None,</span> <span class="pre">fontsize=8,</span> <span class="pre">show_elements=False)</span></code> visualizes the matrix as a nonzero-pattern plot. If desired, only certain sections can be visualized via <code class="docutils literal notranslate"><span class="pre">rows_start</span></code> and <code class="docutils literal notranslate"><span class="pre">rows_end</span></code>. A legend with the basis operator symbols will be drawn if <code class="docutils literal notranslate"><span class="pre">basis_symbols</span></code> is provided. Font size can be adjusted for large matrices. With <code class="docutils literal notranslate"><span class="pre">show_elements=True</span></code> the nonzero elements of <code class="docutils literal notranslate"><span class="pre">op</span></code> are written into the figure, which shows the basis and the matrix in one plot. This suits small matrices or sections with short expressions, because the figure grows with both. <code class="docutils literal notranslate"><span class="pre">visualize_operator</span></code> takes the same arguments for any <em>SymPy</em> matrix, and in addition <code class="docutils literal notranslate"><span class="pre">bra_labels</span></code> and <code class="docutils literal notranslate"><span class="pre">ket_labels</span></code> for matrices between states (see <a class="reference internal" href="bases.html"><span class="std std-doc">State and operator bases</span></a>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">element(spin_index_op_index_1,</span> <span class="pre">spin_index_op_index_2=None)</span></code> returns the matrix element between two basis operators. For the spherical tensor basis, the <code class="docutils literal notranslate"><span class="pre">spin_index_op_index_X</span></code> arguments must be strings of the form <code class="docutils literal notranslate"><span class="pre">'110'</span></code>, where the first number refers to the index of the spin, the second number refers to the rank <em>l</em>, and the remaining characters refer to the component <em>q</em> of that operator. Negative projections are written with the minus sign, so <em>q</em> = -1 of rank <em>l</em> = 1 on spin 1 is <code class="docutils literal notranslate"><span class="pre">'11-1'</span></code>. Product operators are simply of the form <code class="docutils literal notranslate"><span class="pre">'110*210'</span></code>, or <code class="docutils literal notranslate"><span class="pre">'110*21-1'</span></code>. Providing <code class="docutils literal notranslate"><span class="pre">spin_index_op_index_1</span></code> only returns the diagonal element of that operator. For the Cartesian basis, <code class="docutils literal notranslate"><span class="pre">spin_index_op_index_X</span></code> are of the form <code class="docutils literal notranslate"><span class="pre">'1x'</span></code>, <code class="docutils literal notranslate"><span class="pre">'1z*2z'</span></code>, etc.</p></li>
+<li><p>(Only available for the spherical tensor basis): <code class="docutils literal notranslate"><span class="pre">filter(filter_name,</span> <span class="pre">filter_value)</span></code> filters out potentially uninteresting regions based on given criteria. <code class="docutils literal notranslate"><span class="pre">filter_name</span></code> must be one of the following: ‘c’ for coherence order, ‘s’ for spin order, or ‘t’ for type. This determines the criteria for filtration. <code class="docutils literal notranslate"><span class="pre">filter_value</span></code> is an integer or a list of integers depending on the filtration type (see the documentation in <code class="docutils literal notranslate"><span class="pre">_core/_basis.py</span></code>) and determines which values are kept (not filtered out). For instance, calling <code class="docutils literal notranslate"><span class="pre">H.filter('c',</span> <span class="pre">[0])</span></code> would filter out those sections that correspond to basis operators with coherence order other than 0.</p></li>
+</ul>
+<p><em>Coherent-specific methods.</em> These belong to <code class="docutils literal notranslate"><span class="pre">HamiltonianSuperoperator</span></code>, and on a Liouvillian they are reached through <code class="docutils literal notranslate"><span class="pre">L.H</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">frequency(spin_index_op_index_1,</span> <span class="pre">spin_index_op_index_2=None)</span></code> returns the coherent frequency between two basis operators — the coherent counterpart of <code class="docutils literal notranslate"><span class="pre">rate</span></code> below, taking exactly the same arguments.</p></li>
+</ul>
+<p>The best way to get acquainted is to try these functions yourself!</p>
+<p><strong>Define the incoherent interactions that drive relaxation:</strong></p>
+<p>Incoherent interactions are defined via a Python dictionary with key-value pairs of the following type:</p>
+<p><code class="docutils literal notranslate"><span class="pre">'mechanism_name':</span> <span class="pre">('type',</span> <span class="pre">intr_array,</span> <span class="pre">rank_list)</span></code></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">mechanism_name</span></code> appears in the spectral-density function symbols and does not affect the calculation of <em>R</em>. It is used when cross-correlated couplings are neglected, and by <code class="docutils literal notranslate"><span class="pre">substitute_G0</span></code>, which reads from it what the interaction is (see <a class="reference internal" href="amplitudes.html"><span class="std std-doc">The amplitudes G(0)</span></a>).</p></li>
+<li><p>For single-spin linear or single-spin quadratic interactions, <code class="docutils literal notranslate"><span class="pre">type</span></code> is either <code class="docutils literal notranslate"><span class="pre">'1L'</span></code> or <code class="docutils literal notranslate"><span class="pre">'1Q'</span></code>, respectively. For two-spin bilinear interactions, <code class="docutils literal notranslate"><span class="pre">type</span></code> is always <code class="docutils literal notranslate"><span class="pre">'2'</span></code>. Bilinearity of two-spin interactions does not need to be specified.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">intr_array</span></code> for single-spin mechanisms is a Python list of values <code class="docutils literal notranslate"><span class="pre">1</span></code> or <code class="docutils literal notranslate"><span class="pre">0</span></code>, defining which spins in <code class="docutils literal notranslate"><span class="pre">spin_system</span></code> are included in that interaction. For two-spin mechanisms, a coupling matrix (list of lists) is provided where the <code class="docutils literal notranslate"><span class="pre">1</span></code>s define which spins are coupled. Only the upper triangle needs to be provided.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rank_list</span></code> is a list of ranks <em>l</em> of the given mechanism.</p></li>
+</ul>
+<p>For instance, for our example <code class="docutils literal notranslate"><span class="pre">spin_system</span> <span class="pre">=</span> <span class="pre">['14N',</span> <span class="pre">'1H',</span> <span class="pre">'1H']</span></code> with chemical-shift anisotropy (including all ranks) and quadrupolar interactions on ¹⁴N, and dipole-dipole couplings between all of the spins, we would have:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">incoh_intrs</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">'CSA'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'1L'</span><span class="p">,</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]),</span>
+    <span class="s1">'Q'</span><span class="p">:</span>   <span class="p">(</span><span class="s1">'1Q'</span><span class="p">,</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="p">]),</span>
+    <span class="s1">'DD'</span><span class="p">:</span>  <span class="p">(</span><span class="s1">'2'</span><span class="p">,</span> <span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
+                  <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> 
+                  <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]],</span> 
+                  <span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Note the difference from <code class="docutils literal notranslate"><span class="pre">coh_intrs</span></code> above: there, the key <em>is</em> the mechanism, and only <code class="docutils literal notranslate"><span class="pre">'Z'</span></code> and <code class="docutils literal notranslate"><span class="pre">'J'</span></code> are accepted; here, the key is a free label and the type lives in the value.</p>
+<p><strong>Compute the matrix representation of <em>R</em>, convert it to the product operator basis, and create a <code class="docutils literal notranslate"><span class="pre">RelaxationSuperoperator</span></code> object:</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">R</span> <span class="o">=</span> <span class="n">relaxation_superoperator</span><span class="p">(</span><span class="n">spin_system</span><span class="p">,</span> <span class="n">incoh_intrs</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="s1">'T'</span><span class="p">,</span> <span class="n">sorting</span><span class="o">=</span><span class="s1">'v1'</span><span class="p">,</span> <span class="n">keep_non_secular</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                             <span class="n">field</span><span class="o">=</span><span class="s1">'high'</span><span class="p">,</span> <span class="n">fast_motion_limit</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Takes the same <code class="docutils literal notranslate"><span class="pre">basis</span></code>, <code class="docutils literal notranslate"><span class="pre">sorting</span></code>, <code class="docutils literal notranslate"><span class="pre">keep_non_secular</span></code> and <code class="docutils literal notranslate"><span class="pre">field</span></code> arguments as <code class="docutils literal notranslate"><span class="pre">hamiltonian_superoperator</span></code> above, with the same meaning. <code class="docutils literal notranslate"><span class="pre">fast_motion_limit=True</span></code> takes every spectral density at zero frequency, and <code class="docutils literal notranslate"><span class="pre">field='zulf'</span></code> requires it.</p>
+<p>Note that the non-unit norms of observables are taken into account in the relaxation rates, i.e., the matrix elements. The rates directly correspond to observables.</p>
+<p>The function returns a <code class="docutils literal notranslate"><span class="pre">RelaxationSuperoperator</span></code> object. It shares the attributes and shared methods described for <em>H</em> above (<code class="docutils literal notranslate"><span class="pre">op</span></code>, <code class="docutils literal notranslate"><span class="pre">symbols_in</span></code>, <code class="docutils literal notranslate"><span class="pre">functions_in</span></code>, <code class="docutils literal notranslate"><span class="pre">basis_symbols</span></code>, <code class="docutils literal notranslate"><span class="pre">basis_norms</span></code>, <code class="docutils literal notranslate"><span class="pre">basis_indices</span></code>, <code class="docutils literal notranslate"><span class="pre">generator</span></code>, <code class="docutils literal notranslate"><span class="pre">to_basis</span></code>, <code class="docutils literal notranslate"><span class="pre">to_observables</span></code>, <code class="docutils literal notranslate"><span class="pre">substitute</span></code>, <code class="docutils literal notranslate"><span class="pre">visualize</span></code>, <code class="docutils literal notranslate"><span class="pre">element</span></code>, <code class="docutils literal notranslate"><span class="pre">filter</span></code>), plus its own:</p>
+<p><em>Relaxation-specific methods.</em> These belong to <code class="docutils literal notranslate"><span class="pre">RelaxationSuperoperator</span></code>, and on a Liouvillian they are reached either directly (see below) or through <code class="docutils literal notranslate"><span class="pre">L.R</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">rate(spin_index_op_index_1,</span> <span class="pre">spin_index_op_index_2=None)</span></code> returns the relaxation rate between two observables — the relaxation-flavoured name for <code class="docutils literal notranslate"><span class="pre">element</span></code>, taking exactly the same arguments. Providing one operator returns its auto-relaxation rate; providing two returns the cross-relaxation rate between them (see the examples provided in the repository).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">to_isotropic_rotational_diffusion(fast_motion_limit=False,</span> <span class="pre">slow_motion_limit=False)</span></code> applies the isotropic rotational diffusion model with the fast-motion or slow-motion limit approximation if desired.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">to_fast_motion_limit()</span></code> replaces every <span class="math notranslate nohighlight">\(J(\omega)\)</span> by <span class="math notranslate nohighlight">\(J(0)\)</span> without choosing a motional model. It is an assumption about the molecular motion (see <a class="reference internal" href="zero_to_ultralow_field.html"><span class="std std-doc">Relaxation at zero to ultralow field</span></a>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">substitute_G0(tensors=None)</span></code> substitutes the amplitudes <span class="math notranslate nohighlight">\(G(0)\)</span> that the model above introduces with their expressions in terms of the interaction parameters (see <a class="reference internal" href="amplitudes.html"><span class="std std-doc">The amplitudes G(0)</span></a>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">neglect_cross_correlated_terms(mechanism1=None,</span> <span class="pre">mechanism2=None)</span></code> neglects cross-correlated contributions in <em>R</em> between two mechanisms. The arguments <code class="docutils literal notranslate"><span class="pre">mechanism1</span></code> and <code class="docutils literal notranslate"><span class="pre">mechanism2</span></code> must correspond to the names chosen for <code class="docutils literal notranslate"><span class="pre">mechanism_name</span></code>s in <code class="docutils literal notranslate"><span class="pre">incoh_intrs</span></code>. If <code class="docutils literal notranslate"><span class="pre">mechanism2</span></code> is not provided, <code class="docutils literal notranslate"><span class="pre">mechanism1</span></code> is used, and if neither is provided, all cross-correlated contributions are neglected. Apply it before <code class="docutils literal notranslate"><span class="pre">substitute_G0</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">neglect_cross_relaxation()</span></code> neglects all cross-relaxation in <em>R</em>, setting every off-diagonal element to zero and leaving only the auto-relaxation rates on the diagonal. Note the distinction from the previous method: cross-<em>correlation</em> is between two interaction mechanisms, whereas cross-<em>relaxation</em> is between two basis operators.</p></li>
+</ul>
+<p><strong>Combine <em>H</em> and <em>R</em> into the Liouvillian <em>L</em>, the generator of the full equation of motion</strong> (note that <em>H</em> and <em>R</em> need not be computed first; <code class="docutils literal notranslate"><span class="pre">liouvillian_superoperator</span></code> can build both parts from the dictionaries directly):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">L</span> <span class="o">=</span> <span class="n">liouvillian_superoperator</span><span class="p">(</span><span class="n">spin_system</span><span class="p">,</span> <span class="n">coh_intrs</span><span class="p">,</span> <span class="n">incoh_intrs</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="s1">'T'</span><span class="p">,</span> <span class="n">sorting</span><span class="o">=</span><span class="s1">'v1'</span><span class="p">,</span> <span class="n">keep_non_secular</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                              <span class="n">field</span><span class="o">=</span><span class="s1">'high'</span><span class="p">,</span> <span class="n">fast_motion_limit</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">liouvillian_superoperator</span></code> takes the coherent dictionary first, then the incoherent one, builds both parts against a <strong>single shared basis</strong>, and returns a <code class="docutils literal notranslate"><span class="pre">LiouvillianSuperoperator</span></code> object with</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">op</span></code> returning the combination <span class="math notranslate nohighlight">\(L = -i[\hat H, \cdot] - R\)</span>,</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">H</span></code> and <code class="docutils literal notranslate"><span class="pre">R</span></code> returning the two parts, which remain fully usable — <code class="docutils literal notranslate"><span class="pre">L.H.frequency(...)</span></code>, <code class="docutils literal notranslate"><span class="pre">L.R.rate(...)</span></code>, and <code class="docutils literal notranslate"><span class="pre">L.element(...)</span></code> for the combined matrix element, which carries both a coherent frequency and a relaxation rate. Shown below in turn; use <code class="docutils literal notranslate"><span class="pre">display</span></code> rather than <code class="docutils literal notranslate"><span class="pre">print</span></code>, so that the <em>SymPy</em> expressions are typeset rather than stringified:</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">display</span><span class="p">(</span><span class="n">L</span><span class="o">.</span><span class="n">H</span><span class="o">.</span><span class="n">frequency</span><span class="p">(</span><span class="s1">'110'</span><span class="p">))</span>
+<span class="n">display</span><span class="p">(</span><span class="n">L</span><span class="o">.</span><span class="n">R</span><span class="o">.</span><span class="n">rate</span><span class="p">(</span><span class="s1">'110'</span><span class="p">))</span>
+<span class="n">display</span><span class="p">(</span><span class="n">L</span><span class="o">.</span><span class="n">element</span><span class="p">(</span><span class="s1">'110'</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>The relaxation-only operations (<code class="docutils literal notranslate"><span class="pre">to_fast_motion_limit</span></code>, <code class="docutils literal notranslate"><span class="pre">to_isotropic_rotational_diffusion</span></code>, <code class="docutils literal notranslate"><span class="pre">substitute_G0</span></code>, <code class="docutils literal notranslate"><span class="pre">neglect_cross_correlated_terms</span></code>, <code class="docutils literal notranslate"><span class="pre">neglect_cross_relaxation</span></code>) are available directly on the <code class="docutils literal notranslate"><span class="pre">LiouvillianSuperoperator</span></code> and act on its relaxation part, leaving the coherent terms untouched; <code class="docutils literal notranslate"><span class="pre">to_basis</span></code>, <code class="docutils literal notranslate"><span class="pre">to_observables</span></code>, <code class="docutils literal notranslate"><span class="pre">substitute</span></code> and <code class="docutils literal notranslate"><span class="pre">filter</span></code> act on both parts. In every case the combination is rebuilt from the parts, so <code class="docutils literal notranslate"><span class="pre">L.op</span></code> and <code class="docutils literal notranslate"><span class="pre">L.H</span></code>/<code class="docutils literal notranslate"><span class="pre">L.R</span></code> can never disagree.</p>
+<p>Combining the parts after the normalization to observables is exact, because that rescaling is a diagonal similarity transform and therefore distributes over the sum.</p>
+<p>Passing an empty <code class="docutils literal notranslate"><span class="pre">incoh_intrs</span></code> gives a purely coherent, undamped Liouvillian, and passing an empty <code class="docutils literal notranslate"><span class="pre">coh_intrs</span></code> recovers the relaxation-only dynamics — so <em>H</em> and <em>R</em> alone are really just the two limits of <em>L</em>.</p>
+<p><strong>After <em>R</em>, <em>H</em> or <em>L</em> is computed, construct the resulting equations of motion for the observables:</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">eoms</span> <span class="o">=</span> <span class="n">equations_of_motion</span><span class="p">(</span><span class="n">L</span><span class="p">,</span> <span class="n">expectation_values</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">included_operators</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Here the superoperator object itself is passed, not its matrix representation — this works identically for <em>R</em>, <em>H</em> or <em>L</em>, since each object supplies its own sign convention through its <code class="docutils literal notranslate"><span class="pre">generator</span></code> property, so nothing else has to change. The remaining arguments are for cosmetic purposes (try it yourself). The returned <code class="docutils literal notranslate"><span class="pre">eoms</span></code> is a <em>SymPy</em> equation object. The outcome depends on <code class="docutils literal notranslate"><span class="pre">RELAXATION_THEORY</span></code>, because the semiclassical and Lindbladian master equations are different.</p>
+<p><strong>What the variables are.</strong> The equations are for the expectation values <span class="math notranslate nohighlight">\(\langle B\rangle = \mathrm{Tr}(B\rho)\)</span> of the basis operators <span class="math notranslate nohighlight">\(B\)</span>. The superoperators themselves act on the Liouville-space inner products <span class="math notranslate nohighlight">\(\mathrm{Tr}(B^\dagger\rho)\)</span> of the basis operators with the density operator, the coordinates of <span class="math notranslate nohighlight">\(\rho\)</span> along the basis. Because <span class="math notranslate nohighlight">\(\rho\)</span> is Hermitian, these are the complex conjugates of the expectation values. They are equal for a Hermitian <span class="math notranslate nohighlight">\(B\)</span>, as for the Cartesian operators and the spherical tensor operators with <span class="math notranslate nohighlight">\(q = 0\)</span>, and differ otherwise. <code class="docutils literal notranslate"><span class="pre">equations_of_motion</span></code> therefore uses <code class="docutils literal notranslate"><span class="pre">expectation_value_generator</span></code>, the complex conjugate of the <code class="docutils literal notranslate"><span class="pre">generator</span></code> (the imaginary unit replaced by its negative, which assumes that all symbols and functions are real), and writes <span class="math notranslate nohighlight">\(\langle B\rangle\)</span> for every row. For example, with <span class="math notranslate nohighlight">\(H = \omega I_z\)</span> the expectation value <span class="math notranslate nohighlight">\(\langle T_{1,1}\rangle \propto \langle I_+\rangle\)</span> rotates as <span class="math notranslate nohighlight">\(e^{+i\omega t}\)</span> and <span class="math notranslate nohighlight">\(\langle T_{1,-1}\rangle\)</span> as <span class="math notranslate nohighlight">\(e^{-i\omega t}\)</span>. For the two operators of a ket-bra pair, <span class="math notranslate nohighlight">\(\langle\,|a\rangle\langle b|\,\rangle = \rho_{ba}\)</span>, with <span class="math notranslate nohighlight">\(\rho_{ab} = \langle a|\rho|b\rangle\)</span> the density matrix element.</p>
+<p><strong>Changed in 0.0.6:</strong> in 0.0.5 the equations of the spherical tensor operators with <span class="math notranslate nohighlight">\(q \neq 0\)</span> were written for <span class="math notranslate nohighlight">\(\langle T_{lq}\rangle\)</span> but were those of the inner products <span class="math notranslate nohighlight">\(\mathrm{Tr}(T_{lq}^\dagger\rho) = \langle T_{lq}\rangle^*\)</span>, so that the sign of every imaginary term was reversed. The <code class="docutils literal notranslate"><span class="pre">generator</span></code>, and so <code class="docutils literal notranslate"><span class="pre">op</span></code>, did not change, and the equations of the Cartesian operators are the same as before.</p>
+<p><strong>Save the equations of motion in LaTeX format to the current working directory as a .txt file for further use in, for example, publications:</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">equations_of_motion_to_latex</span><span class="p">(</span><span class="n">eoms</span><span class="p">,</span> <span class="n">savename</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">savename</span></code> is an arbitrary string.</p>
+<section id="warnings">
+<h2>Warnings<a class="headerlink" href="#warnings" title="Link to this heading">#</a></h2>
+<p>Rela²x is not designed for spin systems where the dimension of the superoperators exceeds ~150, and should be used with caution in such cases. Specifically, displaying an entire matrix such as <code class="docutils literal notranslate"><span class="pre">H.op</span></code>, <code class="docutils literal notranslate"><span class="pre">R.op</span></code> or <code class="docutils literal notranslate"><span class="pre">L.op</span></code> may cause Jupyter Notebook to crash. Large systems can nevertheless be computed, and the <code class="docutils literal notranslate"><span class="pre">element</span></code> method (<code class="docutils literal notranslate"><span class="pre">frequency</span></code> for <em>H</em>, <code class="docutils literal notranslate"><span class="pre">rate</span></code> for <em>R</em>) can be useful in these scenarios.</p>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="installation.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Installation</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="bases.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">State and operator bases</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#warnings">Warnings</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Perttu Hilla, Joni Eronen
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Perttu Hilla, Joni Eronen.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

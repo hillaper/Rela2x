@@ -1,0 +1,1246 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>rela2x._core._basis &#8212; Rela²x 0.0.5</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../../_static/documentation_options.js?v=6424ca4d"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/rela2x/_core/_basis';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Rela²x 0.0.5</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../usage.html">Usage</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Topics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../bases.html">State and operator bases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../time_evolution.html">Symbolic time evolution</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../amplitudes.html">The amplitudes G(0)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../high_field_approximation.html">The high-field approximation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../zero_to_ultralow_field.html">Relaxation at zero to ultralow field</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Examples: relaxation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/relaxation/single_spin_csa.html">Relaxation of a single spin by CSA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/relaxation/dipolar_pair.html">Dipolar relaxation of a spin pair</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/relaxation/cross_correlation_and_filtering.html">Cross-correlation and filtering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/relaxation/three_spin_system.html">A three-spin system</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/relaxation/rates_from_interaction_parameters.html">Relaxation rates from the interaction parameters</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Examples: coherent dynamics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/coherent_dynamics/hamiltonian.html">The Hamiltonian superoperator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/coherent_dynamics/liouvillian.html">The Liouvillian</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/coherent_dynamics/residual_couplings.html">Residual dipolar and quadrupolar couplings</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Examples: equations of motion</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/equations_of_motion/expectation_values.html">Expectation values and inner products</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/equations_of_motion/analytic_solution.html">Analytic solution of the equations of motion</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Examples: zero field</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/zero_field/zeeman_and_coupled_states.html">Zeeman and coupled states</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/zero_field/operator_bases.html">Operator bases at zero field</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/zero_field/time_evolution_in_hilbert_space.html">Time evolution in Hilbert space</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/zero_field/relaxation_at_zero_field.html">Relaxation at zero field</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../api.html">API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../releases.html">Releases</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/hillaper/Rela2x" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1></h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for rela2x._core._basis</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""</span>
+<span class="sd">Basis operators for Liouville space.</span>
+
+<span class="sd">The module constructs the Cartesian and spherical tensor product operator</span>
+<span class="sd">bases, their symbols and their indices, and provides the sorting and filtering</span>
+<span class="sd">machinery acting on those indices.</span>
+
+<span class="sd">NOTE: Each basis operator is described by a tuple of (spin index, l, q) triples,</span>
+<span class="sd">one per spin carrying a non-identity operator, ordered by spin index. The</span>
+<span class="sd">identity operator of the whole system is described by an empty tuple. Spin</span>
+<span class="sd">indices are 1-based, matching the operator symbols. The Cartesian basis is</span>
+<span class="sd">described analogously by (spin index, direction) pairs.</span>
+<span class="sd">"""</span>
+
+<span class="c1"># NOTE: Postponed evaluation of annotations, so that the modern union syntax can be</span>
+<span class="c1"># used in type hints while the package keeps supporting the Python versions declared</span>
+<span class="c1"># in pyproject.toml.</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">smp</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sympy.physics.quantum</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">smpq</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">rela2x._core._la</span><span class="w"> </span><span class="kn">import</span> <span class="n">Liouville_norm</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rela2x._core._operators</span><span class="w"> </span><span class="kn">import</span> <span class="n">SpinOperators</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rela2x._core._utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">all_combinations</span><span class="p">,</span> <span class="n">cut_list</span><span class="p">,</span> <span class="n">cut_matrix</span><span class="p">,</span> <span class="n">list_indices</span>
+
+
+<span class="c1"># Information extraction from product basis indices</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">T_index_spin_order</span><span class="p">(</span><span class="n">T_index</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Determine the spin order of a basis operator, i.e. the number of single-spin</span>
+<span class="sd">    operators in the product.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    T_index : tuple</span>
+<span class="sd">        Basis operator index, as a tuple of (spin index, l, q) triples.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    int</span>
+<span class="sd">        Spin order of the basis operator.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="n">T_index</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">T_index_coherence_order</span><span class="p">(</span><span class="n">T_index</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Determine the coherence order of a basis operator, i.e. the sum of the</span>
+<span class="sd">    projections of its single-spin operators.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    T_index : tuple</span>
+<span class="sd">        Basis operator index, as a tuple of (spin index, l, q) triples.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    int</span>
+<span class="sd">        Coherence order of the basis operator.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">q</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">T_index</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">T_index_type</span><span class="p">(</span><span class="n">T_index</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Determine the type of a basis operator.</span>
+
+<span class="sd">    An operator is a coherence if any of its single-spin operators carries a</span>
+<span class="sd">    non-zero projection, and a population otherwise.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    T_index : tuple</span>
+<span class="sd">        Basis operator index, as a tuple of (spin index, l, q) triples.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    int</span>
+<span class="sd">        Type of the basis operator: 0 for a population, 1 for a coherence.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="mi">1</span> <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">q</span> <span class="o">!=</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">T_index</span><span class="p">)</span> <span class="k">else</span> <span class="mi">0</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">T_index_spin_projection</span><span class="p">(</span><span class="n">T_index</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">,</span> <span class="n">spin_index</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Extract the projection q carried by a given spin in a basis operator.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    T_index : tuple</span>
+<span class="sd">        Basis operator index, as a tuple of (spin index, l, q) triples.</span>
+<span class="sd">    spin_index : int</span>
+<span class="sd">        Index (1-based) of the spin whose projection is sought.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    int</span>
+<span class="sd">        Projection q of the requested spin, or 0 if that spin carries the identity.</span>
+<span class="sd">    """</span>
+    <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">T_index</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">index</span> <span class="o">==</span> <span class="n">spin_index</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">q</span>
+
+    <span class="k">return</span> <span class="mi">0</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">T_index_from_string</span><span class="p">(</span><span class="n">spin_index_lqs</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Convert a spherical tensor operator specification into a basis operator index.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spin_index_lqs : str</span>
+<span class="sd">        String of the form ``'210'`` for spin 2, rank l = 1, projection q = 0,</span>
+<span class="sd">        or ``'110*210'`` for a product of two such operators. A negative</span>
+<span class="sd">        projection carries its minus sign, as in ``'11-1'``.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    tuple</span>
+<span class="sd">        Basis operator index, as a tuple of (spin index, l, q) triples.</span>
+<span class="sd">    """</span>
+    <span class="n">factors</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="c1"># Each factor is written as the spin index, then the rank, then the projection.</span>
+    <span class="k">for</span> <span class="n">factor</span> <span class="ow">in</span> <span class="n">spin_index_lqs</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'*'</span><span class="p">):</span>
+        <span class="n">factors</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="nb">int</span><span class="p">(</span><span class="n">factor</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="nb">int</span><span class="p">(</span><span class="n">factor</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="nb">int</span><span class="p">(</span><span class="n">factor</span><span class="p">[</span><span class="mi">2</span><span class="p">:])))</span>
+
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">factors</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">S_index_from_string</span><span class="p">(</span><span class="n">spin_index_directions</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Convert a Cartesian spin operator specification into a basis operator index.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spin_index_directions : str</span>
+<span class="sd">        String of the form ``'1x'`` for spin 1 in the x-direction, or ``'1z*2z'``</span>
+<span class="sd">        for a product of two such operators.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    tuple</span>
+<span class="sd">        Basis operator index, as a tuple of (spin index, direction) pairs.</span>
+<span class="sd">    """</span>
+    <span class="n">factors</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="c1"># Each factor is written as the spin index followed by the Cartesian direction.</span>
+    <span class="k">for</span> <span class="n">factor</span> <span class="ow">in</span> <span class="n">spin_index_directions</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'*'</span><span class="p">):</span>
+        <span class="n">factors</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="nb">int</span><span class="p">(</span><span class="n">factor</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="n">factor</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
+
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">factors</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">basis_index_position</span><span class="p">(</span><span class="n">basis_indices</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">],</span> <span class="n">target_index</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Find the position of a basis operator within a list of basis operator indices.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    basis_indices : list of tuple</span>
+<span class="sd">        Basis operator indices to search.</span>
+<span class="sd">    target_index : tuple</span>
+<span class="sd">        Basis operator index to look for.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    int or None</span>
+<span class="sd">        Position of `target_index` in `basis_indices`, or None if it is absent.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">target_index</span> <span class="ow">in</span> <span class="n">basis_indices</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">basis_indices</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">target_index</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'No match found from the basis operators for </span><span class="si">{</span><span class="n">target_index</span><span class="si">}</span><span class="s1">.'</span><span class="p">)</span>
+    <span class="k">return</span> <span class="kc">None</span>
+
+
+<span class="c1"># Filter functions based on allowed coherences, spin orders and types</span>
+<span class="c1"># NOTE: General input and return structure defined in coherence_order_filter.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">coherence_order_filter</span><span class="p">(</span>
+    <span class="n">op</span><span class="p">:</span> <span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">,</span>
+    <span class="n">basis_symbols</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">],</span>
+    <span class="n">basis_norms</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">],</span>
+    <span class="n">basis_indices</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">],</span>
+    <span class="n">allowed_coherences</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Filter an operator and its basis to a set of allowed coherence orders.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    op : sympy.Matrix</span>
+<span class="sd">        Operator (matrix representation) to be filtered.</span>
+<span class="sd">    basis_symbols : list of sympy.Expr</span>
+<span class="sd">        Basis operator symbols corresponding to the rows/columns of `op`.</span>
+<span class="sd">    basis_norms : list of sympy.Expr</span>
+<span class="sd">        Liouville norms of the basis operators corresponding to the rows/columns of `op`.</span>
+<span class="sd">    basis_indices : list of tuple</span>
+<span class="sd">        Basis operator indices corresponding to the rows/columns of `op`.</span>
+<span class="sd">    allowed_coherences : list of int</span>
+<span class="sd">        Coherence orders to retain.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    op : sympy.Matrix</span>
+<span class="sd">        Filtered operator.</span>
+<span class="sd">    basis_symbols : list of sympy.Expr</span>
+<span class="sd">        Filtered basis operator symbols.</span>
+<span class="sd">    basis_norms : list of sympy.Expr</span>
+<span class="sd">        Filtered Liouville norms.</span>
+<span class="sd">    basis_indices : list of tuple</span>
+<span class="sd">        Filtered basis operator indices.</span>
+
+<span class="sd">    NOTE: The norms are filtered alongside the rest of the basis, so that a</span>
+<span class="sd">    subsequent normalization to observables uses the norms of the operators</span>
+<span class="sd">    that actually remain.</span>
+<span class="sd">    """</span>
+    <span class="n">coherences</span> <span class="o">=</span> <span class="p">[</span><span class="n">T_index_coherence_order</span><span class="p">(</span><span class="n">index</span><span class="p">)</span> <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">basis_indices</span><span class="p">]</span>
+    <span class="n">indices_to_delete</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">coherence</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">coherences</span><span class="p">)</span>
+                         <span class="k">if</span> <span class="n">coherence</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">allowed_coherences</span><span class="p">]</span>
+
+    <span class="k">return</span> <span class="p">(</span><span class="n">cut_matrix</span><span class="p">(</span><span class="n">op</span><span class="p">,</span> <span class="n">indices_to_delete</span><span class="p">),</span>
+            <span class="n">cut_list</span><span class="p">(</span><span class="n">basis_symbols</span><span class="p">,</span> <span class="n">indices_to_delete</span><span class="p">),</span>
+            <span class="n">cut_list</span><span class="p">(</span><span class="n">basis_norms</span><span class="p">,</span> <span class="n">indices_to_delete</span><span class="p">),</span>
+            <span class="n">cut_list</span><span class="p">(</span><span class="n">basis_indices</span><span class="p">,</span> <span class="n">indices_to_delete</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">spin_order_filter</span><span class="p">(</span>
+    <span class="n">op</span><span class="p">:</span> <span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">,</span>
+    <span class="n">basis_symbols</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">],</span>
+    <span class="n">basis_norms</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">],</span>
+    <span class="n">basis_indices</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">],</span>
+    <span class="n">allowed_spin_orders</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Filter an operator and its basis to a set of allowed spin orders.</span>
+
+<span class="sd">    See `coherence_order_filter` for the parameter and return structure.</span>
+<span class="sd">    """</span>
+    <span class="n">spin_orders</span> <span class="o">=</span> <span class="p">[</span><span class="n">T_index_spin_order</span><span class="p">(</span><span class="n">index</span><span class="p">)</span> <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">basis_indices</span><span class="p">]</span>
+    <span class="n">indices_to_delete</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">spin_order</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">spin_orders</span><span class="p">)</span>
+                         <span class="k">if</span> <span class="n">spin_order</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">allowed_spin_orders</span><span class="p">]</span>
+
+    <span class="k">return</span> <span class="p">(</span><span class="n">cut_matrix</span><span class="p">(</span><span class="n">op</span><span class="p">,</span> <span class="n">indices_to_delete</span><span class="p">),</span>
+            <span class="n">cut_list</span><span class="p">(</span><span class="n">basis_symbols</span><span class="p">,</span> <span class="n">indices_to_delete</span><span class="p">),</span>
+            <span class="n">cut_list</span><span class="p">(</span><span class="n">basis_norms</span><span class="p">,</span> <span class="n">indices_to_delete</span><span class="p">),</span>
+            <span class="n">cut_list</span><span class="p">(</span><span class="n">basis_indices</span><span class="p">,</span> <span class="n">indices_to_delete</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">type_filter</span><span class="p">(</span>
+    <span class="n">op</span><span class="p">:</span> <span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">,</span>
+    <span class="n">basis_symbols</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">],</span>
+    <span class="n">basis_norms</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">],</span>
+    <span class="n">basis_indices</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">],</span>
+    <span class="n">allowed_type</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Filter an operator and its basis to a single allowed type.</span>
+
+<span class="sd">    `allowed_type` is a single integer: 0 for populations, 1 for coherences.</span>
+<span class="sd">    See `coherence_order_filter` for the parameter and return structure.</span>
+<span class="sd">    """</span>
+    <span class="n">basis_types</span> <span class="o">=</span> <span class="p">[</span><span class="n">T_index_type</span><span class="p">(</span><span class="n">index</span><span class="p">)</span> <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">basis_indices</span><span class="p">]</span>
+    <span class="n">indices_to_delete</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">basis_type</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">basis_types</span><span class="p">)</span>
+                         <span class="k">if</span> <span class="n">basis_type</span> <span class="o">!=</span> <span class="n">allowed_type</span><span class="p">]</span>
+
+    <span class="k">return</span> <span class="p">(</span><span class="n">cut_matrix</span><span class="p">(</span><span class="n">op</span><span class="p">,</span> <span class="n">indices_to_delete</span><span class="p">),</span>
+            <span class="n">cut_list</span><span class="p">(</span><span class="n">basis_symbols</span><span class="p">,</span> <span class="n">indices_to_delete</span><span class="p">),</span>
+            <span class="n">cut_list</span><span class="p">(</span><span class="n">basis_norms</span><span class="p">,</span> <span class="n">indices_to_delete</span><span class="p">),</span>
+            <span class="n">cut_list</span><span class="p">(</span><span class="n">basis_indices</span><span class="p">,</span> <span class="n">indices_to_delete</span><span class="p">))</span>
+
+
+<span class="c1"># Product basis construction</span>
+<span class="c1"># NOTE: The Cartesian and spherical tensor bases share the same combinatorial structure and differ</span>
+<span class="c1"># only in the single-spin operators used, in the ordering convention, and in how the single-spin</span>
+<span class="c1"># identity operator is recognised. The two helpers below hold that shared structure.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_product_basis_from_factors</span><span class="p">(</span>
+    <span class="n">factors</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">]],</span>
+    <span class="n">reverse</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build a normalized direct product basis from per-spin operator lists.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    factors : list of list of sympy.Matrix</span>
+<span class="sd">        Single-spin operators available for each spin, in a consistent order.</span>
+<span class="sd">    reverse : bool</span>
+<span class="sd">        Whether to reverse the order of the generated combinations.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    basis : list of sympy.Matrix</span>
+<span class="sd">        Normalized product basis operators.</span>
+<span class="sd">    norms : list of sympy.Expr</span>
+<span class="sd">        Liouville norms of the (unnormalized) product basis operators.</span>
+<span class="sd">    """</span>
+    <span class="n">N_spins</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">factors</span><span class="p">)</span>
+
+    <span class="c1"># Enumerate one operator index per spin, in every combination.</span>
+    <span class="n">index_combinations</span> <span class="o">=</span> <span class="n">all_combinations</span><span class="p">(</span><span class="n">N_spins</span><span class="p">,</span> <span class="o">*</span><span class="p">[</span><span class="n">list_indices</span><span class="p">(</span><span class="n">f</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">factors</span><span class="p">],</span>
+                                          <span class="n">reverse</span><span class="o">=</span><span class="n">reverse</span><span class="p">)</span>
+
+    <span class="c1"># Multiply the selected single-spin operators together for each combination.</span>
+    <span class="n">basis</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">index_combination</span> <span class="ow">in</span> <span class="n">index_combinations</span><span class="p">:</span>
+        <span class="n">product</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">for</span> <span class="n">spin_index</span><span class="p">,</span> <span class="n">factor_index</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">index_combination</span><span class="p">):</span>
+            <span class="n">op</span> <span class="o">=</span> <span class="n">factors</span><span class="p">[</span><span class="n">spin_index</span><span class="p">][</span><span class="n">factor_index</span><span class="p">]</span>
+            <span class="n">product</span> <span class="o">=</span> <span class="n">op</span> <span class="k">if</span> <span class="n">product</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">product</span> <span class="o">@</span> <span class="n">op</span>
+        <span class="n">basis</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">product</span><span class="p">)</span>
+
+    <span class="c1"># Norms of the basis operators. Used for normalization and later for basis to observables conversion.</span>
+    <span class="n">norms</span> <span class="o">=</span> <span class="p">[</span><span class="n">Liouville_norm</span><span class="p">(</span><span class="n">op</span><span class="p">)</span> <span class="k">for</span> <span class="n">op</span> <span class="ow">in</span> <span class="n">basis</span><span class="p">]</span>
+
+    <span class="c1"># Normalize the basis.</span>
+    <span class="n">basis</span> <span class="o">=</span> <span class="p">[</span><span class="n">op</span> <span class="o">/</span> <span class="n">norm</span> <span class="k">for</span> <span class="n">op</span><span class="p">,</span> <span class="n">norm</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">basis</span><span class="p">,</span> <span class="n">norms</span><span class="p">)]</span>
+
+    <span class="k">return</span> <span class="n">basis</span><span class="p">,</span> <span class="n">norms</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_product_basis_symbols_from_factors</span><span class="p">(</span>
+    <span class="n">symbol_factors</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">]],</span>
+    <span class="n">identity_marker</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">reverse</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build the direct product basis symbols from per-spin symbol lists.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    symbol_factors : list of list of sympy.Expr</span>
+<span class="sd">        Single-spin operator symbols available for each spin, ordered consistently</span>
+<span class="sd">        with the operators they label.</span>
+<span class="sd">    identity_marker : str</span>
+<span class="sd">        Substring identifying the single-spin identity operator in a printed symbol.</span>
+<span class="sd">    reverse : bool</span>
+<span class="sd">        Whether to reverse the order of the generated combinations.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    symbols : list of sympy.Expr</span>
+<span class="sd">        Product basis symbols.</span>
+<span class="sd">    """</span>
+    <span class="n">N_spins</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">symbol_factors</span><span class="p">)</span>
+
+    <span class="c1"># Enumerate one symbol index per spin, in every combination.</span>
+    <span class="n">index_combinations</span> <span class="o">=</span> <span class="n">all_combinations</span><span class="p">(</span><span class="n">N_spins</span><span class="p">,</span> <span class="o">*</span><span class="p">[</span><span class="n">list_indices</span><span class="p">(</span><span class="n">f</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">symbol_factors</span><span class="p">],</span>
+                                          <span class="n">reverse</span><span class="o">=</span><span class="n">reverse</span><span class="p">)</span>
+
+    <span class="c1"># Multiply the selected single-spin symbols together for each combination.</span>
+    <span class="n">symbols</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">index_combination</span> <span class="ow">in</span> <span class="n">index_combinations</span><span class="p">:</span>
+        <span class="n">product_symbol</span> <span class="o">=</span> <span class="mi">1</span>
+        <span class="k">for</span> <span class="n">spin_index</span><span class="p">,</span> <span class="n">factor_index</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">index_combination</span><span class="p">):</span>
+            <span class="n">symbol</span> <span class="o">=</span> <span class="n">symbol_factors</span><span class="p">[</span><span class="n">spin_index</span><span class="p">][</span><span class="n">factor_index</span><span class="p">]</span>
+
+            <span class="c1"># Leave single-spin identity operators out of the product symbol.</span>
+            <span class="k">if</span> <span class="n">identity_marker</span> <span class="ow">not</span> <span class="ow">in</span> <span class="nb">str</span><span class="p">(</span><span class="n">symbol</span><span class="p">):</span>
+                <span class="n">product_symbol</span> <span class="o">*=</span> <span class="n">symbol</span>
+
+        <span class="c1"># Denote a product consisting only of identity operators by a single identity symbol.</span>
+        <span class="k">if</span> <span class="n">product_symbol</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">product_symbol</span> <span class="o">=</span> <span class="n">smpq</span><span class="o">.</span><span class="n">Operator</span><span class="p">(</span><span class="s1">'</span><span class="se">\\</span><span class="s1">hat</span><span class="si">{E}</span><span class="s1">'</span><span class="p">)</span>
+
+        <span class="n">symbols</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">product_symbol</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">symbols</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_Cartesian_factors</span><span class="p">(</span>
+    <span class="n">spin_operators</span><span class="p">:</span> <span class="n">SpinOperators</span><span class="p">,</span>
+    <span class="n">symbolic</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Collect the single-spin Cartesian operators, or their symbols, for every spin.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spin_operators : SpinOperators</span>
+<span class="sd">        Spin system whose operators are collected.</span>
+<span class="sd">    symbolic : bool</span>
+<span class="sd">        Whether to collect the operator symbols rather than the matrix representations.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    list of list</span>
+<span class="sd">        The E, Sx, Sy and Sz entries of each spin, in that order.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">symbolic</span><span class="p">:</span>
+        <span class="n">sets</span> <span class="o">=</span> <span class="p">(</span><span class="n">spin_operators</span><span class="o">.</span><span class="n">E_symbol</span><span class="p">,</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">Sx_symbol</span><span class="p">,</span>
+                <span class="n">spin_operators</span><span class="o">.</span><span class="n">Sy_symbol</span><span class="p">,</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">Sz_symbol</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">sets</span> <span class="o">=</span> <span class="p">(</span><span class="n">spin_operators</span><span class="o">.</span><span class="n">E</span><span class="p">,</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">Sx</span><span class="p">,</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">Sy</span><span class="p">,</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">Sz</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="p">[[</span><span class="n">entries</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">entries</span> <span class="ow">in</span> <span class="n">sets</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">spin_operators</span><span class="o">.</span><span class="n">N_spins</span><span class="p">)]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_T_factors</span><span class="p">(</span>
+    <span class="n">spin_operators</span><span class="p">:</span> <span class="n">SpinOperators</span><span class="p">,</span>
+    <span class="n">symbolic</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Collect the single-spin spherical tensor operators, or their symbols, for every spin.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spin_operators : SpinOperators</span>
+<span class="sd">        Spin system whose operators are collected.</span>
+<span class="sd">    symbolic : bool</span>
+<span class="sd">        Whether to collect the operator symbols rather than the matrix representations.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    list of list</span>
+<span class="sd">        The T_lq entries of each spin, ordered by rank and then by projection.</span>
+<span class="sd">    """</span>
+    <span class="n">S</span> <span class="o">=</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">S</span>
+    <span class="n">entries</span> <span class="o">=</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">T_symbol</span> <span class="k">if</span> <span class="n">symbolic</span> <span class="k">else</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">T</span>
+
+    <span class="k">return</span> <span class="p">[[</span><span class="n">entries</span><span class="p">[</span><span class="n">i</span><span class="p">][(</span><span class="n">l</span><span class="p">,</span> <span class="n">q</span><span class="p">)]</span> <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">S</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="o">-</span><span class="n">l</span><span class="p">,</span> <span class="n">l</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)]</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">spin_operators</span><span class="o">.</span><span class="n">N_spins</span><span class="p">)]</span>
+
+
+<span class="c1"># Product basis of Cartesian spin operators</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">Cartesian_product_basis</span><span class="p">(</span><span class="n">spin_operators</span><span class="p">:</span> <span class="n">SpinOperators</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Generate the direct product basis of Cartesian spin operators.</span>
+
+<span class="sd">    Each of the E, Sx, Sy, Sz operators of every spin is multiplied with the</span>
+<span class="sd">    E, Sx, Sy, Sz operators of every other spin.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spin_operators : SpinOperators</span>
+<span class="sd">        Spin system for which to generate the product basis.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    basis : list of sympy.Matrix</span>
+<span class="sd">        Normalized product basis operators.</span>
+<span class="sd">    norms : list of sympy.Expr</span>
+<span class="sd">        Liouville norms of the (unnormalized) product basis operators.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">_product_basis_from_factors</span><span class="p">(</span><span class="n">_Cartesian_factors</span><span class="p">(</span><span class="n">spin_operators</span><span class="p">,</span> <span class="n">symbolic</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
+                                       <span class="n">reverse</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">Cartesian_product_basis_symbols</span><span class="p">(</span><span class="n">spin_operators</span><span class="p">:</span> <span class="n">SpinOperators</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Generate the direct product basis symbols of Cartesian spin operators.</span>
+
+<span class="sd">    Each of the E, Sx, Sy, Sz symbols of every spin is multiplied with the</span>
+<span class="sd">    E, Sx, Sy, Sz symbols of every other spin.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spin_operators : SpinOperators</span>
+<span class="sd">        Spin system for which to generate the product basis symbols.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    list of sympy.Expr</span>
+<span class="sd">        Product basis symbols.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">_product_basis_symbols_from_factors</span><span class="p">(</span><span class="n">_Cartesian_factors</span><span class="p">(</span><span class="n">spin_operators</span><span class="p">,</span> <span class="n">symbolic</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+                                               <span class="n">identity_marker</span><span class="o">=</span><span class="s1">'E'</span><span class="p">,</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">basis_operators_from_indices</span><span class="p">(</span>
+    <span class="n">spin_operators</span><span class="p">:</span> <span class="n">SpinOperators</span><span class="p">,</span>
+    <span class="n">basis_indices</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build the unnormalised product basis operators that correspond to a list of</span>
+<span class="sd">    basis operator indices.</span>
+
+<span class="sd">    NOTE: The spherical tensor and Cartesian bases are told apart by the length</span>
+<span class="sd">    of the index entries, (spin index, l, q) and (spin index, direction).</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spin_operators : SpinOperators</span>
+<span class="sd">        Spin system of the basis.</span>
+<span class="sd">    basis_indices : list of tuple</span>
+<span class="sd">        Basis operator indices, in the order of the basis.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    list of sympy.Matrix</span>
+<span class="sd">        Basis operators, in the order of the indices.</span>
+<span class="sd">    """</span>
+    <span class="n">operators</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">basis_indices</span><span class="p">:</span>
+
+        <span class="c1"># Multiply the single-spin factors, where an empty index is the unit operator.</span>
+        <span class="n">operator</span> <span class="o">=</span> <span class="n">smp</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">spin_operators</span><span class="o">.</span><span class="n">N_states</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">index</span><span class="p">:</span>
+            <span class="n">spin</span> <span class="o">=</span> <span class="n">entry</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">entry</span><span class="p">)</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+                <span class="n">factor</span> <span class="o">=</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">T</span><span class="p">[</span><span class="n">spin</span><span class="p">][(</span><span class="n">entry</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">entry</span><span class="p">[</span><span class="mi">2</span><span class="p">])]</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">factor</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'x'</span><span class="p">:</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">Sx</span><span class="p">,</span> <span class="s1">'y'</span><span class="p">:</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">Sy</span><span class="p">,</span> <span class="s1">'z'</span><span class="p">:</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">Sz</span><span class="p">}[</span><span class="n">entry</span><span class="p">[</span><span class="mi">1</span><span class="p">]][</span><span class="n">spin</span><span class="p">]</span>
+            <span class="n">operator</span> <span class="o">=</span> <span class="n">operator</span><span class="o">*</span><span class="n">factor</span>
+        <span class="n">operators</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">operator</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">operators</span>
+
+
+<div class="viewcode-block" id="Cartesian_product_basis_and_symbols">
+<a class="viewcode-back" href="../../../api.html#rela2x.Cartesian_product_basis_and_symbols">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">Cartesian_product_basis_and_symbols</span><span class="p">(</span>
+        <span class="n">spin_operators</span><span class="p">:</span> <span class="n">SpinOperators</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Generate the direct product basis of Cartesian spin operators together with</span>
+<span class="sd">    their symbols and indices.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spin_operators : SpinOperators</span>
+<span class="sd">        Spin system for which to generate the product basis.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    basis : list of sympy.Matrix</span>
+<span class="sd">        Normalized product basis operators.</span>
+<span class="sd">    symbols : list of sympy.Expr</span>
+<span class="sd">        Product basis symbols.</span>
+<span class="sd">    norms : list of sympy.Expr</span>
+<span class="sd">        Liouville norms of the (unnormalized) product basis operators.</span>
+<span class="sd">    indices : list of tuple</span>
+<span class="sd">        Basis operator indices.</span>
+<span class="sd">    """</span>
+    <span class="n">basis</span><span class="p">,</span> <span class="n">norms</span> <span class="o">=</span> <span class="n">Cartesian_product_basis</span><span class="p">(</span><span class="n">spin_operators</span><span class="p">)</span>
+    <span class="n">symbols</span> <span class="o">=</span> <span class="n">Cartesian_product_basis_symbols</span><span class="p">(</span><span class="n">spin_operators</span><span class="p">)</span>
+    <span class="n">indices</span> <span class="o">=</span> <span class="n">Cartesian_product_basis_indices</span><span class="p">(</span><span class="n">spin_operators</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">basis</span><span class="p">,</span> <span class="n">symbols</span><span class="p">,</span> <span class="n">norms</span><span class="p">,</span> <span class="n">indices</span></div>
+
+
+
+<span class="c1"># Product basis of spherical tensor operators</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">T_product_basis</span><span class="p">(</span><span class="n">spin_operators</span><span class="p">:</span> <span class="n">SpinOperators</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Generate the direct product basis of spherical tensor operators.</span>
+
+<span class="sd">    Each T_lq operator of every spin is multiplied with the T_lq operators of every other spin.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spin_operators : SpinOperators</span>
+<span class="sd">        Spin system for which to generate the product basis.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    basis : list of sympy.Matrix</span>
+<span class="sd">        Normalized product basis operators.</span>
+<span class="sd">    norms : list of sympy.Expr</span>
+<span class="sd">        Liouville norms of the (unnormalized) product basis operators.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">_product_basis_from_factors</span><span class="p">(</span><span class="n">_T_factors</span><span class="p">(</span><span class="n">spin_operators</span><span class="p">,</span> <span class="n">symbolic</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">T_product_basis_symbols</span><span class="p">(</span><span class="n">spin_operators</span><span class="p">:</span> <span class="n">SpinOperators</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Generate the direct product basis symbols of spherical tensor operators.</span>
+
+<span class="sd">    Each T_lq symbol of every spin is multiplied with the T_lq symbols of every other spin.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spin_operators : SpinOperators</span>
+<span class="sd">        Spin system for which to generate the product basis symbols.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    list of sympy.Expr</span>
+<span class="sd">        Product basis symbols.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">_product_basis_symbols_from_factors</span><span class="p">(</span><span class="n">_T_factors</span><span class="p">(</span><span class="n">spin_operators</span><span class="p">,</span> <span class="n">symbolic</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+                                               <span class="n">identity_marker</span><span class="o">=</span><span class="s1">'_</span><span class="si">{00}</span><span class="s1">'</span><span class="p">,</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">Cartesian_product_basis_indices</span><span class="p">(</span><span class="n">spin_operators</span><span class="p">:</span> <span class="n">SpinOperators</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Generate the basis operator indices of the Cartesian product basis.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spin_operators : SpinOperators</span>
+<span class="sd">        Spin system for which to generate the indices.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    list of tuple</span>
+<span class="sd">        One entry per basis operator, each a tuple of (spin index, direction)</span>
+<span class="sd">        pairs for the spins carrying a non-identity operator.</span>
+<span class="sd">    """</span>
+    <span class="n">N_spins</span> <span class="o">=</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">N_spins</span>
+    <span class="n">directions</span> <span class="o">=</span> <span class="p">[[</span><span class="s1">'E'</span><span class="p">,</span> <span class="s1">'x'</span><span class="p">,</span> <span class="s1">'y'</span><span class="p">,</span> <span class="s1">'z'</span><span class="p">]</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">N_spins</span><span class="p">)]</span>
+
+    <span class="c1"># Enumerate one direction index per spin, in the same order as the operators.</span>
+    <span class="n">index_combinations</span> <span class="o">=</span> <span class="n">all_combinations</span><span class="p">(</span><span class="n">N_spins</span><span class="p">,</span> <span class="o">*</span><span class="p">[</span><span class="n">list_indices</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">directions</span><span class="p">],</span>
+                                          <span class="n">reverse</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+    <span class="c1"># Record the spins carrying a non-identity operator.</span>
+    <span class="n">indices</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">index_combination</span> <span class="ow">in</span> <span class="n">index_combinations</span><span class="p">:</span>
+        <span class="n">entry</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">spin_index</span><span class="p">,</span> <span class="n">factor_index</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">index_combination</span><span class="p">):</span>
+            <span class="n">direction</span> <span class="o">=</span> <span class="n">directions</span><span class="p">[</span><span class="n">spin_index</span><span class="p">][</span><span class="n">factor_index</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">direction</span> <span class="o">!=</span> <span class="s1">'E'</span><span class="p">:</span>
+                <span class="n">entry</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">spin_index</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">direction</span><span class="p">))</span>
+        <span class="n">indices</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="n">entry</span><span class="p">))</span>
+
+    <span class="k">return</span> <span class="n">indices</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">T_product_basis_indices</span><span class="p">(</span><span class="n">spin_operators</span><span class="p">:</span> <span class="n">SpinOperators</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Generate the basis operator indices of the spherical tensor product basis.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spin_operators : SpinOperators</span>
+<span class="sd">        Spin system for which to generate the indices.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    list of tuple</span>
+<span class="sd">        One entry per basis operator, each a tuple of (spin index, l, q) triples</span>
+<span class="sd">        for the spins carrying a non-identity operator.</span>
+<span class="sd">    """</span>
+    <span class="n">S</span> <span class="o">=</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">S</span>
+    <span class="n">N_spins</span> <span class="o">=</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">N_spins</span>
+    <span class="n">lqs</span> <span class="o">=</span> <span class="p">[[(</span><span class="n">l</span><span class="p">,</span> <span class="n">q</span><span class="p">)</span> <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">S</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="o">-</span><span class="n">l</span><span class="p">,</span> <span class="n">l</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)]</span>
+           <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">N_spins</span><span class="p">)]</span>
+
+    <span class="c1"># Enumerate one (l, q) index per spin, in the same order as the operators.</span>
+    <span class="n">index_combinations</span> <span class="o">=</span> <span class="n">all_combinations</span><span class="p">(</span><span class="n">N_spins</span><span class="p">,</span> <span class="o">*</span><span class="p">[</span><span class="n">list_indices</span><span class="p">(</span><span class="n">lq</span><span class="p">)</span> <span class="k">for</span> <span class="n">lq</span> <span class="ow">in</span> <span class="n">lqs</span><span class="p">],</span>
+                                          <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="c1"># Record the spins carrying a non-identity operator.</span>
+    <span class="n">indices</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">index_combination</span> <span class="ow">in</span> <span class="n">index_combinations</span><span class="p">:</span>
+        <span class="n">entry</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">spin_index</span><span class="p">,</span> <span class="n">factor_index</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">index_combination</span><span class="p">):</span>
+            <span class="n">l</span><span class="p">,</span> <span class="n">q</span> <span class="o">=</span> <span class="n">lqs</span><span class="p">[</span><span class="n">spin_index</span><span class="p">][</span><span class="n">factor_index</span><span class="p">]</span>
+            <span class="k">if</span> <span class="p">(</span><span class="n">l</span><span class="p">,</span> <span class="n">q</span><span class="p">)</span> <span class="o">!=</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">):</span>
+                <span class="n">entry</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">spin_index</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">q</span><span class="p">))</span>
+        <span class="n">indices</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="n">entry</span><span class="p">))</span>
+
+    <span class="k">return</span> <span class="n">indices</span>
+
+
+<span class="c1"># Basis set sorting</span>
+<span class="c1"># NOTE: A sorting scheme is expressed as an ordered list of sort keys, from the most significant</span>
+<span class="c1"># to the least. Each key is evaluated for every basis operator and the basis is ordered by the</span>
+<span class="c1"># resulting tuples, so the hierarchy is explicit rather than implied by a sequence of passes.</span>
+<span class="c1"># There are multiple sensible ways to order the basis; the two schemes below are just possibilities.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">T_index_coherence_sort_key</span><span class="p">(</span><span class="n">T_index</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Sort key ordering basis operators by coherence order.</span>
+
+<span class="sd">    Coherences are grouped by magnitude first, so that a coherence order and its</span>
+<span class="sd">    negative stay adjacent.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    T_index : tuple</span>
+<span class="sd">        Basis operator index, as a tuple of (spin index, l, q) triples.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    tuple</span>
+<span class="sd">        Sort key of the form (absolute coherence order, coherence order).</span>
+<span class="sd">    """</span>
+    <span class="n">coherence_order</span> <span class="o">=</span> <span class="n">T_index_coherence_order</span><span class="p">(</span><span class="n">T_index</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">coherence_order</span><span class="p">),</span> <span class="n">coherence_order</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">T_index_projection_sort_key</span><span class="p">(</span><span class="n">T_index</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">,</span> <span class="n">N_spins</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Sort key ordering basis operators by the projections carried by each spin.</span>
+
+<span class="sd">    The spins are taken in reverse order, so that the last spin is the most</span>
+<span class="sd">    significant, matching the order in which the projections are applied.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    T_index : tuple</span>
+<span class="sd">        Basis operator index, as a tuple of (spin index, l, q) triples.</span>
+<span class="sd">    N_spins : int</span>
+<span class="sd">        Number of spins in the system.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    tuple</span>
+<span class="sd">        Projections of the spins, from the last spin to the first.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">T_index_spin_projection</span><span class="p">(</span><span class="n">T_index</span><span class="p">,</span> <span class="n">spin_index</span><span class="p">)</span>
+                 <span class="k">for</span> <span class="n">spin_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">N_spins</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">T_basis_sort_keys</span><span class="p">(</span><span class="n">sorting</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">N_spins</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build the ordered list of sort keys defining a sorting scheme.</span>
+
+<span class="sd">    Version ``'v1'`` orders by coherence order, then by spin order, then by type.</span>
+
+<span class="sd">    Version ``'v2'`` places the identity operator first, then orders by coherence</span>
+<span class="sd">    order, then by the projections carried by each spin.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    sorting : str</span>
+<span class="sd">        Sorting scheme, ``'v1'`` or ``'v2'``.</span>
+<span class="sd">    N_spins : int</span>
+<span class="sd">        Number of spins in the system.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    list of callable</span>
+<span class="sd">        Sort keys, from the most significant to the least, each taking a basis</span>
+<span class="sd">        operator index and returning a comparable value.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If `sorting` is not a recognised scheme.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">sorting</span> <span class="o">==</span> <span class="s1">'v1'</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">T_index_coherence_sort_key</span><span class="p">,</span>
+                <span class="n">T_index_spin_order</span><span class="p">,</span>
+                <span class="n">T_index_type</span><span class="p">]</span>
+
+    <span class="k">if</span> <span class="n">sorting</span> <span class="o">==</span> <span class="s1">'v2'</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">[</span><span class="k">lambda</span> <span class="n">T_index</span><span class="p">:</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">T_index_spin_order</span><span class="p">(</span><span class="n">T_index</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="mi">1</span><span class="p">,</span>
+                <span class="n">T_index_coherence_sort_key</span><span class="p">,</span>
+                <span class="k">lambda</span> <span class="n">T_index</span><span class="p">:</span> <span class="n">T_index_projection_sort_key</span><span class="p">(</span><span class="n">T_index</span><span class="p">,</span> <span class="n">N_spins</span><span class="p">)]</span>
+
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Invalid sorting scheme. Choose 'v1' or 'v2'."</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">sort_T_product_basis</span><span class="p">(</span>
+    <span class="n">T_product_basis</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">],</span>
+    <span class="n">T_product_basis_symbols</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">],</span>
+    <span class="n">T_product_basis_norms</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">],</span>
+    <span class="n">T_product_basis_indices</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">],</span>
+    <span class="n">sort_keys</span><span class="p">:</span> <span class="nb">list</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Sort the product basis of spherical tensor operators by a list of sort keys.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    T_product_basis : list of sympy.Matrix</span>
+<span class="sd">        Basis of spherical tensor operators.</span>
+<span class="sd">    T_product_basis_symbols : list of sympy.Expr</span>
+<span class="sd">        Basis of spherical tensor operator symbols.</span>
+<span class="sd">    T_product_basis_norms : list of sympy.Expr</span>
+<span class="sd">        Norms of the basis operators.</span>
+<span class="sd">    T_product_basis_indices : list of tuple</span>
+<span class="sd">        Basis operator indices.</span>
+<span class="sd">    sort_keys : list of callable</span>
+<span class="sd">        Sort keys, from the most significant to the least.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    tuple</span>
+<span class="sd">        Sorted ``(T_product_basis, T_product_basis_symbols, T_product_basis_norms,</span>
+<span class="sd">        T_product_basis_indices)``.</span>
+<span class="sd">    """</span>
+    <span class="c1"># Order the basis by the combined key, keeping equally ranked operators in their original order.</span>
+    <span class="n">order</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">list_indices</span><span class="p">(</span><span class="n">T_product_basis_indices</span><span class="p">),</span>
+                   <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">i</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">key</span><span class="p">(</span><span class="n">T_product_basis_indices</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">sort_keys</span><span class="p">))</span>
+
+    <span class="k">return</span> <span class="p">([</span><span class="n">T_product_basis</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">order</span><span class="p">],</span>
+            <span class="p">[</span><span class="n">T_product_basis_symbols</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">order</span><span class="p">],</span>
+            <span class="p">[</span><span class="n">T_product_basis_norms</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">order</span><span class="p">],</span>
+            <span class="p">[</span><span class="n">T_product_basis_indices</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">order</span><span class="p">])</span>
+
+
+<div class="viewcode-block" id="T_product_basis_and_symbols">
+<a class="viewcode-back" href="../../../api.html#rela2x.T_product_basis_and_symbols">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">T_product_basis_and_symbols</span><span class="p">(</span>
+        <span class="n">spin_operators</span><span class="p">:</span> <span class="n">SpinOperators</span><span class="p">,</span>
+        <span class="n">sorting</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="o">=</span><span class="s1">'v1'</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Generate and sort the product basis of spherical tensor operators, together</span>
+<span class="sd">    with their symbols and indices.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spin_operators : SpinOperators</span>
+<span class="sd">        Spin system for which to generate the product basis.</span>
+<span class="sd">    sorting : str or None, optional</span>
+<span class="sd">        Sorting scheme, ``'v1'`` or ``'v2'``, or None to skip sorting. Default is ``'v1'``.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    basis : list of sympy.Matrix</span>
+<span class="sd">        Sorted basis of spherical tensor operators.</span>
+<span class="sd">    symbols : list of sympy.Expr</span>
+<span class="sd">        Sorted basis of spherical tensor operator symbols.</span>
+<span class="sd">    norms : list of sympy.Expr</span>
+<span class="sd">        Norms of the (unnormalized) basis operators, sorted correspondingly.</span>
+<span class="sd">    indices : list of tuple</span>
+<span class="sd">        Basis operator indices, sorted correspondingly.</span>
+<span class="sd">    """</span>
+    <span class="n">basis</span><span class="p">,</span> <span class="n">norms</span> <span class="o">=</span> <span class="n">T_product_basis</span><span class="p">(</span><span class="n">spin_operators</span><span class="p">)</span>
+    <span class="n">symbols</span> <span class="o">=</span> <span class="n">T_product_basis_symbols</span><span class="p">(</span><span class="n">spin_operators</span><span class="p">)</span>
+    <span class="n">indices</span> <span class="o">=</span> <span class="n">T_product_basis_indices</span><span class="p">(</span><span class="n">spin_operators</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">sorting</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">basis</span><span class="p">,</span> <span class="n">symbols</span><span class="p">,</span> <span class="n">norms</span><span class="p">,</span> <span class="n">indices</span>
+
+    <span class="n">sort_keys</span> <span class="o">=</span> <span class="n">T_basis_sort_keys</span><span class="p">(</span><span class="n">sorting</span><span class="p">,</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">N_spins</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">sort_T_product_basis</span><span class="p">(</span><span class="n">basis</span><span class="p">,</span> <span class="n">symbols</span><span class="p">,</span> <span class="n">norms</span><span class="p">,</span> <span class="n">indices</span><span class="p">,</span> <span class="n">sort_keys</span><span class="p">)</span></div>
+
+</pre></div>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Perttu Hilla, Joni Eronen
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Perttu Hilla, Joni Eronen.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

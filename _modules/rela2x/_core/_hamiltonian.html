@@ -1,0 +1,1132 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>rela2x._core._hamiltonian &#8212; Rela²x 0.0.5</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../../_static/documentation_options.js?v=6424ca4d"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/rela2x/_core/_hamiltonian';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Rela²x 0.0.5</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../usage.html">Usage</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Topics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../bases.html">State and operator bases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../time_evolution.html">Symbolic time evolution</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../amplitudes.html">The amplitudes G(0)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../high_field_approximation.html">The high-field approximation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../zero_to_ultralow_field.html">Relaxation at zero to ultralow field</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Examples: relaxation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/relaxation/single_spin_csa.html">Relaxation of a single spin by CSA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/relaxation/dipolar_pair.html">Dipolar relaxation of a spin pair</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/relaxation/cross_correlation_and_filtering.html">Cross-correlation and filtering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/relaxation/three_spin_system.html">A three-spin system</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/relaxation/rates_from_interaction_parameters.html">Relaxation rates from the interaction parameters</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Examples: coherent dynamics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/coherent_dynamics/hamiltonian.html">The Hamiltonian superoperator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/coherent_dynamics/liouvillian.html">The Liouvillian</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/coherent_dynamics/residual_couplings.html">Residual dipolar and quadrupolar couplings</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Examples: equations of motion</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/equations_of_motion/expectation_values.html">Expectation values and inner products</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/equations_of_motion/analytic_solution.html">Analytic solution of the equations of motion</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Examples: zero field</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/zero_field/zeeman_and_coupled_states.html">Zeeman and coupled states</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/zero_field/operator_bases.html">Operator bases at zero field</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/zero_field/time_evolution_in_hilbert_space.html">Time evolution in Hilbert space</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/zero_field/relaxation_at_zero_field.html">Relaxation at zero field</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../api.html">API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../releases.html">Releases</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/hillaper/Rela2x" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1></h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for rela2x._core._hamiltonian</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""</span>
+<span class="sd">Construction of the coherent Hamiltonian, its commutation superoperator, and</span>
+<span class="sd">the `HamiltonianSuperoperator` class wrapping the latter.</span>
+
+<span class="sd">The individual coherent interactions are built here as Hilbert-space operators</span>
+<span class="sd">and assembled into the complete Hamiltonian by `op_H`, which `sop_H` then turns</span>
+<span class="sd">into the Liouville-space commutation superoperator. `HamiltonianSuperoperator`</span>
+<span class="sd">couples that matrix representation to the basis it is expressed in, and</span>
+<span class="sd">provides the coherent counterpart of the analysis tools of</span>
+<span class="sd">`RelaxationSuperoperator`.</span>
+
+<span class="sd">`sop_H_in_basis` builds the same superoperator directly in a product operator</span>
+<span class="sd">basis, which is the route taken by the entry points of `_workflows.py`.</span>
+
+<span class="sd">NOTE: The Hamiltonian is expressed in the laboratory frame and in angular</span>
+<span class="sd">frequency units, so that its Zeeman part is written directly in terms of the</span>
+<span class="sd">Larmor frequency symbols that the relaxation superoperator uses for its secular</span>
+<span class="sd">approximation (see `w_symbol`).</span>
+
+<span class="sd">NOTE: The high-field secular approximation is applied here as well as in the</span>
+<span class="sd">relaxation superoperator, and against the same Larmor frequency symbols, so</span>
+<span class="sd">that the coherent and incoherent parts of the dynamics rest on the same</span>
+<span class="sd">assumption. The `keep_non_secular` argument switches it off, exactly as it does</span>
+<span class="sd">for the relaxation superoperator.</span>
+
+<span class="sd">NOTE: That secular approximation is made against the Zeeman Hamiltonian alone,</span>
+<span class="sd">for the coherent and the incoherent part alike. The residual dipolar and</span>
+<span class="sd">quadrupolar couplings are part of the static Hamiltonian, but they do not enter</span>
+<span class="sd">the test, which strictly should be made in the eigenbasis of the complete</span>
+<span class="sd">static Hamiltonian. The treatment is therefore valid while the residual</span>
+<span class="sd">couplings are small compared with the Larmor frequency differences that the</span>
+<span class="sd">test is made on, which is the usual situation at high field, but it is an</span>
+<span class="sd">assumption rather than an identity.</span>
+<span class="sd">"""</span>
+
+<span class="c1"># NOTE: Postponed evaluation of annotations, so that the modern union syntax can be</span>
+<span class="c1"># used in type hints while the package keeps supporting the Python versions declared</span>
+<span class="c1"># in pyproject.toml.</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">defaultdict</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">smp</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">rela2x._core._operators</span><span class="w"> </span><span class="kn">import</span> <span class="n">SpinOperators</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rela2x._core._product_basis</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProductBasis</span><span class="p">,</span> <span class="n">sparse_add</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rela2x._core._status</span><span class="w"> </span><span class="kn">import</span> <span class="n">status</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rela2x._core._superoperators</span><span class="w"> </span><span class="kn">import</span> <span class="n">Superoperator</span><span class="p">,</span> <span class="n">sop_commutator</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rela2x._core._symbols</span><span class="w"> </span><span class="kn">import</span> <span class="n">D_coupling_symbol</span><span class="p">,</span> <span class="n">J_coupling_symbol</span><span class="p">,</span> <span class="n">w_Q_symbol</span><span class="p">,</span> <span class="n">w_symbol</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_require_quadrupole_moment</span><span class="p">(</span>
+    <span class="n">spin_operators</span><span class="p">:</span> <span class="n">SpinOperators</span><span class="p">,</span>
+    <span class="n">spin_index</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Reject a residual quadrupolar coupling of a nucleus without a quadrupole moment.</span>
+
+<span class="sd">    NOTE: The rank-2 spherical tensor of a spin-1/2 nucleus vanishes identically,</span>
+<span class="sd">    so requesting the interaction for one is a mistake rather than a null contribution.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spin_operators : SpinOperators</span>
+<span class="sd">        Spin system.</span>
+<span class="sd">    spin_index : int</span>
+<span class="sd">        Index of the spin, counted from zero.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If the spin quantum number of the spin is smaller than one.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">S</span><span class="p">[</span><span class="n">spin_index</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Spin </span><span class="si">{</span><span class="n">spin_index</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2"> of the spin system "</span>
+                         <span class="sa">f</span><span class="s2">"('</span><span class="si">{</span><span class="n">spin_operators</span><span class="o">.</span><span class="n">spin_system</span><span class="p">[</span><span class="n">spin_index</span><span class="p">]</span><span class="si">}</span><span class="s2">') has spin quantum number "</span>
+                         <span class="s2">"1/2 and therefore carries no quadrupole moment. Remove it from the "</span>
+                         <span class="s2">"residual quadrupolar coupling interaction."</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_invalid_mechanism_message</span><span class="p">(</span><span class="n">mechanism</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Error message for an unknown coherent interaction.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    mechanism : str</span>
+<span class="sd">        Name of the requested interaction.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    str</span>
+<span class="sd">        Error message.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="p">(</span><span class="sa">f</span><span class="s2">"Invalid coherent interaction '</span><span class="si">{</span><span class="n">mechanism</span><span class="si">}</span><span class="s2">'. Choose 'Z' for the Zeeman "</span>
+            <span class="s2">"interaction (including the chemical shift), 'J' for the J-coupling "</span>
+            <span class="s2">"interaction, 'RDC' for the residual dipolar coupling or 'RQC' for the "</span>
+            <span class="s2">"residual quadrupolar coupling."</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="op_H_Z">
+<a class="viewcode-back" href="../../../api.html#rela2x.op_H_Z">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">op_H_Z</span><span class="p">(</span>
+    <span class="n">spin_operators</span><span class="p">:</span> <span class="n">SpinOperators</span><span class="p">,</span>
+    <span class="n">coupling_strengths</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build the Zeeman Hamiltonian, including the chemical shift.</span>
+
+<span class="sd">    NOTE: The chemical shift is carried by the Larmor frequency symbol itself</span>
+<span class="sd">    rather than by a separate shielding or shift symbol. Chemically</span>
+<span class="sd">    inequivalent nuclei of the same isotope are therefore distinguished by</span>
+<span class="sd">    giving them distinct isotope labels (see `w_symbol`).</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spin_operators : SpinOperators</span>
+<span class="sd">        Spin system for which to build the Zeeman Hamiltonian.</span>
+<span class="sd">    coupling_strengths : list of int</span>
+<span class="sd">        Values 1 or 0 defining which spins are included in the interaction.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    sympy.Matrix</span>
+<span class="sd">        Zeeman Hamiltonian ``sum_i w_i S_z^(i)`` over the included spins.</span>
+<span class="sd">    """</span>
+    <span class="c1"># Initialize the Zeeman Hamiltonian.</span>
+    <span class="n">H_Z</span> <span class="o">=</span> <span class="n">smp</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">spin_operators</span><span class="o">.</span><span class="n">N_states</span><span class="p">,</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">N_states</span><span class="p">,</span> <span class="nb">complex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="c1"># Accumulate the single-spin Zeeman terms over the included spins.</span>
+    <span class="k">for</span> <span class="n">spin_index</span><span class="p">,</span> <span class="n">coupling_strength</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">coupling_strengths</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">coupling_strength</span><span class="p">:</span>
+            <span class="n">w</span> <span class="o">=</span> <span class="n">w_symbol</span><span class="p">(</span><span class="n">spin_operators</span><span class="o">.</span><span class="n">spin_system</span><span class="p">[</span><span class="n">spin_index</span><span class="p">])</span>
+            <span class="n">H_Z</span> <span class="o">+=</span> <span class="n">w</span> <span class="o">*</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">Sz</span><span class="p">[</span><span class="n">spin_index</span><span class="p">]</span>
+
+    <span class="k">return</span> <span class="n">H_Z</span></div>
+
+
+
+<div class="viewcode-block" id="op_H_J">
+<a class="viewcode-back" href="../../../api.html#rela2x.op_H_J">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">op_H_J</span><span class="p">(</span>
+    <span class="n">spin_operators</span><span class="p">:</span> <span class="n">SpinOperators</span><span class="p">,</span>
+    <span class="n">coupling_strengths_matrix</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]],</span>
+    <span class="n">keep_non_secular</span><span class="p">:</span> <span class="nb">bool</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build the isotropic J-coupling Hamiltonian.</span>
+
+<span class="sd">    NOTE: The secular approximation is applied in the high-field limit, exactly</span>
+<span class="sd">    as it is for the relaxation superoperator. The longitudinal part</span>
+<span class="sd">    ``S_z^i S_z^j`` commutes with the Zeeman Hamiltonian and is always</span>
+<span class="sd">    retained, whereas the flip-flop part ``S_x^i S_x^j + S_y^i S_y^j``</span>
+<span class="sd">    oscillates at the difference of the two Larmor frequencies and is retained</span>
+<span class="sd">    only when that difference vanishes (or is sufficiently small) or when `keep_non_secular` is True.</span>
+<span class="sd">    Homonuclear pairs therefore keep the</span>
+<span class="sd">    full isotropic dot product (strong coupling), and heteronuclear pairs</span>
+<span class="sd">    reduce to the longitudinal term alone (weak coupling).</span>
+
+<span class="sd">    NOTE: The secular test is made on the same Larmor frequency symbols that</span>
+<span class="sd">    the relaxation superoperator uses (see `w_symbol`), so that the two are</span>
+<span class="sd">    guaranteed to make the same approximation. Spins sharing an isotope label</span>
+<span class="sd">    are degenerate; spins carrying distinct labels are not.</span>
+
+<span class="sd">    NOTE: The J-coupling constants are ordinary frequencies (in Hz) and are</span>
+<span class="sd">    converted to angular frequency by the explicit factor of 2*pi.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spin_operators : SpinOperators</span>
+<span class="sd">        Spin system for which to build the J-coupling Hamiltonian.</span>
+<span class="sd">    coupling_strengths_matrix : list of list of int</span>
+<span class="sd">        Coupling matrix whose values 1 define which spins are coupled. Only</span>
+<span class="sd">        the upper triangle is read, so each pair contributes exactly once.</span>
+<span class="sd">    keep_non_secular : bool, optional</span>
+<span class="sd">        Whether to keep the non-secular flip-flop terms of heteronuclear</span>
+<span class="sd">        pairs, giving the full isotropic dot product for every coupled pair.</span>
+<span class="sd">        Default is False.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    sympy.Matrix</span>
+<span class="sd">        J-coupling Hamiltonian, ``sum_{i&lt;j} 2*pi*J_ij S_z^i S_z^j`` for</span>
+<span class="sd">        heteronuclear pairs and</span>
+<span class="sd">        ``sum_{i&lt;j} 2*pi*J_ij (S_x^i S_x^j + S_y^i S_y^j + S_z^i S_z^j)`` for</span>
+<span class="sd">        homonuclear ones, or for every pair if `keep_non_secular` is True.</span>
+<span class="sd">    """</span>
+    <span class="c1"># Initialize the J-coupling Hamiltonian.</span>
+    <span class="n">H_J</span> <span class="o">=</span> <span class="n">smp</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">spin_operators</span><span class="o">.</span><span class="n">N_states</span><span class="p">,</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">N_states</span><span class="p">,</span> <span class="nb">complex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="c1"># Accumulate the bilinear terms over the coupled spin pairs.</span>
+    <span class="c1"># NOTE: Only the upper triangle is read, so that a coupling matrix given in</span>
+    <span class="c1"># symmetric form contributes each pair once rather than twice.</span>
+    <span class="k">for</span> <span class="n">spin_1_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">spin_operators</span><span class="o">.</span><span class="n">N_spins</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">spin_2_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">spin_1_index</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">N_spins</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">coupling_strengths_matrix</span><span class="p">[</span><span class="n">spin_1_index</span><span class="p">][</span><span class="n">spin_2_index</span><span class="p">]:</span>
+                <span class="n">J</span> <span class="o">=</span> <span class="n">J_coupling_symbol</span><span class="p">(</span><span class="n">spin_1_index</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">spin_2_index</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+
+                <span class="c1"># The longitudinal term commutes with the Zeeman Hamiltonian and is always secular.</span>
+                <span class="n">dot_product</span> <span class="o">=</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">Sz</span><span class="p">[</span><span class="n">spin_1_index</span><span class="p">]</span> <span class="o">@</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">Sz</span><span class="p">[</span><span class="n">spin_2_index</span><span class="p">]</span>
+
+                <span class="c1"># Frequency at which the flip-flop term oscillates in the interaction frame.</span>
+                <span class="n">delta_sec</span> <span class="o">=</span> <span class="n">w_symbol</span><span class="p">(</span><span class="n">spin_operators</span><span class="o">.</span><span class="n">spin_system</span><span class="p">[</span><span class="n">spin_1_index</span><span class="p">])</span>\
+                            <span class="o">-</span> <span class="n">w_symbol</span><span class="p">(</span><span class="n">spin_operators</span><span class="o">.</span><span class="n">spin_system</span><span class="p">[</span><span class="n">spin_2_index</span><span class="p">])</span>
+
+                <span class="c1"># Add the flip-flop term for degenerate spins, or if non-secular terms are kept.</span>
+                <span class="k">if</span> <span class="n">delta_sec</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">keep_non_secular</span><span class="p">:</span>
+                    <span class="n">dot_product</span> <span class="o">+=</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">Sx</span><span class="p">[</span><span class="n">spin_1_index</span><span class="p">]</span> <span class="o">@</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">Sx</span><span class="p">[</span><span class="n">spin_2_index</span><span class="p">]</span>\
+                                   <span class="o">+</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">Sy</span><span class="p">[</span><span class="n">spin_1_index</span><span class="p">]</span> <span class="o">@</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">Sy</span><span class="p">[</span><span class="n">spin_2_index</span><span class="p">]</span>
+
+                <span class="n">H_J</span> <span class="o">+=</span> <span class="mi">2</span><span class="o">*</span><span class="n">smp</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">J</span> <span class="o">*</span> <span class="n">dot_product</span>
+
+    <span class="k">return</span> <span class="n">H_J</span></div>
+
+
+
+<div class="viewcode-block" id="op_H_RDC">
+<a class="viewcode-back" href="../../../api.html#rela2x.op_H_RDC">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">op_H_RDC</span><span class="p">(</span>
+    <span class="n">spin_operators</span><span class="p">:</span> <span class="n">SpinOperators</span><span class="p">,</span>
+    <span class="n">coupling_strengths_matrix</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]],</span>
+    <span class="n">keep_non_secular</span><span class="p">:</span> <span class="nb">bool</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build the residual dipolar coupling Hamiltonian.</span>
+
+<span class="sd">    NOTE: The residual dipolar coupling is the part of the dipole-dipole</span>
+<span class="sd">    interaction that survives incomplete motional averaging, as in partially</span>
+<span class="sd">    oriented or otherwise anisotropic environments. It is a coherent</span>
+<span class="sd">    interaction, carried by the average of the interaction, whereas the</span>
+<span class="sd">    fluctuation about that average drives the dipole-dipole contribution to the</span>
+<span class="sd">    relaxation superoperator. The two are therefore complementary halves of the</span>
+<span class="sd">    same interaction, and both may be present at once.</span>
+
+<span class="sd">    NOTE: The interaction is the rank-2, projection-0 spherical tensor built</span>
+<span class="sd">    from the two spin vectors, proportional to ``3 S_z^i S_z^j - S^i . S^j``,</span>
+<span class="sd">    which is the same spherical tensor structure the dipole-dipole mechanism of</span>
+<span class="sd">    the relaxation superoperator is built from. Only the projection-0 component</span>
+<span class="sd">    survives the high-field secular approximation, so a single symbol per spin</span>
+<span class="sd">    pair suffices however anisotropic the underlying tensor is in the molecular</span>
+<span class="sd">    frame. The projection-1 and projection-2 components oscillate at the Larmor</span>
+<span class="sd">    frequency and twice it, and are not restored by `keep_non_secular`.</span>
+
+<span class="sd">    NOTE: The secular approximation of the projection-0 component is applied</span>
+<span class="sd">    exactly as it is for the J-coupling, and against the same Larmor frequency</span>
+<span class="sd">    symbols (see `op_H_J`). Written in the form used below, the residual</span>
+<span class="sd">    dipolar coupling is the J-coupling with the weight of the flip-flop part</span>
+<span class="sd">    changed from 1 to -1/2. A heteronuclear pair therefore reduces to the same</span>
+<span class="sd">    longitudinal form as a J-coupled one, and its splitting is the sum of the</span>
+<span class="sd">    two couplings, whereas a homonuclear pair keeps the two distinct.</span>
+
+<span class="sd">    NOTE: The residual dipolar coupling constants are ordinary frequencies (in</span>
+<span class="sd">    Hz) and are converted to angular frequency by the explicit factor of 2*pi,</span>
+<span class="sd">    as the J-coupling constants are.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spin_operators : SpinOperators</span>
+<span class="sd">        Spin system for which to build the residual dipolar coupling Hamiltonian.</span>
+<span class="sd">    coupling_strengths_matrix : list of list of int</span>
+<span class="sd">        Coupling matrix whose values 1 define which spins are coupled. Only</span>
+<span class="sd">        the upper triangle is read, so each pair contributes exactly once.</span>
+<span class="sd">    keep_non_secular : bool, optional</span>
+<span class="sd">        Whether to keep the non-secular flip-flop terms of heteronuclear</span>
+<span class="sd">        pairs, giving the full rank-2 form for every coupled pair.</span>
+<span class="sd">        Default is False.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    sympy.Matrix</span>
+<span class="sd">        Residual dipolar coupling Hamiltonian,</span>
+<span class="sd">        ``sum_{i&lt;j} 2*pi*D_ij S_z^i S_z^j`` for heteronuclear pairs and</span>
+<span class="sd">        ``sum_{i&lt;j} pi*D_ij (3 S_z^i S_z^j - S^i . S^j)`` for homonuclear ones.</span>
+<span class="sd">    """</span>
+    <span class="c1"># Initialize the residual dipolar coupling Hamiltonian.</span>
+    <span class="n">H_RDC</span> <span class="o">=</span> <span class="n">smp</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">spin_operators</span><span class="o">.</span><span class="n">N_states</span><span class="p">,</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">N_states</span><span class="p">,</span> <span class="nb">complex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="c1"># Accumulate the bilinear terms over the coupled spin pairs.</span>
+    <span class="c1"># NOTE: Only the upper triangle is read, exactly as for the J-coupling.</span>
+    <span class="k">for</span> <span class="n">spin_1_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">spin_operators</span><span class="o">.</span><span class="n">N_spins</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">spin_2_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">spin_1_index</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">N_spins</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">coupling_strengths_matrix</span><span class="p">[</span><span class="n">spin_1_index</span><span class="p">][</span><span class="n">spin_2_index</span><span class="p">]:</span>
+                <span class="n">D</span> <span class="o">=</span> <span class="n">D_coupling_symbol</span><span class="p">(</span><span class="n">spin_1_index</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">spin_2_index</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+
+                <span class="c1"># The longitudinal term commutes with the Zeeman Hamiltonian and is always secular.</span>
+                <span class="n">rank_2_form</span> <span class="o">=</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">Sz</span><span class="p">[</span><span class="n">spin_1_index</span><span class="p">]</span> <span class="o">@</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">Sz</span><span class="p">[</span><span class="n">spin_2_index</span><span class="p">]</span>
+
+                <span class="c1"># Frequency at which the flip-flop term oscillates in the interaction frame.</span>
+                <span class="n">delta_sec</span> <span class="o">=</span> <span class="n">w_symbol</span><span class="p">(</span><span class="n">spin_operators</span><span class="o">.</span><span class="n">spin_system</span><span class="p">[</span><span class="n">spin_1_index</span><span class="p">])</span>\
+                            <span class="o">-</span> <span class="n">w_symbol</span><span class="p">(</span><span class="n">spin_operators</span><span class="o">.</span><span class="n">spin_system</span><span class="p">[</span><span class="n">spin_2_index</span><span class="p">])</span>
+
+                <span class="c1"># Add the flip-flop term for degenerate spins, or if non-secular terms are kept.</span>
+                <span class="c1"># NOTE: Its weight of -1/2 relative to the longitudinal term is what distinguishes</span>
+                <span class="c1"># the rank-2 residual dipolar coupling from the isotropic J-coupling.</span>
+                <span class="k">if</span> <span class="n">delta_sec</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">keep_non_secular</span><span class="p">:</span>
+                    <span class="n">rank_2_form</span> <span class="o">-=</span> <span class="n">smp</span><span class="o">.</span><span class="n">Rational</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>\
+                                   <span class="o">*</span> <span class="p">(</span><span class="n">spin_operators</span><span class="o">.</span><span class="n">Sx</span><span class="p">[</span><span class="n">spin_1_index</span><span class="p">]</span> <span class="o">@</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">Sx</span><span class="p">[</span><span class="n">spin_2_index</span><span class="p">]</span>
+                                      <span class="o">+</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">Sy</span><span class="p">[</span><span class="n">spin_1_index</span><span class="p">]</span> <span class="o">@</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">Sy</span><span class="p">[</span><span class="n">spin_2_index</span><span class="p">])</span>
+
+                <span class="n">H_RDC</span> <span class="o">+=</span> <span class="mi">2</span><span class="o">*</span><span class="n">smp</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">D</span> <span class="o">*</span> <span class="n">rank_2_form</span>
+
+    <span class="k">return</span> <span class="n">H_RDC</span></div>
+
+
+
+<div class="viewcode-block" id="op_H_RQC">
+<a class="viewcode-back" href="../../../api.html#rela2x.op_H_RQC">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">op_H_RQC</span><span class="p">(</span>
+    <span class="n">spin_operators</span><span class="p">:</span> <span class="n">SpinOperators</span><span class="p">,</span>
+    <span class="n">coupling_strengths</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build the residual quadrupolar coupling Hamiltonian.</span>
+
+<span class="sd">    NOTE: The residual quadrupolar coupling is the coherent counterpart of the</span>
+<span class="sd">    quadrupolar relaxation mechanism, in the same way that the residual dipolar</span>
+<span class="sd">    coupling is the coherent counterpart of the dipole-dipole mechanism (see</span>
+<span class="sd">    `op_H_RDC`).</span>
+
+<span class="sd">    NOTE: The interaction is the rank-2, projection-0 single-spin spherical</span>
+<span class="sd">    tensor, proportional to ``3 S_z^2 - S(S+1)``, which is the same spherical</span>
+<span class="sd">    tensor the quadrupolar mechanism of the relaxation superoperator is built</span>
+<span class="sd">    from. Only that component survives the high-field secular approximation, so</span>
+<span class="sd">    the Hamiltonian built here is secular as it stands and takes no</span>
+<span class="sd">    `keep_non_secular` argument.</span>
+
+<span class="sd">    NOTE: The residual quadrupolar coupling constants are angular frequencies,</span>
+<span class="sd">    unlike the J-coupling and residual dipolar coupling constants, and follow</span>
+<span class="sd">    the usual convention in which the constant is the spacing it produces</span>
+<span class="sd">    between adjacent single-quantum transitions of the spin. The central</span>
+<span class="sd">    transition of a half-integer spin is left unshifted, as it must be to first</span>
+<span class="sd">    order in the quadrupolar coupling.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spin_operators : SpinOperators</span>
+<span class="sd">        Spin system for which to build the residual quadrupolar coupling Hamiltonian.</span>
+<span class="sd">    coupling_strengths : list of int</span>
+<span class="sd">        Values 1 or 0 defining which spins are included in the interaction.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    sympy.Matrix</span>
+<span class="sd">        Residual quadrupolar coupling Hamiltonian,</span>
+<span class="sd">        ``sum_i (w_Q^(i)/6) (3 (S_z^(i))^2 - S_i(S_i + 1))`` over the included spins.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If a spin-1/2 nucleus is included in the interaction, as it carries no</span>
+<span class="sd">        quadrupole moment.</span>
+<span class="sd">    """</span>
+    <span class="c1"># Initialize the residual quadrupolar coupling Hamiltonian.</span>
+    <span class="n">H_RQC</span> <span class="o">=</span> <span class="n">smp</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">spin_operators</span><span class="o">.</span><span class="n">N_states</span><span class="p">,</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">N_states</span><span class="p">,</span> <span class="nb">complex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="c1"># Accumulate the single-spin quadratic terms over the included spins.</span>
+    <span class="k">for</span> <span class="n">spin_index</span><span class="p">,</span> <span class="n">coupling_strength</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">coupling_strengths</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">coupling_strength</span><span class="p">:</span>
+
+            <span class="n">_require_quadrupole_moment</span><span class="p">(</span><span class="n">spin_operators</span><span class="p">,</span> <span class="n">spin_index</span><span class="p">)</span>
+
+            <span class="n">w_Q</span> <span class="o">=</span> <span class="n">w_Q_symbol</span><span class="p">(</span><span class="n">spin_index</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+
+            <span class="c1"># Spin quantum number as an exact rational, so that S(S+1) stays symbolic.</span>
+            <span class="n">S</span> <span class="o">=</span> <span class="n">smp</span><span class="o">.</span><span class="n">nsimplify</span><span class="p">(</span><span class="n">spin_operators</span><span class="o">.</span><span class="n">S</span><span class="p">[</span><span class="n">spin_index</span><span class="p">])</span>
+
+            <span class="n">H_RQC</span> <span class="o">+=</span> <span class="n">w_Q</span><span class="o">/</span><span class="mi">6</span> <span class="o">*</span> <span class="p">(</span><span class="mi">3</span><span class="o">*</span><span class="n">spin_operators</span><span class="o">.</span><span class="n">Sz</span><span class="p">[</span><span class="n">spin_index</span><span class="p">]</span> <span class="o">@</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">Sz</span><span class="p">[</span><span class="n">spin_index</span><span class="p">]</span>
+                              <span class="o">-</span> <span class="n">S</span><span class="o">*</span><span class="p">(</span><span class="n">S</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">smp</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">spin_operators</span><span class="o">.</span><span class="n">N_states</span><span class="p">))</span>
+
+    <span class="k">return</span> <span class="n">H_RQC</span></div>
+
+
+
+<div class="viewcode-block" id="op_H">
+<a class="viewcode-back" href="../../../api.html#rela2x.op_H">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">op_H</span><span class="p">(</span>
+    <span class="n">spin_operators</span><span class="p">:</span> <span class="n">SpinOperators</span><span class="p">,</span>
+    <span class="n">coherent_interactions</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span>
+    <span class="n">keep_non_secular</span><span class="p">:</span> <span class="nb">bool</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build the total coherent Hamiltonian of a spin system.</span>
+
+<span class="sd">    NOTE: At zero to ultralow field use ``keep_non_secular=True``, the</span>
+<span class="sd">    Hilbert-space counterpart of ``field='zulf'`` in the superoperator entry points.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spin_operators : SpinOperators</span>
+<span class="sd">        Spin system for which to build the Hamiltonian.</span>
+<span class="sd">    coherent_interactions : dict</span>
+<span class="sd">        Dictionary of coherent interactions (see README.md for the required format).</span>
+<span class="sd">    keep_non_secular : bool, optional</span>
+<span class="sd">        Whether to keep the non-secular terms of the coherent interactions. Default is False.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    sympy.Matrix</span>
+<span class="sd">        Matrix representation of the coherent Hamiltonian in Hilbert space.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If `coherent_interactions` contains a mechanism other than ``'Z'``,</span>
+<span class="sd">        ``'J'``, ``'RDC'`` or ``'RQC'``, or if the residual quadrupolar</span>
+<span class="sd">        coupling is requested for a spin-1/2 nucleus (see `op_H_RQC`).</span>
+<span class="sd">    """</span>
+    <span class="c1"># Initialize the coherent Hamiltonian.</span>
+    <span class="n">H_final</span> <span class="o">=</span> <span class="n">smp</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">spin_operators</span><span class="o">.</span><span class="n">N_states</span><span class="p">,</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">N_states</span><span class="p">,</span> <span class="nb">complex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="c1"># Accumulate the contribution of every requested coherent mechanism.</span>
+    <span class="k">for</span> <span class="n">mechanism</span><span class="p">,</span> <span class="n">coupling_strengths</span> <span class="ow">in</span> <span class="n">coherent_interactions</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+
+        <span class="k">if</span> <span class="n">mechanism</span> <span class="o">==</span> <span class="s1">'Z'</span><span class="p">:</span>
+            <span class="n">H_final</span> <span class="o">+=</span> <span class="n">op_H_Z</span><span class="p">(</span><span class="n">spin_operators</span><span class="p">,</span> <span class="n">coupling_strengths</span><span class="p">)</span>
+
+        <span class="k">elif</span> <span class="n">mechanism</span> <span class="o">==</span> <span class="s1">'J'</span><span class="p">:</span>
+            <span class="n">H_final</span> <span class="o">+=</span> <span class="n">op_H_J</span><span class="p">(</span><span class="n">spin_operators</span><span class="p">,</span> <span class="n">coupling_strengths</span><span class="p">,</span>
+                              <span class="n">keep_non_secular</span><span class="o">=</span><span class="n">keep_non_secular</span><span class="p">)</span>
+
+        <span class="k">elif</span> <span class="n">mechanism</span> <span class="o">==</span> <span class="s1">'RDC'</span><span class="p">:</span>
+            <span class="n">H_final</span> <span class="o">+=</span> <span class="n">op_H_RDC</span><span class="p">(</span><span class="n">spin_operators</span><span class="p">,</span> <span class="n">coupling_strengths</span><span class="p">,</span>
+                                <span class="n">keep_non_secular</span><span class="o">=</span><span class="n">keep_non_secular</span><span class="p">)</span>
+
+        <span class="k">elif</span> <span class="n">mechanism</span> <span class="o">==</span> <span class="s1">'RQC'</span><span class="p">:</span>
+            <span class="n">H_final</span> <span class="o">+=</span> <span class="n">op_H_RQC</span><span class="p">(</span><span class="n">spin_operators</span><span class="p">,</span> <span class="n">coupling_strengths</span><span class="p">)</span>
+
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">_invalid_mechanism_message</span><span class="p">(</span><span class="n">mechanism</span><span class="p">))</span>
+
+    <span class="k">return</span> <span class="n">H_final</span></div>
+
+
+
+<div class="viewcode-block" id="sop_H">
+<a class="viewcode-back" href="../../../api.html#rela2x.sop_H">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">sop_H</span><span class="p">(</span>
+    <span class="n">spin_operators</span><span class="p">:</span> <span class="n">SpinOperators</span><span class="p">,</span>
+    <span class="n">coherent_interactions</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span>
+    <span class="n">keep_non_secular</span><span class="p">:</span> <span class="nb">bool</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Compute the matrix representation of the Hamiltonian commutation</span>
+<span class="sd">    superoperator in Liouville space.</span>
+
+<span class="sd">    NOTE: The commutation superoperator ``[H, .]`` is returned without the</span>
+<span class="sd">    factor of -i appearing in the Liouville-von Neumann equation, so that its</span>
+<span class="sd">    matrix elements are frequencies. That factor is applied when the coherent</span>
+<span class="sd">    and incoherent parts are combined into the Liouvillian (see `LiouvillianSuperoperator`).</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spin_operators : SpinOperators</span>
+<span class="sd">        Spin system for which to compute the Hamiltonian superoperator.</span>
+<span class="sd">    coherent_interactions : dict</span>
+<span class="sd">        Dictionary of coherent interactions (see README.md for the required format).</span>
+<span class="sd">    keep_non_secular : bool, optional</span>
+<span class="sd">        Whether to keep the non-secular terms of the coherent interactions. Default is False.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    sympy.Matrix</span>
+<span class="sd">        Matrix representation of the Hamiltonian commutation superoperator in</span>
+<span class="sd">        Liouville space.</span>
+<span class="sd">    """</span>
+    <span class="c1"># Record the start time for status reporting.</span>
+    <span class="n">time_start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+    <span class="n">status</span><span class="p">(</span><span class="s1">'Computing H for the coherent interactions...'</span><span class="p">)</span>
+
+    <span class="c1"># Build the Hilbert-space Hamiltonian and turn it into its commutation superoperator.</span>
+    <span class="n">H</span> <span class="o">=</span> <span class="n">op_H</span><span class="p">(</span><span class="n">spin_operators</span><span class="p">,</span> <span class="n">coherent_interactions</span><span class="p">,</span> <span class="n">keep_non_secular</span><span class="o">=</span><span class="n">keep_non_secular</span><span class="p">)</span>
+    <span class="n">H_final</span> <span class="o">=</span> <span class="n">sop_commutator</span><span class="p">(</span><span class="n">H</span><span class="p">)</span>
+
+    <span class="n">status</span><span class="p">(</span><span class="sa">f</span><span class="s1">'H computed in </span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">time_start</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> seconds.</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">H_final</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_coherent_terms</span><span class="p">(</span>
+    <span class="n">spin_operators</span><span class="p">:</span> <span class="n">SpinOperators</span><span class="p">,</span>
+    <span class="n">coherent_interactions</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span>
+    <span class="n">keep_non_secular</span><span class="p">:</span> <span class="nb">bool</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Expand the coherent Hamiltonian into products of spherical tensor operators.</span>
+
+<span class="sd">    NOTE: The counterpart of `op_H`, making the same secular approximation. The</span>
+<span class="sd">    expansion uses S_z = T_10, T_11 = -S_+/sqrt(2) and T_1-1 = S_-/sqrt(2), so</span>
+<span class="sd">    that S_x^i S_x^j + S_y^i S_y^j = -(T_11^i T_1-1^j + T_1-1^i T_11^j) and</span>
+<span class="sd">    3 S_z^2 - S(S+1) = sqrt(6) T_20.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spin_operators : SpinOperators</span>
+<span class="sd">        Spin system for which to expand the Hamiltonian.</span>
+<span class="sd">    coherent_interactions : dict</span>
+<span class="sd">        Dictionary of coherent interactions (see README.md for the required format).</span>
+<span class="sd">    keep_non_secular : bool, optional</span>
+<span class="sd">        Whether to keep the non-secular terms of the coherent interactions. Default is False.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    list of tuple</span>
+<span class="sd">        Terms (coefficient, operator), with `operator` in the format of `ProductBasis`.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If `coherent_interactions` contains an unknown mechanism, or if the</span>
+<span class="sd">        residual quadrupolar coupling is requested for a spin-1/2 nucleus.</span>
+<span class="sd">    """</span>
+    <span class="n">terms</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">mechanism</span><span class="p">,</span> <span class="n">coupling_strengths</span> <span class="ow">in</span> <span class="n">coherent_interactions</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+
+        <span class="c1"># Zeeman interaction</span>
+        <span class="k">if</span> <span class="n">mechanism</span> <span class="o">==</span> <span class="s1">'Z'</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">spin</span><span class="p">,</span> <span class="n">strength</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">coupling_strengths</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">strength</span><span class="p">:</span>
+                    <span class="n">w</span> <span class="o">=</span> <span class="n">w_symbol</span><span class="p">(</span><span class="n">spin_operators</span><span class="o">.</span><span class="n">spin_system</span><span class="p">[</span><span class="n">spin</span><span class="p">])</span>
+                    <span class="n">terms</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">w</span><span class="p">,</span> <span class="p">((</span><span class="n">spin</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="kc">False</span><span class="p">),)))</span>
+
+        <span class="c1"># J-coupling and residual dipolar coupling, which differ in the weight of the flip-flop part</span>
+        <span class="k">elif</span> <span class="n">mechanism</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'J'</span><span class="p">,</span> <span class="s1">'RDC'</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">spin_operators</span><span class="o">.</span><span class="n">N_spins</span><span class="p">):</span>
+                <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">N_spins</span><span class="p">):</span>
+                    <span class="k">if</span> <span class="ow">not</span> <span class="n">coupling_strengths</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]:</span>
+                        <span class="k">continue</span>
+                    <span class="k">if</span> <span class="n">mechanism</span> <span class="o">==</span> <span class="s1">'J'</span><span class="p">:</span>
+                        <span class="n">constant</span> <span class="o">=</span> <span class="mi">2</span><span class="o">*</span><span class="n">smp</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">J_coupling_symbol</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+                        <span class="n">flip_flop_weight</span> <span class="o">=</span> <span class="n">smp</span><span class="o">.</span><span class="n">S</span><span class="o">.</span><span class="n">One</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">constant</span> <span class="o">=</span> <span class="mi">2</span><span class="o">*</span><span class="n">smp</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">D_coupling_symbol</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+                        <span class="n">flip_flop_weight</span> <span class="o">=</span> <span class="o">-</span><span class="n">smp</span><span class="o">.</span><span class="n">Rational</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+
+                    <span class="c1"># Longitudinal term</span>
+                    <span class="n">terms</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">constant</span><span class="p">,</span> <span class="p">((</span><span class="n">i</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span> <span class="p">(</span><span class="n">j</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="kc">False</span><span class="p">))))</span>
+
+                    <span class="c1"># Flip-flop term of degenerate spins, or if non-secular terms are kept</span>
+                    <span class="n">delta_sec</span> <span class="o">=</span> <span class="p">(</span><span class="n">w_symbol</span><span class="p">(</span><span class="n">spin_operators</span><span class="o">.</span><span class="n">spin_system</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+                                 <span class="o">-</span> <span class="n">w_symbol</span><span class="p">(</span><span class="n">spin_operators</span><span class="o">.</span><span class="n">spin_system</span><span class="p">[</span><span class="n">j</span><span class="p">]))</span>
+                    <span class="k">if</span> <span class="n">delta_sec</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">keep_non_secular</span><span class="p">:</span>
+                        <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">):</span>
+                            <span class="n">terms</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="o">-</span><span class="n">flip_flop_weight</span> <span class="o">*</span> <span class="n">constant</span><span class="p">,</span> <span class="p">((</span><span class="n">i</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span> <span class="p">(</span><span class="n">j</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="n">q</span><span class="p">,</span> <span class="kc">False</span><span class="p">))))</span>
+
+        <span class="c1"># Residual quadrupolar coupling</span>
+        <span class="k">elif</span> <span class="n">mechanism</span> <span class="o">==</span> <span class="s1">'RQC'</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">spin</span><span class="p">,</span> <span class="n">strength</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">coupling_strengths</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">strength</span><span class="p">:</span>
+                    <span class="n">_require_quadrupole_moment</span><span class="p">(</span><span class="n">spin_operators</span><span class="p">,</span> <span class="n">spin</span><span class="p">)</span>
+                    <span class="n">terms</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">w_Q_symbol</span><span class="p">(</span><span class="n">spin</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">smp</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">6</span><span class="p">),</span> <span class="p">((</span><span class="n">spin</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="kc">False</span><span class="p">),)))</span>
+
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">_invalid_mechanism_message</span><span class="p">(</span><span class="n">mechanism</span><span class="p">))</span>
+
+    <span class="k">return</span> <span class="n">terms</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">sop_H_in_basis</span><span class="p">(</span>
+    <span class="n">spin_operators</span><span class="p">:</span> <span class="n">SpinOperators</span><span class="p">,</span>
+    <span class="n">coherent_interactions</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span>
+    <span class="n">basis</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">basis_indices</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">],</span>
+    <span class="n">keep_non_secular</span><span class="p">:</span> <span class="nb">bool</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Compute the Hamiltonian commutation superoperator directly in a product</span>
+<span class="sd">    operator basis.</span>
+
+<span class="sd">    NOTE: Gives the matrix of `sop_H` after the change to the product operator</span>
+<span class="sd">    basis and the normalisation to observables, but much faster.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spin_operators : SpinOperators</span>
+<span class="sd">        Spin system for which to compute the Hamiltonian superoperator.</span>
+<span class="sd">    coherent_interactions : dict</span>
+<span class="sd">        Dictionary of coherent interactions (see README.md for the required format).</span>
+<span class="sd">    basis : {'T', 'C'}</span>
+<span class="sd">        Product operator basis.</span>
+<span class="sd">    basis_indices : list of tuple</span>
+<span class="sd">        Basis operator indices, in the order of the basis.</span>
+<span class="sd">    keep_non_secular : bool, optional</span>
+<span class="sd">        Whether to keep the non-secular terms of the coherent interactions. Default is False.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    H : sympy.Matrix</span>
+<span class="sd">        Commutation superoperator [H, .] in the product operator basis.</span>
+<span class="sd">    """</span>
+    <span class="c1"># Record the start time for status reporting.</span>
+    <span class="n">time_start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+    <span class="n">status</span><span class="p">(</span><span class="s1">'Computing H for the coherent interactions...'</span><span class="p">)</span>
+
+    <span class="n">product_basis</span> <span class="o">=</span> <span class="n">ProductBasis</span><span class="p">(</span><span class="n">spin_operators</span><span class="o">.</span><span class="n">S</span><span class="p">,</span> <span class="n">basis</span><span class="p">,</span> <span class="n">basis_indices</span><span class="p">)</span>
+
+    <span class="c1"># Accumulate the commutation superoperator [X, .] = L(X) - R(X) of every term</span>
+    <span class="n">elements</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="n">smp</span><span class="o">.</span><span class="n">S</span><span class="o">.</span><span class="n">Zero</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">coefficient</span><span class="p">,</span> <span class="n">operator</span> <span class="ow">in</span> <span class="n">_coherent_terms</span><span class="p">(</span><span class="n">spin_operators</span><span class="p">,</span> <span class="n">coherent_interactions</span><span class="p">,</span> <span class="n">keep_non_secular</span><span class="p">):</span>
+        <span class="n">commutator</span> <span class="o">=</span> <span class="n">sparse_add</span><span class="p">(</span><span class="n">product_basis</span><span class="o">.</span><span class="n">multiplication</span><span class="p">(</span><span class="n">operator</span><span class="p">,</span> <span class="s1">'left'</span><span class="p">),</span>
+                                <span class="n">product_basis</span><span class="o">.</span><span class="n">multiplication</span><span class="p">(</span><span class="n">operator</span><span class="p">,</span> <span class="s1">'right'</span><span class="p">),</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">column</span><span class="p">,</span> <span class="n">values</span> <span class="ow">in</span> <span class="n">commutator</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="k">for</span> <span class="n">row</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">values</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                <span class="n">elements</span><span class="p">[</span><span class="n">row</span><span class="p">,</span> <span class="n">column</span><span class="p">]</span> <span class="o">+=</span> <span class="n">coefficient</span> <span class="o">*</span> <span class="n">value</span>
+
+    <span class="c1"># Assemble the matrix</span>
+    <span class="n">H</span> <span class="o">=</span> <span class="n">smp</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">product_basis</span><span class="o">.</span><span class="n">dim</span><span class="p">,</span> <span class="n">product_basis</span><span class="o">.</span><span class="n">dim</span><span class="p">)</span>
+    <span class="k">for</span> <span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">column</span><span class="p">),</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">elements</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">H</span><span class="p">[</span><span class="n">row</span><span class="p">,</span> <span class="n">column</span><span class="p">]</span> <span class="o">=</span> <span class="n">smp</span><span class="o">.</span><span class="n">expand</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
+    <span class="n">status</span><span class="p">(</span><span class="sa">f</span><span class="s1">'H computed in </span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">time_start</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> seconds.</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">H</span>
+
+
+<div class="viewcode-block" id="HamiltonianSuperoperator">
+<a class="viewcode-back" href="../../../api.html#rela2x.HamiltonianSuperoperator">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">HamiltonianSuperoperator</span><span class="p">(</span><span class="n">Superoperator</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    General class for the Hamiltonian commutation superoperator of a spin system.</span>
+<span class="sd">    Inherits from `Superoperator`.</span>
+
+<span class="sd">    See `Superoperator` and `Operator` for more information, including the</span>
+<span class="sd">    basis attributes and the matrix element lookup and filtering tools that</span>
+<span class="sd">    are shared with the other superoperators.</span>
+
+<span class="sd">    NOTE: `self.op` holds the commutation superoperator ``[H, .]`` itself,</span>
+<span class="sd">    without the factor of -i appearing in the Liouville-von Neumann equation,</span>
+<span class="sd">    so that its matrix elements are frequencies. That factor is carried by</span>
+<span class="sd">    `self.generator`.</span>
+
+<span class="sd">    NOTE: Holds the coherent part of the dynamics. The incoherent part is held</span>
+<span class="sd">    by `RelaxationSuperoperator`, and the two are combined by `LiouvillianSuperoperator`.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    sop_H : sympy.Matrix</span>
+<span class="sd">        Hamiltonian commutation superoperator matrix representation.</span>
+<span class="sd">    basis_symbols : list of sympy.Symbol</span>
+<span class="sd">        Basis operator symbols.</span>
+<span class="sd">    basis_norms : list of sympy.Expr</span>
+<span class="sd">        Liouville norms of the (unnormalized) basis operators.</span>
+<span class="sd">    basis_indices : list of tuple</span>
+<span class="sd">        Basis operator indices, used for frequency lookups and filtering.</span>
+<span class="sd">    """</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">sop_H</span><span class="p">:</span> <span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">,</span>
+        <span class="n">basis_symbols</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">],</span>
+        <span class="n">basis_norms</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">],</span>
+        <span class="n">basis_indices</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">],</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Initialise the Hamiltonian superoperator.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        sop_H : sympy.Matrix</span>
+<span class="sd">            Hamiltonian commutation superoperator matrix representation.</span>
+<span class="sd">        basis_symbols : list of sympy.Symbol</span>
+<span class="sd">            Basis operator symbols.</span>
+<span class="sd">        basis_norms : list of sympy.Expr</span>
+<span class="sd">            Liouville norms of the (unnormalized) basis operators.</span>
+<span class="sd">        basis_indices : list of tuple</span>
+<span class="sd">            Basis operator indices, used for frequency lookups and filtering.</span>
+<span class="sd">        """</span>
+        <span class="n">Superoperator</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sop_H</span><span class="p">,</span> <span class="n">basis_symbols</span><span class="p">,</span> <span class="n">basis_norms</span><span class="p">,</span> <span class="n">basis_indices</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">generator</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Generator of the coherent equation of motion, ``-i [H, .]``.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        sympy.Matrix</span>
+<span class="sd">            Matrix representation of the generator.</span>
+<span class="sd">        """</span>
+        <span class="c1"># NOTE: The factor -i is distributed over sums, so that frequency differences come out real.</span>
+        <span class="k">return</span> <span class="p">(</span><span class="o">-</span><span class="n">smp</span><span class="o">.</span><span class="n">I</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">op</span><span class="p">)</span><span class="o">.</span><span class="n">applyfunc</span><span class="p">(</span><span class="n">smp</span><span class="o">.</span><span class="n">expand_mul</span><span class="p">)</span>
+
+<div class="viewcode-block" id="HamiltonianSuperoperator.frequency">
+<a class="viewcode-back" href="../../../api.html#rela2x.HamiltonianSuperoperator.frequency">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">frequency</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">spin_index_op_index_1</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">spin_index_op_index_2</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">Expr</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Get the coherent frequency between two basis operators.</span>
+
+<span class="sd">        NOTE: The coherent counterpart of `RelaxationSuperoperator.rate`. See</span>
+<span class="sd">        `Superoperator.element` for the format of the arguments.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        spin_index_op_index_1 : str</span>
+<span class="sd">            Spin index and operator index of the first basis operator.</span>
+<span class="sd">        spin_index_op_index_2 : str, optional</span>
+<span class="sd">            Spin index and operator index of the second basis operator. If</span>
+<span class="sd">            None, the frequency of `spin_index_op_index_1` itself is returned.</span>
+<span class="sd">            Default is None.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        sympy.Expr or None</span>
+<span class="sd">            Coherent frequency between the two operators, or None if either</span>
+<span class="sd">            operator is not found in the basis.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="p">(</span><span class="n">spin_index_op_index_1</span><span class="p">,</span> <span class="n">spin_index_op_index_2</span><span class="p">)</span></div>
+</div>
+
+</pre></div>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Perttu Hilla, Joni Eronen
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Perttu Hilla, Joni Eronen.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

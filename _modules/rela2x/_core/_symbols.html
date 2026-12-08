@@ -1,0 +1,944 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>rela2x._core._symbols &#8212; Rela²x 0.0.5</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../../_static/documentation_options.js?v=6424ca4d"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/rela2x/_core/_symbols';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Rela²x 0.0.5</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../usage.html">Usage</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Topics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../bases.html">State and operator bases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../time_evolution.html">Symbolic time evolution</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../amplitudes.html">The amplitudes G(0)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../high_field_approximation.html">The high-field approximation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../zero_to_ultralow_field.html">Relaxation at zero to ultralow field</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Examples: relaxation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/relaxation/single_spin_csa.html">Relaxation of a single spin by CSA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/relaxation/dipolar_pair.html">Dipolar relaxation of a spin pair</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/relaxation/cross_correlation_and_filtering.html">Cross-correlation and filtering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/relaxation/three_spin_system.html">A three-spin system</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/relaxation/rates_from_interaction_parameters.html">Relaxation rates from the interaction parameters</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Examples: coherent dynamics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/coherent_dynamics/hamiltonian.html">The Hamiltonian superoperator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/coherent_dynamics/liouvillian.html">The Liouvillian</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/coherent_dynamics/residual_couplings.html">Residual dipolar and quadrupolar couplings</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Examples: equations of motion</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/equations_of_motion/expectation_values.html">Expectation values and inner products</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/equations_of_motion/analytic_solution.html">Analytic solution of the equations of motion</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Examples: zero field</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/zero_field/zeeman_and_coupled_states.html">Zeeman and coupled states</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/zero_field/operator_bases.html">Operator bases at zero field</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/zero_field/time_evolution_in_hilbert_space.html">Time evolution in Hilbert space</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/zero_field/relaxation_at_zero_field.html">Relaxation at zero field</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../api.html">API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../releases.html">Releases</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/hillaper/Rela2x" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1></h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for rela2x._core._symbols</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""</span>
+<span class="sd">Symbolic representations of spin operators, expectation values and interaction parameters.</span>
+
+<span class="sd">The symbols generated here carry no matrix representation; they are the printed</span>
+<span class="sd">labels attached to basis operators and to the observables appearing in the</span>
+<span class="sd">equations of motion, together with the symbolic parameters of the interactions</span>
+<span class="sd">themselves.</span>
+<span class="sd">"""</span>
+
+<span class="c1"># NOTE: Postponed evaluation of annotations, so that the modern union syntax can be</span>
+<span class="c1"># used in type hints while the package keeps supporting the Python versions declared</span>
+<span class="c1"># in pyproject.toml.</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">smp</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sympy.physics.quantum</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">smpq</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">rela2x._core._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">t</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rela2x._core._utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">sort_interactions</span>
+
+
+<span class="c1"># Cartesian spin operators</span>
+<div class="viewcode-block" id="op_S_symbol">
+<a class="viewcode-back" href="../../../api.html#rela2x.op_S_symbol">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">op_S_symbol</span><span class="p">(</span>
+    <span class="n">direction</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">index</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smpq</span><span class="o">.</span><span class="n">Operator</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build a symbolic Cartesian spin operator.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    direction : str</span>
+<span class="sd">        Direction of the spin operator (``'x'``, ``'y'``, ``'z'``, ``'+'`` or ``'-'``).</span>
+<span class="sd">    index : int</span>
+<span class="sd">        Spin index.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    sympy.physics.quantum.Operator</span>
+<span class="sd">        Spin operator symbol.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">smpq</span><span class="o">.</span><span class="n">Operator</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="se">\\</span><span class="s1">hat</span><span class="se">{{</span><span class="s1">S</span><span class="se">}}</span><span class="s1">_</span><span class="se">{{</span><span class="si">{</span><span class="n">direction</span><span class="si">}</span><span class="se">}}</span><span class="s1">^</span><span class="se">{{</span><span class="s1">(</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s1">)</span><span class="se">}}</span><span class="s1">'</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="product_op_S_symbol">
+<a class="viewcode-back" href="../../../api.html#rela2x.product_op_S_symbol">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">product_op_S_symbol</span><span class="p">(</span>
+    <span class="n">directions</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">indices</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build a symbolic product of Cartesian spin operators.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    directions : list of str</span>
+<span class="sd">        Directions of the spin operators.</span>
+<span class="sd">    indices : list of int</span>
+<span class="sd">        Spin indices.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    sympy.Expr</span>
+<span class="sd">        Product-operator symbol.</span>
+<span class="sd">    """</span>
+    <span class="n">product_op_S</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="k">for</span> <span class="n">direction</span><span class="p">,</span> <span class="n">index</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">directions</span><span class="p">,</span> <span class="n">indices</span><span class="p">):</span>
+        <span class="n">product_op_S</span> <span class="o">*=</span> <span class="n">op_S_symbol</span><span class="p">(</span><span class="n">direction</span><span class="p">,</span> <span class="n">index</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">product_op_S</span></div>
+
+
+
+<span class="c1"># Spherical tensor operators</span>
+<div class="viewcode-block" id="op_T_symbol">
+<a class="viewcode-back" href="../../../api.html#rela2x.op_T_symbol">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">op_T_symbol</span><span class="p">(</span>
+    <span class="n">l</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">q</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">index</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smpq</span><span class="o">.</span><span class="n">Operator</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build a symbolic spherical tensor operator.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    l : int</span>
+<span class="sd">        Rank of the spherical tensor operator.</span>
+<span class="sd">    q : int</span>
+<span class="sd">        Projection of the spherical tensor operator.</span>
+<span class="sd">    index : int</span>
+<span class="sd">        Spin index.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    sympy.physics.quantum.Operator</span>
+<span class="sd">        Spherical tensor operator symbol.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">smpq</span><span class="o">.</span><span class="n">Operator</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="se">\\</span><span class="s1">hat</span><span class="se">{{</span><span class="s1">T</span><span class="se">}}</span><span class="s1">_</span><span class="se">{{</span><span class="si">{</span><span class="n">l</span><span class="si">}{</span><span class="n">q</span><span class="si">}</span><span class="se">}}</span><span class="s1">^</span><span class="se">{{</span><span class="s1">(</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s1">)</span><span class="se">}}</span><span class="s1">'</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="product_op_T_symbol">
+<a class="viewcode-back" href="../../../api.html#rela2x.product_op_T_symbol">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">product_op_T_symbol</span><span class="p">(</span>
+    <span class="n">ls</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span>
+    <span class="n">qs</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span>
+    <span class="n">indices</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build a symbolic product of spherical tensor operators.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    ls : list of int</span>
+<span class="sd">        Ranks of the spherical tensor operators.</span>
+<span class="sd">    qs : list of int</span>
+<span class="sd">        Projections of the spherical tensor operators.</span>
+<span class="sd">    indices : list of int</span>
+<span class="sd">        Spin indices.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    sympy.Expr</span>
+<span class="sd">        Product-operator symbol.</span>
+<span class="sd">    """</span>
+    <span class="n">product_op_T</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="k">for</span> <span class="n">l</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">index</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">ls</span><span class="p">,</span> <span class="n">qs</span><span class="p">,</span> <span class="n">indices</span><span class="p">):</span>
+        <span class="n">product_op_T</span> <span class="o">*=</span> <span class="n">op_T_symbol</span><span class="p">(</span><span class="n">l</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">index</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">product_op_T</span></div>
+
+
+
+<div class="viewcode-block" id="expectation_value">
+<a class="viewcode-back" href="../../../api.html#rela2x.expectation_value">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">expectation_value</span><span class="p">(</span><span class="n">op_symbol</span><span class="p">:</span> <span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build the symbolic expectation value of an operator, ``&lt;B&gt; = Tr(B rho)``.</span>
+
+<span class="sd">    NOTE: This is not the Liouville-space inner product ``Tr(B^dagger rho)``</span>
+<span class="sd">    that the superoperators act on. The two are equal for a Hermitian B only,</span>
+<span class="sd">    and complex conjugates of each other in general, see</span>
+<span class="sd">    `Superoperator.expectation_value_generator`.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    op_symbol : sympy.Expr</span>
+<span class="sd">        Operator symbol.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    sympy.Symbol</span>
+<span class="sd">        Symbol representing the expectation value of `op_symbol`.</span>
+<span class="sd">    """</span>
+    <span class="c1"># Join product-operator factors directly, without the '*' that the default</span>
+    <span class="c1"># noncommutative Mul printer would otherwise insert between them.</span>
+    <span class="k">if</span> <span class="n">op_symbol</span><span class="o">.</span><span class="n">is_Mul</span><span class="p">:</span>
+        <span class="n">op_str</span> <span class="o">=</span> <span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">factor</span><span class="p">)</span> <span class="k">for</span> <span class="n">factor</span> <span class="ow">in</span> <span class="n">op_symbol</span><span class="o">.</span><span class="n">args</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">op_str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">op_symbol</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">smp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">(</span><span class="s1">'</span><span class="se">\\</span><span class="s1">langle '</span> <span class="o">+</span> <span class="n">op_str</span> <span class="o">+</span> <span class="s1">'</span><span class="se">\\</span><span class="s1">rangle'</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="f_expectation_value_t">
+<a class="viewcode-back" href="../../../api.html#rela2x.f_expectation_value_t">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">f_expectation_value_t</span><span class="p">(</span><span class="n">op_symbol</span><span class="p">:</span> <span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">Function</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build the symbolic, time-dependent expectation value of an operator.</span>
+
+<span class="sd">    See `expectation_value` for the definition.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    op_symbol : sympy.Expr</span>
+<span class="sd">        Operator symbol.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    sympy.Function</span>
+<span class="sd">        Time-dependent function representing the expectation value of `op_symbol`.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">smp</span><span class="o">.</span><span class="n">Function</span><span class="p">(</span><span class="n">expectation_value</span><span class="p">(</span><span class="n">op_symbol</span><span class="p">))(</span><span class="n">t</span><span class="p">)</span></div>
+
+
+
+<span class="c1"># Interaction parameters</span>
+<div class="viewcode-block" id="w_symbol">
+<a class="viewcode-back" href="../../../api.html#rela2x.w_symbol">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">w_symbol</span><span class="p">(</span><span class="n">spin_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build the symbolic Larmor frequency of a spin.</span>
+
+<span class="sd">    NOTE: The symbol is keyed by the isotope label rather than by the spin</span>
+<span class="sd">    index, so that spins sharing a label also share the symbol. Chemically</span>
+<span class="sd">    inequivalent nuclei of the same isotope are therefore distinguished by</span>
+<span class="sd">    giving them distinct labels (see `ISOTOPES` in `_nmr_isotopes.py`), which</span>
+<span class="sd">    is how the chemical shift enters both the relaxation superoperator and the</span>
+<span class="sd">    coherent Hamiltonian.</span>
+
+<span class="sd">    NOTE: Both the secular approximation of the relaxation superoperator and</span>
+<span class="sd">    the Zeeman Hamiltonian are built from this function, so that the two</span>
+<span class="sd">    provably share their Larmor frequency symbols.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spin_name : str</span>
+<span class="sd">        Nuclear isotope label of the spin.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    sympy.Symbol</span>
+<span class="sd">        Larmor frequency symbol of the spin, as an angular frequency.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">smp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="se">\\</span><span class="s1">omega_</span><span class="se">{{</span><span class="si">{</span><span class="n">spin_name</span><span class="si">}</span><span class="se">}}</span><span class="s1">'</span><span class="p">,</span> <span class="n">real</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="J_coupling_symbol">
+<a class="viewcode-back" href="../../../api.html#rela2x.J_coupling_symbol">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">J_coupling_symbol</span><span class="p">(</span>
+    <span class="n">spin_index_1</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">spin_index_2</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build the symbolic J-coupling constant between two spins.</span>
+
+<span class="sd">    NOTE: The spin indices are 1-based, matching the spin operator symbols and</span>
+<span class="sd">    the interaction names given to the relaxation mechanisms. The labels of the</span>
+<span class="sd">    two spins are concatenated, so they become ambiguous beyond nine spins,</span>
+<span class="sd">    which is far outside the system sizes Rela2x is intended for.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spin_index_1 : int</span>
+<span class="sd">        Index of the first spin.</span>
+<span class="sd">    spin_index_2 : int</span>
+<span class="sd">        Index of the second spin.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    sympy.Symbol</span>
+<span class="sd">        J-coupling constant symbol, as an ordinary frequency (in Hz).</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">smp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">(</span><span class="sa">f</span><span class="s1">'J_</span><span class="se">{{</span><span class="si">{</span><span class="n">spin_index_1</span><span class="si">}{</span><span class="n">spin_index_2</span><span class="si">}</span><span class="se">}}</span><span class="s1">'</span><span class="p">,</span> <span class="n">real</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="D_coupling_symbol">
+<a class="viewcode-back" href="../../../api.html#rela2x.D_coupling_symbol">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">D_coupling_symbol</span><span class="p">(</span>
+    <span class="n">spin_index_1</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">spin_index_2</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build the symbolic residual dipolar coupling constant between two spins.</span>
+
+<span class="sd">    NOTE: The spin indices are 1-based, exactly as for `J_coupling_symbol`,</span>
+<span class="sd">    whose labelling convention and nine-spin ambiguity this function shares.</span>
+
+<span class="sd">    NOTE: The symbol carries the motionally averaged dipolar coupling that</span>
+<span class="sd">    survives incomplete averaging, not the rigid-limit dipolar coupling</span>
+<span class="sd">    constant. The fluctuation about that average is what drives the dipolar</span>
+<span class="sd">    contribution to the relaxation superoperator, and is described there by the</span>
+<span class="sd">    spectral density functions instead.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spin_index_1 : int</span>
+<span class="sd">        Index of the first spin.</span>
+<span class="sd">    spin_index_2 : int</span>
+<span class="sd">        Index of the second spin.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    sympy.Symbol</span>
+<span class="sd">        Residual dipolar coupling constant symbol, as an ordinary frequency</span>
+<span class="sd">        (in Hz), defined so that it is the splitting it produces in the</span>
+<span class="sd">        spectrum of a heteronuclear pair.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">smp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">(</span><span class="sa">f</span><span class="s1">'D_</span><span class="se">{{</span><span class="si">{</span><span class="n">spin_index_1</span><span class="si">}{</span><span class="n">spin_index_2</span><span class="si">}</span><span class="se">}}</span><span class="s1">'</span><span class="p">,</span> <span class="n">real</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="w_Q_symbol">
+<a class="viewcode-back" href="../../../api.html#rela2x.w_Q_symbol">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">w_Q_symbol</span><span class="p">(</span><span class="n">spin_index</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build the symbolic residual quadrupolar coupling constant of a spin.</span>
+
+<span class="sd">    NOTE: The symbol is keyed by the spin index rather than by the isotope</span>
+<span class="sd">    label, unlike the Larmor frequency symbol of `w_symbol`, because the</span>
+<span class="sd">    residual quadrupolar coupling is a property of the local environment of an</span>
+<span class="sd">    individual nucleus rather than of its isotope.</span>
+
+<span class="sd">    NOTE: As for the residual dipolar coupling, the symbol carries the</span>
+<span class="sd">    motionally averaged quadrupolar coupling rather than the rigid-limit one</span>
+<span class="sd">    (see `D_coupling_symbol`).</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spin_index : int</span>
+<span class="sd">        Index of the spin.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    sympy.Symbol</span>
+<span class="sd">        Residual quadrupolar coupling constant symbol, as an angular frequency,</span>
+<span class="sd">        defined so that it is the spacing it produces between adjacent</span>
+<span class="sd">        single-quantum transitions of the spin.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">smp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="se">\\</span><span class="s1">omega_</span><span class="se">{{</span><span class="s1">Q</span><span class="se">}}</span><span class="s1">^</span><span class="se">{{</span><span class="s1">(</span><span class="si">{</span><span class="n">spin_index</span><span class="si">}</span><span class="s1">)</span><span class="se">}}</span><span class="s1">'</span><span class="p">,</span> <span class="n">real</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
+
+
+
+<span class="c1"># Parameters of the fluctuating interactions, entering the amplitudes G(0) of the spectral density functions</span>
+<div class="viewcode-block" id="Delta_sigma_symbol">
+<a class="viewcode-back" href="../../../api.html#rela2x.Delta_sigma_symbol">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">Delta_sigma_symbol</span><span class="p">(</span><span class="n">spin_index</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build the symbolic shielding anisotropy of a spin.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spin_index : int</span>
+<span class="sd">        Index of the spin, 1-based.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    sympy.Symbol</span>
+<span class="sd">        Shielding anisotropy ``sigma_parallel - sigma_perpendicular`` of an</span>
+<span class="sd">        axially symmetric shielding tensor (dimensionless).</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">smp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="se">\\</span><span class="s1">Delta</span><span class="se">\\</span><span class="s1">sigma^</span><span class="se">{{</span><span class="s1">(</span><span class="si">{</span><span class="n">spin_index</span><span class="si">}</span><span class="s1">)</span><span class="se">}}</span><span class="s1">'</span><span class="p">,</span> <span class="n">real</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="sigma_a_symbol">
+<a class="viewcode-back" href="../../../api.html#rela2x.sigma_a_symbol">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">sigma_a_symbol</span><span class="p">(</span><span class="n">spin_index</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build the symbolic antisymmetric shielding of a spin.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spin_index : int</span>
+<span class="sd">        Index of the spin, 1-based.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    sympy.Symbol</span>
+<span class="sd">        Length of the axial vector of the antisymmetric part of the shielding</span>
+<span class="sd">        tensor (dimensionless).</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">smp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="se">\\</span><span class="s1">sigma_</span><span class="se">{{</span><span class="s1">a</span><span class="se">}}</span><span class="s1">^</span><span class="se">{{</span><span class="s1">(</span><span class="si">{</span><span class="n">spin_index</span><span class="si">}</span><span class="s1">)</span><span class="se">}}</span><span class="s1">'</span><span class="p">,</span> <span class="n">real</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="b_coupling_symbol">
+<a class="viewcode-back" href="../../../api.html#rela2x.b_coupling_symbol">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">b_coupling_symbol</span><span class="p">(</span>
+    <span class="n">spin_index_1</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">spin_index_2</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build the symbolic dipolar coupling constant between two spins.</span>
+
+<span class="sd">    NOTE: The rigid-geometry constant that drives dipolar relaxation, as opposed</span>
+<span class="sd">    to the motionally averaged residual coupling of `D_coupling_symbol`.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spin_index_1 : int</span>
+<span class="sd">        Index of the first spin, 1-based.</span>
+<span class="sd">    spin_index_2 : int</span>
+<span class="sd">        Index of the second spin, 1-based.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    sympy.Symbol</span>
+<span class="sd">        ``b = mu_0 hbar y_1 y_2 / (4 pi r^3)``, as an angular frequency.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">smp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">(</span><span class="sa">f</span><span class="s1">'b_</span><span class="se">{{</span><span class="si">{</span><span class="n">spin_index_1</span><span class="si">}{</span><span class="n">spin_index_2</span><span class="si">}</span><span class="se">}}</span><span class="s1">'</span><span class="p">,</span> <span class="n">real</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="C_Q_symbol">
+<a class="viewcode-back" href="../../../api.html#rela2x.C_Q_symbol">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">C_Q_symbol</span><span class="p">(</span><span class="n">spin_index</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build the symbolic quadrupolar coupling constant of a spin.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spin_index : int</span>
+<span class="sd">        Index of the spin, 1-based.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    sympy.Symbol</span>
+<span class="sd">        ``C_Q = e^2 q Q / h``, as an ordinary frequency (in Hz).</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">smp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">(</span><span class="sa">f</span><span class="s1">'C_</span><span class="se">{{</span><span class="s1">Q</span><span class="se">}}</span><span class="s1">^</span><span class="se">{{</span><span class="s1">(</span><span class="si">{</span><span class="n">spin_index</span><span class="si">}</span><span class="s1">)</span><span class="se">}}</span><span class="s1">'</span><span class="p">,</span> <span class="n">real</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="Delta_J_symbol">
+<a class="viewcode-back" href="../../../api.html#rela2x.Delta_J_symbol">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">Delta_J_symbol</span><span class="p">(</span>
+    <span class="n">spin_index_1</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">spin_index_2</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build the symbolic J-coupling anisotropy between two spins.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spin_index_1 : int</span>
+<span class="sd">        Index of the first spin, 1-based.</span>
+<span class="sd">    spin_index_2 : int</span>
+<span class="sd">        Index of the second spin, 1-based.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    sympy.Symbol</span>
+<span class="sd">        Anisotropy ``J_parallel - J_perpendicular`` of an axially symmetric</span>
+<span class="sd">        J-coupling tensor (in Hz).</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">smp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="se">\\</span><span class="s1">Delta J_</span><span class="se">{{</span><span class="si">{</span><span class="n">spin_index_1</span><span class="si">}{</span><span class="n">spin_index_2</span><span class="si">}</span><span class="se">}}</span><span class="s1">'</span><span class="p">,</span> <span class="n">real</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="J_a_symbol">
+<a class="viewcode-back" href="../../../api.html#rela2x.J_a_symbol">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">J_a_symbol</span><span class="p">(</span>
+    <span class="n">spin_index_1</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">spin_index_2</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build the symbolic antisymmetric J-coupling between two spins.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spin_index_1 : int</span>
+<span class="sd">        Index of the first spin, 1-based.</span>
+<span class="sd">    spin_index_2 : int</span>
+<span class="sd">        Index of the second spin, 1-based.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    sympy.Symbol</span>
+<span class="sd">        Length of the axial vector of the antisymmetric part of the J-coupling</span>
+<span class="sd">        tensor (in Hz).</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">smp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">(</span><span class="sa">f</span><span class="s1">'J^</span><span class="se">{{</span><span class="s1">a</span><span class="se">}}</span><span class="s1">_</span><span class="se">{{</span><span class="si">{</span><span class="n">spin_index_1</span><span class="si">}{</span><span class="n">spin_index_2</span><span class="si">}</span><span class="se">}}</span><span class="s1">'</span><span class="p">,</span> <span class="n">real</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="amplitude_symbol">
+<a class="viewcode-back" href="../../../api.html#rela2x.amplitude_symbol">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">amplitude_symbol</span><span class="p">(</span>
+    <span class="n">label</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">l</span><span class="p">:</span> <span class="nb">int</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build the generic symbolic amplitude of an interaction of unrecognised kind.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    label : str</span>
+<span class="sd">        Interaction label, i.e. mechanism name followed by the spin indices.</span>
+<span class="sd">    l : int, optional</span>
+<span class="sd">        Rank of the interaction. Default is 2.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    sympy.Symbol</span>
+<span class="sd">        For ``l = 2`` the anisotropy ``Delta`` of an axially symmetric coupling</span>
+<span class="sd">        tensor, and for ``l = 1`` the length of the axial vector of an</span>
+<span class="sd">        antisymmetric one, both as angular frequencies.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">l</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">smp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="se">\\</span><span class="s1">Delta_</span><span class="se">{{</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="se">}}</span><span class="s1">'</span><span class="p">,</span> <span class="n">real</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">smp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">(</span><span class="sa">f</span><span class="s1">'a_</span><span class="se">{{</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="se">}}</span><span class="s1">'</span><span class="p">,</span> <span class="n">real</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="theta_symbol">
+<a class="viewcode-back" href="../../../api.html#rela2x.theta_symbol">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">theta_symbol</span><span class="p">(</span>
+    <span class="n">label_1</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">label_2</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">l</span><span class="p">:</span> <span class="nb">int</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build the symbolic angle between the axes of two interactions.</span>
+
+<span class="sd">    NOTE: The same symbol results whichever order the two labels are given in.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    label_1 : str</span>
+<span class="sd">        Label of the first interaction, e.g. ``'CSA1'``.</span>
+<span class="sd">    label_2 : str</span>
+<span class="sd">        Label of the second interaction, e.g. ``'DD12'``.</span>
+<span class="sd">    l : int, optional</span>
+<span class="sd">        Rank. For ``l = 2`` the angle is that between the symmetry axes of the</span>
+<span class="sd">        coupling tensors, and for ``l = 1`` that between the axial vectors of</span>
+<span class="sd">        their antisymmetric parts. Default is 2.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    sympy.Symbol</span>
+<span class="sd">        Angle between the two axes.</span>
+<span class="sd">    """</span>
+    <span class="c1"># Order the labels as in the names of the spectral density functions.</span>
+    <span class="n">names</span> <span class="o">=</span> <span class="n">sort_interactions</span><span class="p">(</span><span class="n">label_1</span><span class="p">,</span> <span class="n">label_2</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="n">names</span> <span class="o">=</span> <span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">names</span><span class="p">)</span>
+    <span class="n">rank</span> <span class="o">=</span> <span class="s1">''</span> <span class="k">if</span> <span class="n">l</span> <span class="o">==</span> <span class="mi">2</span> <span class="k">else</span> <span class="sa">f</span><span class="s1">'^</span><span class="se">{{</span><span class="s1">(</span><span class="si">{</span><span class="n">l</span><span class="si">}</span><span class="s1">)</span><span class="se">}}</span><span class="s1">'</span>
+    <span class="k">return</span> <span class="n">smp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="se">\\</span><span class="s1">theta</span><span class="si">{</span><span class="n">rank</span><span class="si">}</span><span class="s1">_</span><span class="se">{{</span><span class="si">{</span><span class="n">names</span><span class="si">}</span><span class="se">}}</span><span class="s1">'</span><span class="p">,</span> <span class="n">real</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
+
+</pre></div>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Perttu Hilla, Joni Eronen
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Perttu Hilla, Joni Eronen.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

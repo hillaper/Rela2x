@@ -1,0 +1,1644 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>rela2x._core._relaxation &#8212; Rela²x 0.0.5</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../../_static/documentation_options.js?v=6424ca4d"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/rela2x/_core/_relaxation';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Rela²x 0.0.5</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../usage.html">Usage</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Topics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../bases.html">State and operator bases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../time_evolution.html">Symbolic time evolution</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../amplitudes.html">The amplitudes G(0)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../high_field_approximation.html">The high-field approximation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../zero_to_ultralow_field.html">Relaxation at zero to ultralow field</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Examples: relaxation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/relaxation/single_spin_csa.html">Relaxation of a single spin by CSA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/relaxation/dipolar_pair.html">Dipolar relaxation of a spin pair</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/relaxation/cross_correlation_and_filtering.html">Cross-correlation and filtering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/relaxation/three_spin_system.html">A three-spin system</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/relaxation/rates_from_interaction_parameters.html">Relaxation rates from the interaction parameters</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Examples: coherent dynamics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/coherent_dynamics/hamiltonian.html">The Hamiltonian superoperator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/coherent_dynamics/liouvillian.html">The Liouvillian</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/coherent_dynamics/residual_couplings.html">Residual dipolar and quadrupolar couplings</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Examples: equations of motion</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/equations_of_motion/expectation_values.html">Expectation values and inner products</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/equations_of_motion/analytic_solution.html">Analytic solution of the equations of motion</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Examples: zero field</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/zero_field/zeeman_and_coupled_states.html">Zeeman and coupled states</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/zero_field/operator_bases.html">Operator bases at zero field</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/zero_field/time_evolution_in_hilbert_space.html">Time evolution in Hilbert space</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/zero_field/relaxation_at_zero_field.html">Relaxation at zero field</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../api.html">API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../releases.html">Releases</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/hillaper/Rela2x" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1></h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for rela2x._core._relaxation</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""</span>
+<span class="sd">Construction of the relaxation superoperator and the `RelaxationSuperoperator`</span>
+<span class="sd">class wrapping it.</span>
+
+<span class="sd">The individual terms of the relaxation superoperator are built here, separated</span>
+<span class="sd">by whether the two interactions involved are single-spin (alpha) or two-spin</span>
+<span class="sd">(beta), and assembled into the complete superoperator by `sop_R`.</span>
+<span class="sd">`RelaxationSuperoperator` then couples that matrix representation to the basis</span>
+<span class="sd">it is expressed in, and provides the analysis, filtering and approximation</span>
+<span class="sd">tools acting on it.</span>
+
+<span class="sd">NOTE: alpha is a single-spin interaction and beta is a two-spin interaction.</span>
+<span class="sd">See https://doi.org/10.1016/j.jmr.2024.107828</span>
+<span class="sd">"""</span>
+
+<span class="c1"># NOTE: Postponed evaluation of annotations, so that the modern union syntax can be</span>
+<span class="c1"># used in type hints while the package keeps supporting the Python versions declared</span>
+<span class="c1"># in pyproject.toml.</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">defaultdict</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">lru_cache</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">product</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sympy.core.function</span><span class="w"> </span><span class="kn">import</span> <span class="n">AppliedUndef</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sympy.physics.quantum.cg</span><span class="w"> </span><span class="kn">import</span> <span class="n">CG</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">smp</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">rela2x._core</span><span class="w"> </span><span class="kn">import</span> <span class="n">_settings</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rela2x._core._operators</span><span class="w"> </span><span class="kn">import</span> <span class="n">SpinOperators</span><span class="p">,</span> <span class="n">op_T_coupled_lq</span><span class="p">,</span> <span class="n">vector_to_spherical_tensor</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rela2x._core._product_basis</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProductBasis</span><span class="p">,</span> <span class="n">sparse_add</span><span class="p">,</span> <span class="n">sparse_matmul</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rela2x._core._spectral_density</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">G0_from_amplitudes</span><span class="p">,</span>
+    <span class="n">G0_from_tensors</span><span class="p">,</span>
+    <span class="n">J_w</span><span class="p">,</span>
+    <span class="n">J_w_isotropic_rotational_diffusion</span><span class="p">,</span>
+    <span class="n">extract_J_w_symbols_and_args</span><span class="p">,</span>
+    <span class="n">interaction_amplitude</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rela2x._core._status</span><span class="w"> </span><span class="kn">import</span> <span class="n">status</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rela2x._core._symbols</span><span class="w"> </span><span class="kn">import</span> <span class="n">theta_symbol</span><span class="p">,</span> <span class="n">w_symbol</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rela2x._core._superoperators</span><span class="w"> </span><span class="kn">import</span> <span class="n">Superoperator</span><span class="p">,</span> <span class="n">sop_D</span><span class="p">,</span> <span class="n">sop_double_commutator</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rela2x._core._utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">interaction_labels</span><span class="p">,</span> <span class="n">upper_triangle_enumerate</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">sop_R_term</span><span class="p">(</span>
+    <span class="n">op_T_left</span><span class="p">:</span> <span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">,</span>
+    <span class="n">J_w</span><span class="p">:</span> <span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">,</span>
+    <span class="n">op_T_right</span><span class="p">:</span> <span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build a single term in the sum defining the relaxation superoperator,</span>
+<span class="sd">    schematically T * J(w) * T^dagger.</span>
+
+<span class="sd">    NOTE: The "left"/"right" naming of the operators is for bookkeeping</span>
+<span class="sd">    purposes only.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    op_T_left : sympy.Matrix</span>
+<span class="sd">        Left spherical tensor operator.</span>
+<span class="sd">    J_w : sympy.Expr</span>
+<span class="sd">        Spectral density function.</span>
+<span class="sd">    op_T_right : sympy.Matrix</span>
+<span class="sd">        Right spherical tensor operator.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    sympy.Matrix</span>
+<span class="sd">        Term in the relaxation superoperator, built from the semiclassical</span>
+<span class="sd">        double-commutator or the Lindbladian dissipation superoperator,</span>
+<span class="sd">        depending on `_settings.RELAXATION_THEORY`.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">_settings</span><span class="o">.</span><span class="n">RELAXATION_THEORY</span> <span class="o">==</span> <span class="s1">'sc'</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">smp</span><span class="o">.</span><span class="n">Rational</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="n">J_w</span> <span class="o">*</span> <span class="n">sop_double_commutator</span><span class="p">(</span><span class="n">op_T_left</span><span class="o">.</span><span class="n">H</span><span class="p">,</span> <span class="n">op_T_right</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">_settings</span><span class="o">.</span><span class="n">RELAXATION_THEORY</span> <span class="o">==</span> <span class="s1">'qm'</span><span class="p">:</span>
+        <span class="k">return</span> <span class="o">-</span><span class="n">J_w</span> <span class="o">*</span> <span class="n">sop_D</span><span class="p">(</span><span class="n">op_T_left</span><span class="o">.</span><span class="n">H</span><span class="p">,</span> <span class="n">op_T_right</span><span class="p">)</span>
+
+
+<span class="c1"># NOTE: The functions below have the same input and return structure as sop_R_term_alpha_alpha.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">sop_R_term_alpha_alpha</span><span class="p">(</span>
+    <span class="n">l</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">q</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">alpha1</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">alpha2</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">alpha1_spin_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">alpha2_spin_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">op_T_left</span><span class="p">:</span> <span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">,</span>
+    <span class="n">op_T_right</span><span class="p">:</span> <span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">,</span>
+    <span class="n">keep_non_secular</span><span class="p">:</span> <span class="nb">bool</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build the term in the relaxation superoperator between two single-spin interactions.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    l : int</span>
+<span class="sd">        Rank of the spherical tensor operator.</span>
+<span class="sd">    q : int</span>
+<span class="sd">        Projection of the spherical tensor operator.</span>
+<span class="sd">    alpha1 : str</span>
+<span class="sd">        Name of the first single-spin interaction.</span>
+<span class="sd">    alpha2 : str</span>
+<span class="sd">        Name of the second single-spin interaction.</span>
+<span class="sd">    alpha1_spin_name : str</span>
+<span class="sd">        Name of the spin associated with the first single-spin interaction.</span>
+<span class="sd">    alpha2_spin_name : str</span>
+<span class="sd">        Name of the spin associated with the second single-spin interaction.</span>
+<span class="sd">    op_T_left : sympy.Matrix</span>
+<span class="sd">        Left spherical tensor operator.</span>
+<span class="sd">    op_T_right : sympy.Matrix</span>
+<span class="sd">        Right spherical tensor operator.</span>
+<span class="sd">    keep_non_secular : bool, optional</span>
+<span class="sd">        Whether to keep non-secular terms in the relaxation superoperator.</span>
+<span class="sd">        NOTE: Only applicable for the semiclassical relaxation theory. Default is False.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    sympy.Matrix</span>
+<span class="sd">        Term in the relaxation superoperator, or a zero matrix of matching</span>
+<span class="sd">        shape if the term is excluded by the secular approximation.</span>
+<span class="sd">    """</span>
+    <span class="n">w_s1</span> <span class="o">=</span> <span class="n">w_symbol</span><span class="p">(</span><span class="n">alpha1_spin_name</span><span class="p">)</span>
+    <span class="n">w_s2</span> <span class="o">=</span> <span class="n">w_symbol</span><span class="p">(</span><span class="n">alpha2_spin_name</span><span class="p">)</span>
+
+    <span class="c1"># Dirac delta function argument for the secular approximation</span>
+    <span class="n">delta_sec</span> <span class="o">=</span> <span class="n">q</span><span class="o">*</span><span class="p">(</span><span class="n">w_s1</span> <span class="o">-</span> <span class="n">w_s2</span><span class="p">)</span>
+
+    <span class="c1"># Check secular approximation</span>
+    <span class="k">if</span> <span class="n">delta_sec</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+
+        <span class="c1"># Keep non-secular terms if specified (and semiclassical relaxation theory is used)</span>
+        <span class="k">if</span> <span class="n">keep_non_secular</span> <span class="ow">and</span> <span class="n">_settings</span><span class="o">.</span><span class="n">RELAXATION_THEORY</span> <span class="o">==</span> <span class="s1">'sc'</span><span class="p">:</span>
+
+            <span class="c1"># Spectral density function with argument defined by the second interaction</span>
+            <span class="n">argument</span> <span class="o">=</span> <span class="n">q</span><span class="o">*</span><span class="n">w_s2</span>
+            <span class="n">J</span> <span class="o">=</span> <span class="n">J_w</span><span class="p">(</span><span class="n">alpha1</span><span class="p">,</span> <span class="n">alpha2</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">argument</span><span class="p">)</span>
+
+            <span class="k">return</span> <span class="n">sop_R_term</span><span class="p">(</span><span class="n">op_T_left</span><span class="p">,</span> <span class="n">J</span><span class="p">,</span> <span class="n">op_T_right</span><span class="p">)</span>
+
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">smp</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">op_T_left</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">op_T_right</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+    
+    <span class="k">else</span><span class="p">:</span>
+        <span class="c1"># Spectral density function with argument defined by the second interaction</span>
+        <span class="n">argument</span> <span class="o">=</span> <span class="n">q</span><span class="o">*</span><span class="n">w_s2</span>
+        <span class="n">J</span> <span class="o">=</span> <span class="n">J_w</span><span class="p">(</span><span class="n">alpha1</span><span class="p">,</span> <span class="n">alpha2</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">argument</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">sop_R_term</span><span class="p">(</span><span class="n">op_T_left</span><span class="p">,</span> <span class="n">J</span><span class="p">,</span> <span class="n">op_T_right</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">sop_R_term_alpha_beta</span><span class="p">(</span>
+    <span class="n">l</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">q1</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">q2</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">alpha</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">beta</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">alpha_spin_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">beta_spin_name1</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">beta_spin_name2</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">op_T_left</span><span class="p">:</span> <span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">,</span>
+    <span class="n">op_T_right</span><span class="p">:</span> <span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">,</span>
+    <span class="n">keep_non_secular</span><span class="p">:</span> <span class="nb">bool</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build the term in the relaxation superoperator between a single-spin</span>
+<span class="sd">    interaction and a two-spin interaction.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    l : int</span>
+<span class="sd">        Rank of the spherical tensor operator.</span>
+<span class="sd">    q1 : int</span>
+<span class="sd">        Projection of the coupled single-spin tensor component.</span>
+<span class="sd">    q2 : int</span>
+<span class="sd">        Projection of the second rank-1 component coupled into the two-spin interaction.</span>
+<span class="sd">    alpha : str</span>
+<span class="sd">        Name of the single-spin interaction.</span>
+<span class="sd">    beta : str</span>
+<span class="sd">        Name of the two-spin interaction.</span>
+<span class="sd">    alpha_spin_name : str</span>
+<span class="sd">        Name of the spin associated with the single-spin interaction.</span>
+<span class="sd">    beta_spin_name1 : str</span>
+<span class="sd">        Name of the first spin associated with the two-spin interaction.</span>
+<span class="sd">    beta_spin_name2 : str</span>
+<span class="sd">        Name of the second spin associated with the two-spin interaction.</span>
+<span class="sd">    op_T_left : sympy.Matrix</span>
+<span class="sd">        Left spherical tensor operator.</span>
+<span class="sd">    op_T_right : sympy.Matrix</span>
+<span class="sd">        Right spherical tensor operator.</span>
+<span class="sd">    keep_non_secular : bool, optional</span>
+<span class="sd">        Whether to keep non-secular terms in the relaxation superoperator.</span>
+<span class="sd">        NOTE: Only applicable for the semiclassical relaxation theory. Default is False.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    sympy.Matrix</span>
+<span class="sd">        Term in the relaxation superoperator, or a zero matrix of matching</span>
+<span class="sd">        shape if the term is excluded by the secular approximation.</span>
+<span class="sd">    """</span>
+    <span class="n">w_s</span> <span class="o">=</span> <span class="n">w_symbol</span><span class="p">(</span><span class="n">alpha_spin_name</span><span class="p">)</span>
+    <span class="n">w_t1</span> <span class="o">=</span> <span class="n">w_symbol</span><span class="p">(</span><span class="n">beta_spin_name1</span><span class="p">)</span>
+    <span class="n">w_t2</span> <span class="o">=</span> <span class="n">w_symbol</span><span class="p">(</span><span class="n">beta_spin_name2</span><span class="p">)</span>
+    
+    <span class="n">delta_sec</span> <span class="o">=</span> <span class="p">(</span><span class="n">q1</span><span class="o">+</span><span class="n">q2</span><span class="p">)</span><span class="o">*</span><span class="n">w_s</span> <span class="o">-</span> <span class="n">q1</span><span class="o">*</span><span class="n">w_t1</span> <span class="o">-</span> <span class="n">q2</span><span class="o">*</span><span class="n">w_t2</span>
+
+    <span class="k">if</span> <span class="n">delta_sec</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+
+        <span class="k">if</span> <span class="n">keep_non_secular</span> <span class="ow">and</span> <span class="n">_settings</span><span class="o">.</span><span class="n">RELAXATION_THEORY</span> <span class="o">==</span> <span class="s1">'sc'</span><span class="p">:</span>
+
+            <span class="n">argument</span> <span class="o">=</span> <span class="n">q1</span><span class="o">*</span><span class="n">w_t1</span> <span class="o">+</span> <span class="n">q2</span><span class="o">*</span><span class="n">w_t2</span>
+            <span class="n">J</span> <span class="o">=</span> <span class="n">J_w</span><span class="p">(</span><span class="n">alpha</span><span class="p">,</span> <span class="n">beta</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">argument</span><span class="p">)</span>
+
+            <span class="k">return</span> <span class="n">sop_R_term</span><span class="p">(</span><span class="n">op_T_left</span><span class="p">,</span> <span class="n">J</span><span class="p">,</span> <span class="n">op_T_right</span><span class="p">)</span> <span class="o">*</span> <span class="n">CG</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">q1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">q2</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="p">(</span><span class="n">q1</span><span class="o">+</span><span class="n">q2</span><span class="p">))</span><span class="o">.</span><span class="n">doit</span><span class="p">()</span>
+        
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">smp</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">op_T_left</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">op_T_right</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+    
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">argument</span> <span class="o">=</span> <span class="n">q1</span><span class="o">*</span><span class="n">w_t1</span> <span class="o">+</span> <span class="n">q2</span><span class="o">*</span><span class="n">w_t2</span>
+        <span class="n">J</span> <span class="o">=</span> <span class="n">J_w</span><span class="p">(</span><span class="n">alpha</span><span class="p">,</span> <span class="n">beta</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">argument</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">sop_R_term</span><span class="p">(</span><span class="n">op_T_left</span><span class="p">,</span> <span class="n">J</span><span class="p">,</span> <span class="n">op_T_right</span><span class="p">)</span> <span class="o">*</span> <span class="n">CG</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">q1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">q2</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="p">(</span><span class="n">q1</span><span class="o">+</span><span class="n">q2</span><span class="p">))</span><span class="o">.</span><span class="n">doit</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">sop_R_term_beta_alpha</span><span class="p">(</span>
+    <span class="n">l</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">q1</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">q2</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">beta</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">alpha</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">beta_spin_name1</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">beta_spin_name2</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">alpha_spin_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">op_T_left</span><span class="p">:</span> <span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">,</span>
+    <span class="n">op_T_right</span><span class="p">:</span> <span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">,</span>
+    <span class="n">keep_non_secular</span><span class="p">:</span> <span class="nb">bool</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build the term in the relaxation superoperator between a two-spin</span>
+<span class="sd">    interaction and a single-spin interaction.</span>
+
+<span class="sd">    See `sop_R_term_alpha_beta` for the parameter and return structure</span>
+<span class="sd">    (with `beta`/`alpha` interaction order swapped accordingly).</span>
+<span class="sd">    """</span>
+    <span class="n">w_t1</span> <span class="o">=</span> <span class="n">w_symbol</span><span class="p">(</span><span class="n">beta_spin_name1</span><span class="p">)</span>
+    <span class="n">w_t2</span> <span class="o">=</span> <span class="n">w_symbol</span><span class="p">(</span><span class="n">beta_spin_name2</span><span class="p">)</span>
+    <span class="n">w_s</span> <span class="o">=</span> <span class="n">w_symbol</span><span class="p">(</span><span class="n">alpha_spin_name</span><span class="p">)</span>
+
+    <span class="n">delta_sec</span> <span class="o">=</span> <span class="n">q1</span><span class="o">*</span><span class="n">w_t1</span> <span class="o">+</span> <span class="n">q2</span><span class="o">*</span><span class="n">w_t2</span> <span class="o">-</span> <span class="p">(</span><span class="n">q1</span><span class="o">+</span><span class="n">q2</span><span class="p">)</span><span class="o">*</span><span class="n">w_s</span>
+
+    <span class="k">if</span> <span class="n">delta_sec</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+
+        <span class="k">if</span> <span class="n">keep_non_secular</span> <span class="ow">and</span> <span class="n">_settings</span><span class="o">.</span><span class="n">RELAXATION_THEORY</span> <span class="o">==</span> <span class="s1">'sc'</span><span class="p">:</span>
+
+            <span class="n">argument</span> <span class="o">=</span> <span class="p">(</span><span class="n">q1</span><span class="o">+</span><span class="n">q2</span><span class="p">)</span><span class="o">*</span><span class="n">w_s</span>
+            <span class="n">J</span> <span class="o">=</span> <span class="n">J_w</span><span class="p">(</span><span class="n">beta</span><span class="p">,</span> <span class="n">alpha</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">argument</span><span class="p">)</span>
+
+            <span class="k">return</span> <span class="n">sop_R_term</span><span class="p">(</span><span class="n">op_T_left</span><span class="p">,</span> <span class="n">J</span><span class="p">,</span> <span class="n">op_T_right</span><span class="p">)</span> <span class="o">*</span> <span class="n">CG</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">q1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">q2</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="p">(</span><span class="n">q1</span><span class="o">+</span><span class="n">q2</span><span class="p">))</span><span class="o">.</span><span class="n">doit</span><span class="p">()</span>
+        
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">smp</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">op_T_left</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">op_T_right</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+    
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">argument</span> <span class="o">=</span> <span class="p">(</span><span class="n">q1</span><span class="o">+</span><span class="n">q2</span><span class="p">)</span><span class="o">*</span><span class="n">w_s</span>
+        <span class="n">J</span> <span class="o">=</span> <span class="n">J_w</span><span class="p">(</span><span class="n">beta</span><span class="p">,</span> <span class="n">alpha</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">argument</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">sop_R_term</span><span class="p">(</span><span class="n">op_T_left</span><span class="p">,</span> <span class="n">J</span><span class="p">,</span> <span class="n">op_T_right</span><span class="p">)</span> <span class="o">*</span> <span class="n">CG</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">q1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">q2</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="p">(</span><span class="n">q1</span><span class="o">+</span><span class="n">q2</span><span class="p">))</span><span class="o">.</span><span class="n">doit</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">sop_R_term_beta_beta</span><span class="p">(</span>
+    <span class="n">l</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">q1_t1</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">q2_t1</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">q1_t2</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">q2_t2</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">beta1</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">beta2</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">beta1_spin_name1</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">beta1_spin_name2</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">beta2_spin_name1</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">beta2_spin_name2</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">op_T_left</span><span class="p">:</span> <span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">,</span>
+    <span class="n">op_T_right</span><span class="p">:</span> <span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">,</span>
+    <span class="n">keep_non_secular</span><span class="p">:</span> <span class="nb">bool</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build the term in the relaxation superoperator between two two-spin interactions.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    l : int</span>
+<span class="sd">        Rank of the spherical tensor operator.</span>
+<span class="sd">    q1_t1 : int</span>
+<span class="sd">        Projection of the first rank-1 component coupled into the first two-spin interaction.</span>
+<span class="sd">    q2_t1 : int</span>
+<span class="sd">        Projection of the second rank-1 component coupled into the first two-spin interaction.</span>
+<span class="sd">    q1_t2 : int</span>
+<span class="sd">        Projection of the first rank-1 component coupled into the second two-spin interaction.</span>
+<span class="sd">    q2_t2 : int</span>
+<span class="sd">        Projection of the second rank-1 component coupled into the second two-spin interaction.</span>
+<span class="sd">    beta1 : str</span>
+<span class="sd">        Name of the first two-spin interaction.</span>
+<span class="sd">    beta2 : str</span>
+<span class="sd">        Name of the second two-spin interaction.</span>
+<span class="sd">    beta1_spin_name1 : str</span>
+<span class="sd">        Name of the first spin associated with the first two-spin interaction.</span>
+<span class="sd">    beta1_spin_name2 : str</span>
+<span class="sd">        Name of the second spin associated with the first two-spin interaction.</span>
+<span class="sd">    beta2_spin_name1 : str</span>
+<span class="sd">        Name of the first spin associated with the second two-spin interaction.</span>
+<span class="sd">    beta2_spin_name2 : str</span>
+<span class="sd">        Name of the second spin associated with the second two-spin interaction.</span>
+<span class="sd">    op_T_left : sympy.Matrix</span>
+<span class="sd">        Left spherical tensor operator.</span>
+<span class="sd">    op_T_right : sympy.Matrix</span>
+<span class="sd">        Right spherical tensor operator.</span>
+<span class="sd">    keep_non_secular : bool, optional</span>
+<span class="sd">        Whether to keep non-secular terms in the relaxation superoperator.</span>
+<span class="sd">        NOTE: Only applicable for the semiclassical relaxation theory. Default is False.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    sympy.Matrix</span>
+<span class="sd">        Term in the relaxation superoperator, or a zero matrix of matching</span>
+<span class="sd">        shape if the term is excluded by the secular approximation.</span>
+<span class="sd">    """</span>
+    <span class="n">w1_t1</span> <span class="o">=</span> <span class="n">w_symbol</span><span class="p">(</span><span class="n">beta1_spin_name1</span><span class="p">)</span>
+    <span class="n">w1_t2</span> <span class="o">=</span> <span class="n">w_symbol</span><span class="p">(</span><span class="n">beta1_spin_name2</span><span class="p">)</span>
+    <span class="n">w2_t1</span> <span class="o">=</span> <span class="n">w_symbol</span><span class="p">(</span><span class="n">beta2_spin_name1</span><span class="p">)</span>
+    <span class="n">w2_t2</span> <span class="o">=</span> <span class="n">w_symbol</span><span class="p">(</span><span class="n">beta2_spin_name2</span><span class="p">)</span>
+
+    <span class="n">delta_sec</span> <span class="o">=</span> <span class="n">q1_t1</span><span class="o">*</span><span class="n">w1_t1</span> <span class="o">+</span> <span class="n">q2_t1</span><span class="o">*</span><span class="n">w1_t2</span> <span class="o">-</span> <span class="n">q1_t2</span><span class="o">*</span><span class="n">w2_t1</span> <span class="o">-</span> <span class="n">q2_t2</span><span class="o">*</span><span class="n">w2_t2</span>
+    
+    <span class="k">if</span> <span class="n">delta_sec</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+
+        <span class="k">if</span> <span class="n">keep_non_secular</span> <span class="ow">and</span> <span class="n">_settings</span><span class="o">.</span><span class="n">RELAXATION_THEORY</span> <span class="o">==</span> <span class="s1">'sc'</span><span class="p">:</span>
+
+            <span class="c1"># Spectral density function with argument defined by the second interaction</span>
+            <span class="n">argument</span> <span class="o">=</span> <span class="n">q1_t2</span><span class="o">*</span><span class="n">w2_t1</span> <span class="o">+</span> <span class="n">q2_t2</span><span class="o">*</span><span class="n">w2_t2</span>
+            <span class="n">J</span> <span class="o">=</span> <span class="n">J_w</span><span class="p">(</span><span class="n">beta1</span><span class="p">,</span> <span class="n">beta2</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">argument</span><span class="p">)</span>
+
+            <span class="k">return</span> <span class="n">sop_R_term</span><span class="p">(</span><span class="n">op_T_left</span><span class="p">,</span> <span class="n">J</span><span class="p">,</span> <span class="n">op_T_right</span><span class="p">)</span> <span class="o">*</span> <span class="n">CG</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">q1_t1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">q2_t1</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="p">(</span><span class="n">q1_t1</span><span class="o">+</span><span class="n">q2_t1</span><span class="p">))</span><span class="o">.</span><span class="n">doit</span><span class="p">()</span>\
+                                                        <span class="o">*</span> <span class="n">CG</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">q1_t2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">q2_t2</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="p">(</span><span class="n">q1_t2</span><span class="o">+</span><span class="n">q2_t2</span><span class="p">))</span><span class="o">.</span><span class="n">doit</span><span class="p">()</span>
+        
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">smp</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">op_T_left</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">op_T_right</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+    
+    <span class="k">else</span><span class="p">:</span>
+        <span class="c1"># Spectral density function with argument defined by the second interaction</span>
+        <span class="n">argument</span> <span class="o">=</span> <span class="n">q1_t2</span><span class="o">*</span><span class="n">w2_t1</span> <span class="o">+</span> <span class="n">q2_t2</span><span class="o">*</span><span class="n">w2_t2</span>
+        <span class="n">J</span> <span class="o">=</span> <span class="n">J_w</span><span class="p">(</span><span class="n">beta1</span><span class="p">,</span> <span class="n">beta2</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">argument</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">sop_R_term</span><span class="p">(</span><span class="n">op_T_left</span><span class="p">,</span> <span class="n">J</span><span class="p">,</span> <span class="n">op_T_right</span><span class="p">)</span> <span class="o">*</span> <span class="n">CG</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">q1_t1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">q2_t1</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="p">(</span><span class="n">q1_t1</span><span class="o">+</span><span class="n">q2_t1</span><span class="p">))</span><span class="o">.</span><span class="n">doit</span><span class="p">()</span>\
+                                                    <span class="o">*</span> <span class="n">CG</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">q1_t2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">q2_t2</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="p">(</span><span class="n">q1_t2</span><span class="o">+</span><span class="n">q2_t2</span><span class="p">))</span><span class="o">.</span><span class="n">doit</span><span class="p">()</span>
+
+
+<div class="viewcode-block" id="sop_R">
+<a class="viewcode-back" href="../../../api.html#rela2x.sop_R">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">sop_R</span><span class="p">(</span>
+    <span class="n">spin_operators</span><span class="p">:</span> <span class="n">SpinOperators</span><span class="p">,</span>
+    <span class="n">incoherent_interactions</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span>
+    <span class="n">keep_non_secular</span><span class="p">:</span> <span class="nb">bool</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Compute the matrix representation of the relaxation superoperator in Liouville space.</span>
+
+<span class="sd">    NOTE: This is the implementation of the main equations in</span>
+<span class="sd">    https://doi.org/10.1016/j.jmr.2024.107828, summing the alpha-alpha,</span>
+<span class="sd">    alpha-beta, beta-alpha and beta-beta contributions (see `sop_R_term_alpha_alpha`,</span>
+<span class="sd">    `sop_R_term_alpha_beta`, `sop_R_term_beta_alpha` and `sop_R_term_beta_beta`)</span>
+<span class="sd">    over every pair of mechanisms in `incoherent_interactions`.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spin_operators : SpinOperators</span>
+<span class="sd">        Spin system for which to compute the relaxation superoperator.</span>
+<span class="sd">    incoherent_interactions : dict</span>
+<span class="sd">        Dictionary of incoherent interactions (see README.md for the required format).</span>
+<span class="sd">    keep_non_secular : bool, optional</span>
+<span class="sd">        Whether to keep non-secular terms in the relaxation superoperator.</span>
+<span class="sd">        NOTE: Only applicable for the semiclassical relaxation theory. Default is False.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    R_final : sympy.Matrix</span>
+<span class="sd">        Matrix representation of the relaxation superoperator in Liouville space.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If `incoherent_interactions` specifies an interaction dictionary that</span>
+<span class="sd">        is not of the format described in README.md.</span>
+<span class="sd">    """</span>
+    <span class="c1"># Record the start time for status reporting.</span>
+    <span class="n">time_start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+
+    <span class="c1"># Initialize the relaxation superoperator.</span>
+    <span class="n">R_final</span> <span class="o">=</span> <span class="n">smp</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">spin_operators</span><span class="o">.</span><span class="n">N_states</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">N_states</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="nb">complex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="c1"># Prepare coupling vector for linear interactions</span>
+    <span class="c1"># NOTE: assumed always along z-axis (the magnetic field direction)</span>
+    <span class="n">T_vector</span> <span class="o">=</span> <span class="n">vector_to_spherical_tensor</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+
+    <span class="n">status</span><span class="p">(</span><span class="s1">'Computing R for incoherent interaction pairs...'</span><span class="p">)</span>
+
+    <span class="c1"># Loop over all mechanism pairs</span>
+    <span class="k">for</span> <span class="n">mechanism1</span><span class="p">,</span> <span class="n">properties1</span> <span class="ow">in</span> <span class="n">incoherent_interactions</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">for</span> <span class="n">mechanism2</span><span class="p">,</span> <span class="n">properties2</span> <span class="ow">in</span> <span class="n">incoherent_interactions</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+
+            <span class="c1"># Single-spin single-spin mechanism pair</span>
+            <span class="k">if</span> <span class="n">properties1</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'1'</span> <span class="ow">and</span> <span class="n">properties2</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'1'</span><span class="p">:</span>
+
+                <span class="c1"># Lists of coupling strengths, list indices stand for the spin indices</span>
+                <span class="c1"># NOTE: Coupling strength is always 0 or 1 for the symbolic relaxation superoperator</span>
+                <span class="n">coupling_strengths1</span> <span class="o">=</span> <span class="n">properties1</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+                <span class="n">coupling_strengths2</span> <span class="o">=</span> <span class="n">properties2</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+
+                <span class="c1"># Lists of ranks</span>
+                <span class="n">ranks1</span> <span class="o">=</span> <span class="n">properties1</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+                <span class="n">ranks2</span> <span class="o">=</span> <span class="n">properties2</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+
+                <span class="c1"># Commom rank, Hubbard's approximation</span>
+                <span class="n">ls</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">ranks1</span><span class="p">)</span> <span class="o">&amp;</span> <span class="nb">set</span><span class="p">(</span><span class="n">ranks2</span><span class="p">))</span>
+
+                <span class="c1"># Loop over all interactions pairs</span>
+                <span class="k">for</span> <span class="n">spin_1_index</span><span class="p">,</span> <span class="n">coupling_strength_1</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">coupling_strengths1</span><span class="p">):</span>
+                    <span class="k">if</span> <span class="n">coupling_strength_1</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+
+                        <span class="k">for</span> <span class="n">spin_2_index</span><span class="p">,</span> <span class="n">coupling_strength_2</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">coupling_strengths2</span><span class="p">):</span>
+                            <span class="k">if</span> <span class="n">coupling_strength_2</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+
+                                <span class="c1"># Interaction names</span>
+                                <span class="n">intr_name1</span> <span class="o">=</span> <span class="n">mechanism1</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">spin_1_index</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+                                <span class="n">intr_name2</span> <span class="o">=</span> <span class="n">mechanism2</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">spin_2_index</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+                                <span class="n">status</span><span class="p">(</span><span class="sa">f</span><span class="s1">'  </span><span class="si">{</span><span class="n">intr_name1</span><span class="si">}</span><span class="s1"> * </span><span class="si">{</span><span class="n">intr_name2</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+
+                                <span class="c1"># Handle chemically equivalent (homonuclear) spins</span>
+                                <span class="n">spin_1_name</span> <span class="o">=</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">spin_system</span><span class="p">[</span><span class="n">spin_1_index</span><span class="p">]</span>
+                                <span class="n">spin_2_name</span> <span class="o">=</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">spin_system</span><span class="p">[</span><span class="n">spin_2_index</span><span class="p">]</span>
+
+                                <span class="c1"># Loop over all common ranks and components</span>
+                                <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="n">ls</span><span class="p">:</span>
+                                    <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="o">-</span><span class="n">l</span><span class="p">,</span> <span class="n">l</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+
+                                        <span class="c1"># Check if linear or quadratic interaction</span>
+                                        <span class="k">if</span> <span class="n">properties1</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'L'</span><span class="p">:</span>
+                                            <span class="n">T_left</span> <span class="o">=</span> <span class="n">op_T_coupled_lq</span><span class="p">(</span><span class="n">spin_operators</span><span class="o">.</span><span class="n">T</span><span class="p">[</span><span class="n">spin_1_index</span><span class="p">],</span> <span class="n">T_vector</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">q</span><span class="p">)</span>
+                                        <span class="k">elif</span> <span class="n">properties1</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'Q'</span><span class="p">:</span>
+                                            <span class="n">T_left</span> <span class="o">=</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">T</span><span class="p">[</span><span class="n">spin_1_index</span><span class="p">][</span><span class="n">l</span><span class="p">,</span> <span class="n">q</span><span class="p">]</span>
+
+                                        <span class="k">if</span> <span class="n">properties2</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'L'</span><span class="p">:</span>
+                                            <span class="n">T_right</span> <span class="o">=</span> <span class="n">op_T_coupled_lq</span><span class="p">(</span><span class="n">spin_operators</span><span class="o">.</span><span class="n">T</span><span class="p">[</span><span class="n">spin_2_index</span><span class="p">],</span> <span class="n">T_vector</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">q</span><span class="p">)</span>
+                                        <span class="k">elif</span> <span class="n">properties2</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'Q'</span><span class="p">:</span>
+                                            <span class="n">T_right</span> <span class="o">=</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">T</span><span class="p">[</span><span class="n">spin_2_index</span><span class="p">][</span><span class="n">l</span><span class="p">,</span> <span class="n">q</span><span class="p">]</span>
+
+                                        <span class="n">R_term</span> <span class="o">=</span> <span class="n">sop_R_term_alpha_alpha</span><span class="p">(</span>
+                                            <span class="n">l</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">intr_name1</span><span class="p">,</span> <span class="n">intr_name2</span><span class="p">,</span>
+                                            <span class="n">spin_1_name</span><span class="p">,</span> <span class="n">spin_2_name</span><span class="p">,</span> <span class="n">T_left</span><span class="p">,</span> <span class="n">T_right</span><span class="p">,</span>
+                                            <span class="n">keep_non_secular</span><span class="o">=</span><span class="n">keep_non_secular</span><span class="p">)</span>
+
+                                        <span class="c1"># Add the relaxation superoperator term to the relaxation superoperator</span>
+                                        <span class="n">R_final</span> <span class="o">+=</span> <span class="n">R_term</span>
+
+            <span class="c1"># Single-spin two-spin mechanism pair</span>
+            <span class="k">elif</span> <span class="n">properties1</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'1'</span> <span class="ow">and</span> <span class="n">properties2</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'2'</span><span class="p">:</span>
+                
+                <span class="c1"># List of coupling strengths and coupling-strength matrix</span>
+                <span class="n">coupling_strengths1</span> <span class="o">=</span> <span class="n">properties1</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+                <span class="n">coupling_strengths_matrix2</span> <span class="o">=</span> <span class="n">properties2</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+
+                <span class="n">ranks1</span> <span class="o">=</span> <span class="n">properties1</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+                <span class="n">ranks2</span> <span class="o">=</span> <span class="n">properties2</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+
+                <span class="n">ls</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">ranks1</span><span class="p">)</span> <span class="o">&amp;</span> <span class="nb">set</span><span class="p">(</span><span class="n">ranks2</span><span class="p">))</span>
+
+                <span class="c1"># Loop over all interactions pairs (now including the coupling-strength matrix)</span>
+                <span class="k">for</span> <span class="n">spin_1_index</span><span class="p">,</span> <span class="n">coupling_strength_1</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">coupling_strengths1</span><span class="p">):</span>
+                    <span class="k">if</span> <span class="n">coupling_strength_1</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+
+                        <span class="k">for</span> <span class="p">(</span><span class="n">spin_2_index_i</span><span class="p">,</span> <span class="n">spin_2_index_j</span><span class="p">),</span> <span class="n">coupling_strength_2</span> \
+                                <span class="ow">in</span> <span class="n">upper_triangle_enumerate</span><span class="p">(</span><span class="n">coupling_strengths_matrix2</span><span class="p">):</span>
+                            <span class="k">if</span> <span class="n">coupling_strength_2</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+
+                                <span class="c1"># Interaction names</span>
+                                <span class="n">intr_name1</span> <span class="o">=</span> <span class="n">mechanism1</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">spin_1_index</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+                                <span class="n">intr_name2</span> <span class="o">=</span> <span class="n">mechanism2</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">spin_2_index_i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">spin_2_index_j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+                                <span class="n">status</span><span class="p">(</span><span class="sa">f</span><span class="s1">'  </span><span class="si">{</span><span class="n">intr_name1</span><span class="si">}</span><span class="s1"> * </span><span class="si">{</span><span class="n">intr_name2</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+
+                                <span class="c1"># Handle chemically equivalent (homonuclear) spins</span>
+                                <span class="n">spin_1_name</span> <span class="o">=</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">spin_system</span><span class="p">[</span><span class="n">spin_1_index</span><span class="p">]</span>
+                                <span class="n">spin_2_name_i</span> <span class="o">=</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">spin_system</span><span class="p">[</span><span class="n">spin_2_index_i</span><span class="p">]</span>
+                                <span class="n">spin_2_name_j</span> <span class="o">=</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">spin_system</span><span class="p">[</span><span class="n">spin_2_index_j</span><span class="p">]</span>
+
+                                <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="n">ls</span><span class="p">:</span>
+                                    <span class="c1"># Loop over q1 and q2 values in the symbolic case</span>
+                                    <span class="k">for</span> <span class="n">q1</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">):</span>
+                                        <span class="k">for</span> <span class="n">q2</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">):</span>
+
+                                            <span class="c1"># Clebsch-Gordan restriction</span>
+                                            <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">q1</span> <span class="o">+</span> <span class="n">q2</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">l</span><span class="p">:</span>
+
+                                                <span class="k">if</span> <span class="n">properties1</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'L'</span><span class="p">:</span>
+                                                    <span class="n">T_left</span> <span class="o">=</span> <span class="n">op_T_coupled_lq</span><span class="p">(</span>
+                                                        <span class="n">spin_operators</span><span class="o">.</span><span class="n">T</span><span class="p">[</span><span class="n">spin_1_index</span><span class="p">],</span>
+                                                        <span class="n">T_vector</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="p">(</span><span class="n">q1</span> <span class="o">+</span> <span class="n">q2</span><span class="p">))</span>
+                                                <span class="k">elif</span> <span class="n">properties1</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'Q'</span><span class="p">:</span>
+                                                    <span class="n">T_left</span> <span class="o">=</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">T</span><span class="p">[</span><span class="n">spin_1_index</span><span class="p">][</span><span class="n">l</span><span class="p">,</span> <span class="p">(</span><span class="n">q1</span> <span class="o">+</span> <span class="n">q2</span><span class="p">)]</span>
+
+                                                <span class="c1"># Interaction 2 is always bilinear if type is '2'</span>
+                                                <span class="n">T_right_i</span> <span class="o">=</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">T</span><span class="p">[</span><span class="n">spin_2_index_i</span><span class="p">]</span>
+                                                <span class="n">T_right_j</span> <span class="o">=</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">T</span><span class="p">[</span><span class="n">spin_2_index_j</span><span class="p">]</span>
+                                                <span class="n">T_right</span> <span class="o">=</span> <span class="n">T_right_i</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="n">q1</span><span class="p">]</span> <span class="o">@</span> <span class="n">T_right_j</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="n">q2</span><span class="p">]</span>
+
+                                                <span class="n">R_term</span> <span class="o">=</span> <span class="n">sop_R_term_alpha_beta</span><span class="p">(</span>
+                                                    <span class="n">l</span><span class="p">,</span> <span class="n">q1</span><span class="p">,</span> <span class="n">q2</span><span class="p">,</span> <span class="n">intr_name1</span><span class="p">,</span> <span class="n">intr_name2</span><span class="p">,</span>
+                                                    <span class="n">spin_1_name</span><span class="p">,</span> <span class="n">spin_2_name_i</span><span class="p">,</span> <span class="n">spin_2_name_j</span><span class="p">,</span>
+                                                    <span class="n">T_left</span><span class="p">,</span> <span class="n">T_right</span><span class="p">,</span>
+                                                    <span class="n">keep_non_secular</span><span class="o">=</span><span class="n">keep_non_secular</span><span class="p">)</span>
+                                                <span class="n">R_final</span> <span class="o">+=</span> <span class="n">R_term</span>
+
+            <span class="c1"># Double-spin single-spin mechanism pair</span>
+            <span class="k">elif</span> <span class="n">properties1</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'2'</span> <span class="ow">and</span> <span class="n">properties2</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'1'</span><span class="p">:</span>
+                    
+                <span class="n">coupling_strengths_matrix1</span> <span class="o">=</span> <span class="n">properties1</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+                <span class="n">coupling_strengths2</span> <span class="o">=</span> <span class="n">properties2</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+
+                <span class="n">ranks1</span> <span class="o">=</span> <span class="n">properties1</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+                <span class="n">ranks2</span> <span class="o">=</span> <span class="n">properties2</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+
+                <span class="n">ls</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">ranks1</span><span class="p">)</span> <span class="o">&amp;</span> <span class="nb">set</span><span class="p">(</span><span class="n">ranks2</span><span class="p">))</span>
+
+                <span class="k">for</span> <span class="p">(</span><span class="n">spin_1_index_i</span><span class="p">,</span> <span class="n">spin_1_index_j</span><span class="p">),</span> <span class="n">coupling_strength_1</span> \
+                        <span class="ow">in</span> <span class="n">upper_triangle_enumerate</span><span class="p">(</span><span class="n">coupling_strengths_matrix1</span><span class="p">):</span>
+                    <span class="k">if</span> <span class="n">coupling_strength_1</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+
+                        <span class="k">for</span> <span class="n">spin_2_index</span><span class="p">,</span> <span class="n">coupling_strength_2</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">coupling_strengths2</span><span class="p">):</span>
+                            <span class="k">if</span> <span class="n">coupling_strength_2</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+
+                                <span class="c1"># Interaction names</span>
+                                <span class="n">intr_name1</span> <span class="o">=</span> <span class="n">mechanism1</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">spin_1_index_i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">spin_1_index_j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+                                <span class="n">intr_name2</span> <span class="o">=</span> <span class="n">mechanism2</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">spin_2_index</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+                                <span class="n">status</span><span class="p">(</span><span class="sa">f</span><span class="s1">'  </span><span class="si">{</span><span class="n">intr_name1</span><span class="si">}</span><span class="s1"> * </span><span class="si">{</span><span class="n">intr_name2</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+
+                                <span class="c1"># Handle chemically equivalent (homonuclear) spins</span>
+                                <span class="n">spin_1_name_i</span> <span class="o">=</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">spin_system</span><span class="p">[</span><span class="n">spin_1_index_i</span><span class="p">]</span>
+                                <span class="n">spin_1_name_j</span> <span class="o">=</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">spin_system</span><span class="p">[</span><span class="n">spin_1_index_j</span><span class="p">]</span>
+                                <span class="n">spin_2_name</span> <span class="o">=</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">spin_system</span><span class="p">[</span><span class="n">spin_2_index</span><span class="p">]</span>
+
+                                <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="n">ls</span><span class="p">:</span>
+                                    <span class="k">for</span> <span class="n">q1</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">):</span>
+                                        <span class="k">for</span> <span class="n">q2</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">):</span>
+
+                                            <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">q1</span> <span class="o">+</span> <span class="n">q2</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">l</span><span class="p">:</span>
+                                            
+                                                <span class="n">T_left_i</span> <span class="o">=</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">T</span><span class="p">[</span><span class="n">spin_1_index_i</span><span class="p">]</span>
+                                                <span class="n">T_left_j</span> <span class="o">=</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">T</span><span class="p">[</span><span class="n">spin_1_index_j</span><span class="p">]</span>
+                                                <span class="n">T_left</span> <span class="o">=</span> <span class="n">T_left_i</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="n">q1</span><span class="p">]</span> <span class="o">@</span> <span class="n">T_left_j</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="n">q2</span><span class="p">]</span>
+
+                                                <span class="k">if</span> <span class="n">properties2</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'L'</span><span class="p">:</span>
+                                                    <span class="n">T_right</span> <span class="o">=</span> <span class="n">op_T_coupled_lq</span><span class="p">(</span>
+                                                        <span class="n">spin_operators</span><span class="o">.</span><span class="n">T</span><span class="p">[</span><span class="n">spin_2_index</span><span class="p">],</span>
+                                                        <span class="n">T_vector</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="p">(</span><span class="n">q1</span> <span class="o">+</span> <span class="n">q2</span><span class="p">))</span>
+                                                <span class="k">elif</span> <span class="n">properties2</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'Q'</span><span class="p">:</span>
+                                                    <span class="n">T_right</span> <span class="o">=</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">T</span><span class="p">[</span><span class="n">spin_2_index</span><span class="p">][</span><span class="n">l</span><span class="p">,</span> <span class="p">(</span><span class="n">q1</span> <span class="o">+</span> <span class="n">q2</span><span class="p">)]</span>
+
+                                                <span class="n">R_term</span> <span class="o">=</span> <span class="n">sop_R_term_beta_alpha</span><span class="p">(</span>
+                                                    <span class="n">l</span><span class="p">,</span> <span class="n">q1</span><span class="p">,</span> <span class="n">q2</span><span class="p">,</span> <span class="n">intr_name1</span><span class="p">,</span> <span class="n">intr_name2</span><span class="p">,</span>
+                                                    <span class="n">spin_1_name_i</span><span class="p">,</span> <span class="n">spin_1_name_j</span><span class="p">,</span> <span class="n">spin_2_name</span><span class="p">,</span>
+                                                    <span class="n">T_left</span><span class="p">,</span> <span class="n">T_right</span><span class="p">,</span>
+                                                    <span class="n">keep_non_secular</span><span class="o">=</span><span class="n">keep_non_secular</span><span class="p">)</span>
+                                                <span class="n">R_final</span> <span class="o">+=</span> <span class="n">R_term</span>
+
+            <span class="c1"># Double-spin two-spin mechanism pair</span>
+            <span class="k">elif</span> <span class="n">properties1</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'2'</span> <span class="ow">and</span> <span class="n">properties2</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'2'</span><span class="p">:</span>
+                
+                <span class="n">coupling_strengths_matrix1</span> <span class="o">=</span> <span class="n">properties1</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+                <span class="n">coupling_strengths_matrix2</span> <span class="o">=</span> <span class="n">properties2</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+
+                <span class="n">ranks1</span> <span class="o">=</span> <span class="n">properties1</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+                <span class="n">ranks2</span> <span class="o">=</span> <span class="n">properties2</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+
+                <span class="n">ls</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">ranks1</span><span class="p">)</span> <span class="o">&amp;</span> <span class="nb">set</span><span class="p">(</span><span class="n">ranks2</span><span class="p">))</span>
+
+                <span class="k">for</span> <span class="p">(</span><span class="n">spin_1_index_i</span><span class="p">,</span> <span class="n">spin_1_index_j</span><span class="p">),</span> <span class="n">coupling_strength_1</span> \
+                        <span class="ow">in</span> <span class="n">upper_triangle_enumerate</span><span class="p">(</span><span class="n">coupling_strengths_matrix1</span><span class="p">):</span>
+                    <span class="k">if</span> <span class="n">coupling_strength_1</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+
+                        <span class="k">for</span> <span class="p">(</span><span class="n">spin_2_index_i</span><span class="p">,</span> <span class="n">spin_2_index_j</span><span class="p">),</span> <span class="n">coupling_strength_2</span> \
+                                <span class="ow">in</span> <span class="n">upper_triangle_enumerate</span><span class="p">(</span><span class="n">coupling_strengths_matrix2</span><span class="p">):</span>
+                            <span class="k">if</span> <span class="n">coupling_strength_2</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+
+                                <span class="c1"># Interaction names</span>
+                                <span class="n">intr_name1</span> <span class="o">=</span> <span class="n">mechanism1</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">spin_1_index_i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">spin_1_index_j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+                                <span class="n">intr_name2</span> <span class="o">=</span> <span class="n">mechanism2</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">spin_2_index_i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">spin_2_index_j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+                                <span class="n">status</span><span class="p">(</span><span class="sa">f</span><span class="s1">'  </span><span class="si">{</span><span class="n">intr_name1</span><span class="si">}</span><span class="s1"> * </span><span class="si">{</span><span class="n">intr_name2</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+
+                                <span class="c1"># Handle chemically equivalent (homonuclear) spins</span>
+                                <span class="n">spin_1_name_i</span> <span class="o">=</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">spin_system</span><span class="p">[</span><span class="n">spin_1_index_i</span><span class="p">]</span>
+                                <span class="n">spin_1_name_j</span> <span class="o">=</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">spin_system</span><span class="p">[</span><span class="n">spin_1_index_j</span><span class="p">]</span>
+                                <span class="n">spin_2_name_i</span> <span class="o">=</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">spin_system</span><span class="p">[</span><span class="n">spin_2_index_i</span><span class="p">]</span>
+                                <span class="n">spin_2_name_j</span> <span class="o">=</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">spin_system</span><span class="p">[</span><span class="n">spin_2_index_j</span><span class="p">]</span>
+
+                                <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="n">ls</span><span class="p">:</span>
+                                    <span class="k">for</span> <span class="n">q1_d1</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">):</span>
+                                        <span class="k">for</span> <span class="n">q2_d1</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">):</span>
+                                            <span class="k">for</span> <span class="n">q1_d2</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">):</span>
+                                                <span class="k">for</span> <span class="n">q2_d2</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">):</span>
+
+                                                    <span class="c1"># Clebsch-Gordan restriction</span>
+                                                    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">q1_d1</span> <span class="o">+</span> <span class="n">q2_d1</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">l</span> \
+                                                            <span class="ow">and</span> <span class="p">(</span><span class="n">q1_d1</span> <span class="o">+</span> <span class="n">q2_d1</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="n">q1_d2</span> <span class="o">+</span> <span class="n">q2_d2</span><span class="p">):</span>
+
+                                                        <span class="n">T_left_i</span> <span class="o">=</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">T</span><span class="p">[</span><span class="n">spin_1_index_i</span><span class="p">]</span>
+                                                        <span class="n">T_left_j</span> <span class="o">=</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">T</span><span class="p">[</span><span class="n">spin_1_index_j</span><span class="p">]</span>
+                                                        <span class="n">T_left</span> <span class="o">=</span> <span class="n">T_left_i</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="n">q1_d1</span><span class="p">]</span> <span class="o">@</span> <span class="n">T_left_j</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="n">q2_d1</span><span class="p">]</span>
+
+                                                        <span class="n">T_right_i</span> <span class="o">=</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">T</span><span class="p">[</span><span class="n">spin_2_index_i</span><span class="p">]</span>
+                                                        <span class="n">T_right_j</span> <span class="o">=</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">T</span><span class="p">[</span><span class="n">spin_2_index_j</span><span class="p">]</span>
+                                                        <span class="n">T_right</span> <span class="o">=</span> <span class="n">T_right_i</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="n">q1_d2</span><span class="p">]</span> <span class="o">@</span> <span class="n">T_right_j</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="n">q2_d2</span><span class="p">]</span>
+
+                                                        <span class="n">R_term</span> <span class="o">=</span> <span class="n">sop_R_term_beta_beta</span><span class="p">(</span>
+                                                            <span class="n">l</span><span class="p">,</span> <span class="n">q1_d1</span><span class="p">,</span> <span class="n">q2_d1</span><span class="p">,</span> <span class="n">q1_d2</span><span class="p">,</span> <span class="n">q2_d2</span><span class="p">,</span>
+                                                            <span class="n">intr_name1</span><span class="p">,</span> <span class="n">intr_name2</span><span class="p">,</span>
+                                                            <span class="n">spin_1_name_i</span><span class="p">,</span> <span class="n">spin_1_name_j</span><span class="p">,</span>
+                                                            <span class="n">spin_2_name_i</span><span class="p">,</span> <span class="n">spin_2_name_j</span><span class="p">,</span>
+                                                            <span class="n">T_left</span><span class="p">,</span> <span class="n">T_right</span><span class="p">,</span>
+                                                            <span class="n">keep_non_secular</span><span class="o">=</span><span class="n">keep_non_secular</span><span class="p">)</span>
+                                                        <span class="n">R_final</span> <span class="o">+=</span> <span class="n">R_term</span>
+      
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'Invalid interaction dictionary. See README.md for details.'</span><span class="p">)</span>
+            
+    <span class="n">status</span><span class="p">(</span><span class="sa">f</span><span class="s1">'R computed in </span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">time_start</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> seconds.</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">R_final</span></div>
+
+
+
+<span class="nd">@lru_cache</span><span class="p">(</span><span class="n">maxsize</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_clebsch_gordan</span><span class="p">(</span>
+    <span class="n">q1</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">q2</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">l</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Clebsch-Gordan coefficient &lt;1 q1 1 q2 | l q1+q2&gt;.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    q1 : int</span>
+<span class="sd">        Projection of the first rank-1 component.</span>
+<span class="sd">    q2 : int</span>
+<span class="sd">        Projection of the second rank-1 component.</span>
+<span class="sd">    l : int</span>
+<span class="sd">        Coupled rank.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    sympy.Expr</span>
+<span class="sd">        Value of the coefficient.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">CG</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">q1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">q2</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">q1</span> <span class="o">+</span> <span class="n">q2</span><span class="p">)</span><span class="o">.</span><span class="n">doit</span><span class="p">()</span>
+
+
+<span class="nd">@lru_cache</span><span class="p">(</span><span class="n">maxsize</span><span class="o">=</span><span class="mi">4096</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_combine_exponentials</span><span class="p">(</span><span class="n">expression</span><span class="p">:</span> <span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Combine a sum of exponential functions into hyperbolic functions.</span>
+
+<span class="sd">    The terms of exponents x and -x are paired, a*exp(x) + b*exp(-x), which</span>
+<span class="sd">    gives 2a*sinh(x) for b = -a and 2a*cosh(x) for b = a. This is the form</span>
+<span class="sd">    `sympy.simplify` gives for the quantum correction factors of the Lindbladian</span>
+<span class="sd">    theory, obtained here much faster.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    expression : sympy.Expr</span>
+<span class="sd">        Sum of terms, each a constant or a constant times one exponential function.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    sympy.Expr</span>
+<span class="sd">        Expression of equal value.</span>
+<span class="sd">    """</span>
+    <span class="c1"># Coefficient of every distinct exponent</span>
+    <span class="n">coefficients</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="n">smp</span><span class="o">.</span><span class="n">S</span><span class="o">.</span><span class="n">Zero</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">term</span> <span class="ow">in</span> <span class="n">smp</span><span class="o">.</span><span class="n">Add</span><span class="o">.</span><span class="n">make_args</span><span class="p">(</span><span class="n">expression</span><span class="p">):</span>
+        <span class="n">coefficient</span><span class="p">,</span> <span class="n">exponential</span> <span class="o">=</span> <span class="n">term</span><span class="o">.</span><span class="n">as_independent</span><span class="p">(</span><span class="n">smp</span><span class="o">.</span><span class="n">exp</span><span class="p">,</span> <span class="n">as_Add</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">exponential</span><span class="p">,</span> <span class="n">smp</span><span class="o">.</span><span class="n">exp</span><span class="p">):</span>
+            <span class="n">coefficients</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">expand</span><span class="p">(</span><span class="n">exponential</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">])]</span> <span class="o">+=</span> <span class="n">coefficient</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">coefficients</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">S</span><span class="o">.</span><span class="n">Zero</span><span class="p">]</span> <span class="o">+=</span> <span class="n">term</span>
+
+    <span class="n">combined</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">while</span> <span class="n">coefficients</span><span class="p">:</span>
+        <span class="n">x</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="n">coefficients</span><span class="o">.</span><span class="n">popitem</span><span class="p">()</span>
+
+        <span class="c1"># Constant term</span>
+        <span class="k">if</span> <span class="n">x</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">combined</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+            <span class="k">continue</span>
+
+        <span class="c1"># Pair with the term of the opposite exponent, taking x to be the one without a leading minus sign</span>
+        <span class="n">b</span> <span class="o">=</span> <span class="n">coefficients</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="o">-</span><span class="n">x</span><span class="p">,</span> <span class="n">smp</span><span class="o">.</span><span class="n">S</span><span class="o">.</span><span class="n">Zero</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">could_extract_minus_sign</span><span class="p">():</span>
+            <span class="n">x</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="o">-</span><span class="n">x</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">a</span>
+        <span class="n">argument</span> <span class="o">=</span> <span class="n">smp</span><span class="o">.</span><span class="n">factor_terms</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">smp</span><span class="o">.</span><span class="n">expand</span><span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="n">b</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">combined</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">a</span><span class="o">*</span><span class="n">smp</span><span class="o">.</span><span class="n">sinh</span><span class="p">(</span><span class="n">argument</span><span class="p">))</span>
+        <span class="k">elif</span> <span class="n">smp</span><span class="o">.</span><span class="n">expand</span><span class="p">(</span><span class="n">a</span> <span class="o">-</span> <span class="n">b</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">combined</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">a</span><span class="o">*</span><span class="n">smp</span><span class="o">.</span><span class="n">cosh</span><span class="p">(</span><span class="n">argument</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">combined</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">a</span><span class="o">*</span><span class="n">smp</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">argument</span><span class="p">)</span> <span class="o">+</span> <span class="n">b</span><span class="o">*</span><span class="n">smp</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">argument</span><span class="p">))</span>
+
+    <span class="k">return</span> <span class="n">smp</span><span class="o">.</span><span class="n">Add</span><span class="p">(</span><span class="o">*</span><span class="n">combined</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_interaction_components</span><span class="p">(</span>
+    <span class="n">spin_system</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">incoherent_interactions</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Expand every interaction into the product operators of its spherical tensor</span>
+<span class="sd">    components.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spin_system : list of str</span>
+<span class="sd">        Nuclear isotopes of the spin system.</span>
+<span class="sd">    incoherent_interactions : dict</span>
+<span class="sd">        Dictionary of incoherent interactions (see README.md for the required format).</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    list of dict</span>
+<span class="sd">        One entry per interaction, with its `name` and its</span>
+<span class="sd">        `components`, ``{(l, q): [(coefficient, operator, frequency), ...]}``,</span>
+<span class="sd">        where `operator` is in the format of `ProductBasis`.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If the type of an interaction is not of the format described in README.md.</span>
+<span class="sd">    """</span>
+    <span class="n">interactions</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">mechanism</span><span class="p">,</span> <span class="p">(</span><span class="n">kind</span><span class="p">,</span> <span class="n">coupling_strengths</span><span class="p">,</span> <span class="n">ranks</span><span class="p">)</span> <span class="ow">in</span> <span class="n">incoherent_interactions</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+
+        <span class="c1"># Spins taking part in each interaction of the mechanism</span>
+        <span class="k">if</span> <span class="n">kind</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'1L'</span><span class="p">,</span> <span class="s1">'1Q'</span><span class="p">):</span>
+            <span class="n">targets</span> <span class="o">=</span> <span class="p">[(</span><span class="n">i</span><span class="p">,)</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">strength</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">coupling_strengths</span><span class="p">)</span> <span class="k">if</span> <span class="n">strength</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">]</span>
+        <span class="k">elif</span> <span class="n">kind</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'2'</span><span class="p">:</span>
+            <span class="n">targets</span> <span class="o">=</span> <span class="p">[</span><span class="n">pair</span> <span class="k">for</span> <span class="n">pair</span><span class="p">,</span> <span class="n">strength</span> <span class="ow">in</span> <span class="n">upper_triangle_enumerate</span><span class="p">(</span><span class="n">coupling_strengths</span><span class="p">)</span> <span class="k">if</span> <span class="n">strength</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">]</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'Invalid interaction dictionary. See README.md for details.'</span><span class="p">)</span>
+
+        <span class="k">for</span> <span class="n">spins</span> <span class="ow">in</span> <span class="n">targets</span><span class="p">:</span>
+            <span class="n">w</span> <span class="o">=</span> <span class="p">[</span><span class="n">w_symbol</span><span class="p">(</span><span class="n">spin_system</span><span class="p">[</span><span class="n">spin</span><span class="p">])</span> <span class="k">for</span> <span class="n">spin</span> <span class="ow">in</span> <span class="n">spins</span><span class="p">]</span>
+            <span class="n">components</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">list</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="nb">set</span><span class="p">(</span><span class="n">ranks</span><span class="p">):</span>
+
+                <span class="c1"># Single-spin quadratic interaction: the spherical tensor operator itself</span>
+                <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s1">'1Q'</span><span class="p">:</span>
+                    <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="o">-</span><span class="n">l</span><span class="p">,</span> <span class="n">l</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+                        <span class="n">components</span><span class="p">[</span><span class="n">l</span><span class="p">,</span> <span class="n">q</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">smp</span><span class="o">.</span><span class="n">S</span><span class="o">.</span><span class="n">One</span><span class="p">,</span> <span class="p">((</span><span class="n">spins</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">l</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="kc">False</span><span class="p">),),</span> <span class="n">q</span><span class="o">*</span><span class="n">w</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
+
+                <span class="c1"># Single-spin linear interaction: coupled with the field along the z axis</span>
+                <span class="k">elif</span> <span class="n">kind</span> <span class="o">==</span> <span class="s1">'1L'</span><span class="p">:</span>
+                    <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="o">-</span><span class="n">l</span><span class="p">,</span> <span class="n">l</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+                        <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">q</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">_clebsch_gordan</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">l</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+                            <span class="n">components</span><span class="p">[</span><span class="n">l</span><span class="p">,</span> <span class="n">q</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">_clebsch_gordan</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">l</span><span class="p">),</span> <span class="p">((</span><span class="n">spins</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="mi">1</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="kc">False</span><span class="p">),),</span> <span class="n">q</span><span class="o">*</span><span class="n">w</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
+
+                <span class="c1"># Two-spin interaction: every pair of rank-1 components coupled to (l, q1+q2)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">for</span> <span class="n">q1</span><span class="p">,</span> <span class="n">q2</span> <span class="ow">in</span> <span class="n">product</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">repeat</span><span class="o">=</span><span class="mi">2</span><span class="p">):</span>
+                        <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">q1</span> <span class="o">+</span> <span class="n">q2</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">l</span> <span class="ow">and</span> <span class="n">_clebsch_gordan</span><span class="p">(</span><span class="n">q1</span><span class="p">,</span> <span class="n">q2</span><span class="p">,</span> <span class="n">l</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+                            <span class="n">operator</span> <span class="o">=</span> <span class="p">((</span><span class="n">spins</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="mi">1</span><span class="p">,</span> <span class="n">q1</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span> <span class="p">(</span><span class="n">spins</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="mi">1</span><span class="p">,</span> <span class="n">q2</span><span class="p">,</span> <span class="kc">False</span><span class="p">))</span>
+                            <span class="n">components</span><span class="p">[</span><span class="n">l</span><span class="p">,</span> <span class="n">q1</span> <span class="o">+</span> <span class="n">q2</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">_clebsch_gordan</span><span class="p">(</span><span class="n">q1</span><span class="p">,</span> <span class="n">q2</span><span class="p">,</span> <span class="n">l</span><span class="p">),</span> <span class="n">operator</span><span class="p">,</span> <span class="n">q1</span><span class="o">*</span><span class="n">w</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">q2</span><span class="o">*</span><span class="n">w</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
+
+            <span class="n">name</span> <span class="o">=</span> <span class="n">mechanism</span> <span class="o">+</span> <span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">spin</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">spin</span> <span class="ow">in</span> <span class="n">spins</span><span class="p">)</span>
+            <span class="n">interactions</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s1">'name'</span><span class="p">:</span> <span class="n">name</span><span class="p">,</span> <span class="s1">'components'</span><span class="p">:</span> <span class="n">components</span><span class="p">})</span>
+
+    <span class="k">return</span> <span class="n">interactions</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_sop_R_term_in_basis</span><span class="p">(</span>
+    <span class="n">product_basis</span><span class="p">:</span> <span class="n">ProductBasis</span><span class="p">,</span>
+    <span class="n">left</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">,</span>
+    <span class="n">right</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Counterpart of `sop_R_term` for a pair of product operators X and Y,</span>
+<span class="sd">    without the spectral density: [X^dagger, [Y, .]] / 2 in the semiclassical</span>
+<span class="sd">    theory and -D(X^dagger, Y) in the Lindbladian one.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    product_basis : ProductBasis</span>
+<span class="sd">        Product operator basis.</span>
+<span class="sd">    left : tuple</span>
+<span class="sd">        Product operator X.</span>
+<span class="sd">    right : tuple</span>
+<span class="sd">        Product operator Y.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    dict</span>
+<span class="sd">        Columns of the term as ``{column: {row: value}}``.</span>
+<span class="sd">    """</span>
+    <span class="c1"># Conjugate the left operator, whose factors act on distinct spins and therefore commute</span>
+    <span class="n">X_dagger</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">((</span><span class="n">spin</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="ow">not</span> <span class="n">conjugate</span><span class="p">)</span> <span class="k">for</span> <span class="n">spin</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">conjugate</span> <span class="ow">in</span> <span class="n">left</span><span class="p">)</span>
+
+    <span class="n">L_X</span> <span class="o">=</span> <span class="n">product_basis</span><span class="o">.</span><span class="n">multiplication</span><span class="p">(</span><span class="n">X_dagger</span><span class="p">,</span> <span class="s1">'left'</span><span class="p">)</span>
+    <span class="n">R_X</span> <span class="o">=</span> <span class="n">product_basis</span><span class="o">.</span><span class="n">multiplication</span><span class="p">(</span><span class="n">X_dagger</span><span class="p">,</span> <span class="s1">'right'</span><span class="p">)</span>
+    <span class="n">L_Y</span> <span class="o">=</span> <span class="n">product_basis</span><span class="o">.</span><span class="n">multiplication</span><span class="p">(</span><span class="n">right</span><span class="p">,</span> <span class="s1">'left'</span><span class="p">)</span>
+    <span class="n">R_Y</span> <span class="o">=</span> <span class="n">product_basis</span><span class="o">.</span><span class="n">multiplication</span><span class="p">(</span><span class="n">right</span><span class="p">,</span> <span class="s1">'right'</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">_settings</span><span class="o">.</span><span class="n">RELAXATION_THEORY</span> <span class="o">==</span> <span class="s1">'sc'</span><span class="p">:</span>
+        <span class="n">commutators</span> <span class="o">=</span> <span class="n">sparse_matmul</span><span class="p">(</span><span class="n">sparse_add</span><span class="p">(</span><span class="n">L_X</span><span class="p">,</span> <span class="n">R_X</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="n">sparse_add</span><span class="p">(</span><span class="n">L_Y</span><span class="p">,</span> <span class="n">R_Y</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">sparse_add</span><span class="p">({},</span> <span class="n">commutators</span><span class="p">,</span> <span class="n">smp</span><span class="o">.</span><span class="n">Rational</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+
+    <span class="k">elif</span> <span class="n">_settings</span><span class="o">.</span><span class="n">RELAXATION_THEORY</span> <span class="o">==</span> <span class="s1">'qm'</span><span class="p">:</span>
+        <span class="n">anticommutator</span> <span class="o">=</span> <span class="n">sparse_add</span><span class="p">(</span><span class="n">sparse_matmul</span><span class="p">(</span><span class="n">L_Y</span><span class="p">,</span> <span class="n">L_X</span><span class="p">),</span> <span class="n">sparse_matmul</span><span class="p">(</span><span class="n">R_X</span><span class="p">,</span> <span class="n">R_Y</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">sparse_add</span><span class="p">(</span><span class="n">sparse_add</span><span class="p">({},</span> <span class="n">sparse_matmul</span><span class="p">(</span><span class="n">L_X</span><span class="p">,</span> <span class="n">R_Y</span><span class="p">),</span> <span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="n">anticommutator</span><span class="p">,</span> <span class="n">smp</span><span class="o">.</span><span class="n">Rational</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">sop_R_in_basis</span><span class="p">(</span>
+    <span class="n">spin_operators</span><span class="p">:</span> <span class="n">SpinOperators</span><span class="p">,</span>
+    <span class="n">incoherent_interactions</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span>
+    <span class="n">basis</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">basis_indices</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">],</span>
+    <span class="n">keep_non_secular</span><span class="p">:</span> <span class="nb">bool</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Compute the relaxation superoperator directly in a product operator basis.</span>
+
+<span class="sd">    NOTE: Gives the matrix of `sop_R` after the change to the product operator</span>
+<span class="sd">    basis and the normalisation to observables, but much faster, because only</span>
+<span class="sd">    the nonzero single-spin matrix elements are combined.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spin_operators : SpinOperators</span>
+<span class="sd">        Spin system for which to compute the relaxation superoperator.</span>
+<span class="sd">    incoherent_interactions : dict</span>
+<span class="sd">        Dictionary of incoherent interactions (see README.md for the required format).</span>
+<span class="sd">    basis : {'T', 'C'}</span>
+<span class="sd">        Product operator basis.</span>
+<span class="sd">    basis_indices : list of tuple</span>
+<span class="sd">        Basis operator indices, in the order of the basis.</span>
+<span class="sd">    keep_non_secular : bool, optional</span>
+<span class="sd">        Whether to keep non-secular terms in the relaxation superoperator.</span>
+<span class="sd">        NOTE: Only applicable for the semiclassical relaxation theory. Default is False.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    R : sympy.Matrix</span>
+<span class="sd">        Relaxation superoperator in the product operator basis.</span>
+<span class="sd">    """</span>
+    <span class="c1"># Record the start time for status reporting.</span>
+    <span class="n">time_start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+
+    <span class="n">product_basis</span> <span class="o">=</span> <span class="n">ProductBasis</span><span class="p">(</span><span class="n">spin_operators</span><span class="o">.</span><span class="n">S</span><span class="p">,</span> <span class="n">basis</span><span class="p">,</span> <span class="n">basis_indices</span><span class="p">)</span>
+    <span class="n">interactions</span> <span class="o">=</span> <span class="n">_interaction_components</span><span class="p">(</span><span class="n">spin_operators</span><span class="o">.</span><span class="n">spin_system</span><span class="p">,</span> <span class="n">incoherent_interactions</span><span class="p">)</span>
+    <span class="n">keep</span> <span class="o">=</span> <span class="n">keep_non_secular</span> <span class="ow">and</span> <span class="n">_settings</span><span class="o">.</span><span class="n">RELAXATION_THEORY</span> <span class="o">==</span> <span class="s1">'sc'</span>
+
+    <span class="c1"># Matrix elements collected as {(row, column): {spectral density: coefficient}}</span>
+    <span class="n">elements</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="n">defaultdict</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="n">smp</span><span class="o">.</span><span class="n">S</span><span class="o">.</span><span class="n">Zero</span><span class="p">))</span>
+    <span class="n">terms</span> <span class="o">=</span> <span class="p">{}</span>
+
+    <span class="n">status</span><span class="p">(</span><span class="s1">'Computing R for incoherent interaction pairs...'</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">interaction_a</span><span class="p">,</span> <span class="n">interaction_b</span> <span class="ow">in</span> <span class="n">product</span><span class="p">(</span><span class="n">interactions</span><span class="p">,</span> <span class="n">repeat</span><span class="o">=</span><span class="mi">2</span><span class="p">):</span>
+        <span class="n">status</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">interaction_a</span><span class="p">[</span><span class="s1">'name'</span><span class="p">]</span><span class="si">}</span><span class="s2"> * </span><span class="si">{</span><span class="n">interaction_b</span><span class="p">[</span><span class="s1">'name'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+        <span class="c1"># Commom rank, Hubbard's approximation, and equal projection</span>
+        <span class="k">for</span> <span class="n">l</span><span class="p">,</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">interaction_a</span><span class="p">[</span><span class="s1">'components'</span><span class="p">]</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span> <span class="o">&amp;</span> <span class="n">interaction_b</span><span class="p">[</span><span class="s1">'components'</span><span class="p">]</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
+            <span class="n">pairs</span> <span class="o">=</span> <span class="n">product</span><span class="p">(</span><span class="n">interaction_a</span><span class="p">[</span><span class="s1">'components'</span><span class="p">][</span><span class="n">l</span><span class="p">,</span> <span class="n">q</span><span class="p">],</span> <span class="n">interaction_b</span><span class="p">[</span><span class="s1">'components'</span><span class="p">][</span><span class="n">l</span><span class="p">,</span> <span class="n">q</span><span class="p">])</span>
+            <span class="k">for</span> <span class="p">(</span><span class="n">coefficient_a</span><span class="p">,</span> <span class="n">left</span><span class="p">,</span> <span class="n">w_a</span><span class="p">),</span> <span class="p">(</span><span class="n">coefficient_b</span><span class="p">,</span> <span class="n">right</span><span class="p">,</span> <span class="n">w_b</span><span class="p">)</span> <span class="ow">in</span> <span class="n">pairs</span><span class="p">:</span>
+
+                <span class="c1"># Secular approximation</span>
+                <span class="k">if</span> <span class="n">w_a</span> <span class="o">-</span> <span class="n">w_b</span> <span class="o">!=</span> <span class="mi">0</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">keep</span><span class="p">:</span>
+                    <span class="k">continue</span>
+
+                <span class="c1"># Spectral density function with argument defined by the second interaction</span>
+                <span class="n">J</span> <span class="o">=</span> <span class="n">J_w</span><span class="p">(</span><span class="n">interaction_a</span><span class="p">[</span><span class="s1">'name'</span><span class="p">],</span> <span class="n">interaction_b</span><span class="p">[</span><span class="s1">'name'</span><span class="p">],</span> <span class="n">l</span><span class="p">,</span> <span class="n">w_b</span><span class="p">)</span>
+
+                <span class="k">if</span> <span class="p">(</span><span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">terms</span><span class="p">:</span>
+                    <span class="n">terms</span><span class="p">[</span><span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">]</span> <span class="o">=</span> <span class="n">_sop_R_term_in_basis</span><span class="p">(</span><span class="n">product_basis</span><span class="p">,</span> <span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">column</span><span class="p">,</span> <span class="n">values</span> <span class="ow">in</span> <span class="n">terms</span><span class="p">[</span><span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                    <span class="k">for</span> <span class="n">row</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">values</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                        <span class="n">elements</span><span class="p">[</span><span class="n">row</span><span class="p">,</span> <span class="n">column</span><span class="p">][</span><span class="n">J</span><span class="p">]</span> <span class="o">+=</span> <span class="n">coefficient_a</span> <span class="o">*</span> <span class="n">coefficient_b</span> <span class="o">*</span> <span class="n">value</span>
+
+    <span class="c1"># Assemble the matrix</span>
+    <span class="n">R</span> <span class="o">=</span> <span class="n">smp</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">product_basis</span><span class="o">.</span><span class="n">dim</span><span class="p">,</span> <span class="n">product_basis</span><span class="o">.</span><span class="n">dim</span><span class="p">)</span>
+    <span class="k">for</span> <span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">column</span><span class="p">),</span> <span class="n">densities</span> <span class="ow">in</span> <span class="n">elements</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">_settings</span><span class="o">.</span><span class="n">RELAXATION_THEORY</span> <span class="o">==</span> <span class="s1">'sc'</span><span class="p">:</span>
+            <span class="n">R</span><span class="p">[</span><span class="n">row</span><span class="p">,</span> <span class="n">column</span><span class="p">]</span> <span class="o">=</span> <span class="n">smp</span><span class="o">.</span><span class="n">expand</span><span class="p">(</span><span class="n">smp</span><span class="o">.</span><span class="n">Add</span><span class="p">(</span><span class="o">*</span><span class="p">[</span><span class="n">J</span> <span class="o">*</span> <span class="n">c</span> <span class="k">for</span> <span class="n">J</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">densities</span><span class="o">.</span><span class="n">items</span><span class="p">()]))</span>
+
+        <span class="k">elif</span> <span class="n">_settings</span><span class="o">.</span><span class="n">RELAXATION_THEORY</span> <span class="o">==</span> <span class="s1">'qm'</span><span class="p">:</span>
+            <span class="c1"># NOTE: Each J carries the quantum correction factor of its argument. The factors multiplying the same</span>
+            <span class="c1"># spectral density function are collected and combined into hyperbolic functions.</span>
+            <span class="n">factors</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="n">smp</span><span class="o">.</span><span class="n">S</span><span class="o">.</span><span class="n">Zero</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">J</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">densities</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                <span class="n">function</span><span class="p">,</span> <span class="o">=</span> <span class="n">J</span><span class="o">.</span><span class="n">atoms</span><span class="p">(</span><span class="n">AppliedUndef</span><span class="p">)</span>
+                <span class="n">factors</span><span class="p">[</span><span class="n">function</span><span class="p">]</span> <span class="o">+=</span> <span class="n">smp</span><span class="o">.</span><span class="n">expand</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">J</span> <span class="o">/</span> <span class="n">function</span><span class="p">)</span>
+            <span class="n">R</span><span class="p">[</span><span class="n">row</span><span class="p">,</span> <span class="n">column</span><span class="p">]</span> <span class="o">=</span> <span class="n">smp</span><span class="o">.</span><span class="n">Add</span><span class="p">(</span><span class="o">*</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">expand</span><span class="p">(</span><span class="n">function</span> <span class="o">*</span> <span class="n">_combine_exponentials</span><span class="p">(</span><span class="n">factor</span><span class="p">))</span>
+                                       <span class="k">for</span> <span class="n">function</span><span class="p">,</span> <span class="n">factor</span> <span class="ow">in</span> <span class="n">factors</span><span class="o">.</span><span class="n">items</span><span class="p">()])</span>
+
+    <span class="n">status</span><span class="p">(</span><span class="sa">f</span><span class="s1">'R computed in </span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">time_start</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> seconds.</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">R</span>
+
+
+<div class="viewcode-block" id="RelaxationSuperoperator">
+<a class="viewcode-back" href="../../../api.html#rela2x.RelaxationSuperoperator">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">RelaxationSuperoperator</span><span class="p">(</span><span class="n">Superoperator</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    General class for the relaxation superoperator of a spin system.</span>
+<span class="sd">    Inherits from `Superoperator`.</span>
+
+<span class="sd">    See `Superoperator` and `Operator` for more information, including the</span>
+<span class="sd">    basis attributes and the matrix element lookup and filtering tools that</span>
+<span class="sd">    are shared with the other superoperators.</span>
+
+<span class="sd">    NOTE: Holds the incoherent part of the dynamics. The coherent part is held</span>
+<span class="sd">    by `HamiltonianSuperoperator`, and the two are combined by `LiouvillianSuperoperator`.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    sop_R : sympy.Matrix</span>
+<span class="sd">        Relaxation superoperator matrix representation.</span>
+<span class="sd">    basis_symbols : list of sympy.Symbol</span>
+<span class="sd">        Basis operator symbols.</span>
+<span class="sd">    basis_norms : list of sympy.Expr</span>
+<span class="sd">        Liouville norms of the (unnormalized) basis operators.</span>
+<span class="sd">    basis_indices : list of tuple</span>
+<span class="sd">        Basis operator indices, used for relaxation rate lookups and filtering.</span>
+<span class="sd">    spin_system : list of str, optional</span>
+<span class="sd">        Nuclear isotopes of the spin system, used by `substitute_G0`. Default is None.</span>
+<span class="sd">    incoherent_interactions : dict, optional</span>
+<span class="sd">        Dictionary of incoherent interactions the superoperator was built from,</span>
+<span class="sd">        used by `substitute_G0`. Default is None.</span>
+<span class="sd">    """</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">sop_R</span><span class="p">:</span> <span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">,</span>
+        <span class="n">basis_symbols</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">],</span>
+        <span class="n">basis_norms</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">],</span>
+        <span class="n">basis_indices</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">],</span>
+        <span class="n">spin_system</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">incoherent_interactions</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Initialise the relaxation superoperator.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        sop_R : sympy.Matrix</span>
+<span class="sd">            Relaxation superoperator matrix representation.</span>
+<span class="sd">        basis_symbols : list of sympy.Symbol</span>
+<span class="sd">            Basis operator symbols.</span>
+<span class="sd">        basis_norms : list of sympy.Expr</span>
+<span class="sd">            Liouville norms of the (unnormalized) basis operators.</span>
+<span class="sd">        basis_indices : list of tuple</span>
+<span class="sd">            Basis operator indices, used for relaxation rate lookups and filtering.</span>
+<span class="sd">        spin_system : list of str, optional</span>
+<span class="sd">            Nuclear isotopes of the spin system. Default is None.</span>
+<span class="sd">        incoherent_interactions : dict, optional</span>
+<span class="sd">            Dictionary of incoherent interactions. Default is None.</span>
+<span class="sd">        """</span>
+        <span class="n">Superoperator</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sop_R</span><span class="p">,</span> <span class="n">basis_symbols</span><span class="p">,</span> <span class="n">basis_norms</span><span class="p">,</span> <span class="n">basis_indices</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">spin_system</span> <span class="o">=</span> <span class="n">spin_system</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">incoherent_interactions</span> <span class="o">=</span> <span class="n">incoherent_interactions</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">generator</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Generator of the relaxation equation of motion, ``-R``.</span>
+
+<span class="sd">        NOTE: The relaxation superoperator is positive-definite and enters the</span>
+<span class="sd">        equations of motion with a minus sign, hence the sign here.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        sympy.Matrix</span>
+<span class="sd">            Matrix representation of the generator.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">op</span>
+
+<div class="viewcode-block" id="RelaxationSuperoperator.rate">
+<a class="viewcode-back" href="../../../api.html#rela2x.RelaxationSuperoperator.rate">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">rate</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">spin_index_op_index_1</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">spin_index_op_index_2</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">Expr</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Get the relaxation rate between two basis operators.</span>
+
+<span class="sd">        NOTE: The incoherent counterpart of `HamiltonianSuperoperator.frequency`. See</span>
+<span class="sd">        `Superoperator.element` for the format of the arguments.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        spin_index_op_index_1 : str</span>
+<span class="sd">            Spin index and operator index of the first basis operator.</span>
+<span class="sd">        spin_index_op_index_2 : str, optional</span>
+<span class="sd">            Spin index and operator index of the second basis operator. If</span>
+<span class="sd">            None, the auto-relaxation rate of `spin_index_op_index_1` is</span>
+<span class="sd">            returned. Default is None.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        sympy.Expr or None</span>
+<span class="sd">            Relaxation rate between the two operators, or None if either</span>
+<span class="sd">            operator is not found in the basis.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="p">(</span><span class="n">spin_index_op_index_1</span><span class="p">,</span> <span class="n">spin_index_op_index_2</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="RelaxationSuperoperator.to_fast_motion_limit">
+<a class="viewcode-back" href="../../../api.html#rela2x.RelaxationSuperoperator.to_fast_motion_limit">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_fast_motion_limit</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Take every spectral density function J(w) at zero frequency, J(0), without</span>
+<span class="sd">        choosing a motional model.</span>
+
+<span class="sd">        NOTE: An assumption about the molecular motion, not about the magnetic</span>
+<span class="sd">        field: ``|w| * tau_c &lt;&lt; 1`` for every transition frequency w of the static</span>
+<span class="sd">        Hamiltonian H_0, on top of the conditions of the Redfield theory itself.</span>
+<span class="sd">        Zero to ultralow field does not guarantee it, because slow processes such</span>
+<span class="sd">        as chemical exchange, translational diffusion or surface dynamics can have</span>
+<span class="sd">        correlation times for which it fails.</span>
+
+<span class="sd">        NOTE: Only the arguments are replaced. Whether the secular approximation</span>
+<span class="sd">        is made was decided when the superoperator was built. If every term was</span>
+<span class="sd">        kept, the semiclassical result is</span>
+<span class="sd">        ``R = (1/2) sum J(0) [T^dagger, [T, .]]``, which does not depend on H_0.</span>
+<span class="sd">        """</span>
+        <span class="n">J_w_functions</span> <span class="o">=</span> <span class="p">[</span><span class="n">function</span> <span class="k">for</span> <span class="n">function</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">functions_in</span> <span class="k">if</span> <span class="nb">str</span><span class="p">(</span><span class="n">function</span><span class="o">.</span><span class="n">func</span><span class="p">)</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'J^'</span><span class="p">)]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_replace</span><span class="p">({</span><span class="n">function</span><span class="p">:</span> <span class="n">function</span><span class="o">.</span><span class="n">func</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span> <span class="k">for</span> <span class="n">function</span> <span class="ow">in</span> <span class="n">J_w_functions</span><span class="p">})</span></div>
+
+
+<div class="viewcode-block" id="RelaxationSuperoperator.to_isotropic_rotational_diffusion">
+<a class="viewcode-back" href="../../../api.html#rela2x.RelaxationSuperoperator.to_isotropic_rotational_diffusion">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_isotropic_rotational_diffusion</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">fast_motion_limit</span><span class="p">:</span> <span class="nb">bool</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="n">slow_motion_limit</span><span class="p">:</span> <span class="nb">bool</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Substitute every J(w) function in the relaxation superoperator with</span>
+<span class="sd">        the isotropic rotational diffusion spectral density function.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        fast_motion_limit : bool, optional</span>
+<span class="sd">            Whether to use the fast-motion limit. Default is False.</span>
+<span class="sd">        slow_motion_limit : bool, optional</span>
+<span class="sd">            Whether to use the slow-motion limit. Default is False.</span>
+<span class="sd">        """</span>
+        <span class="n">J_w_functions</span> <span class="o">=</span> <span class="p">[</span><span class="n">function</span> <span class="k">for</span> <span class="n">function</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">functions_in</span> <span class="k">if</span> <span class="nb">str</span><span class="p">(</span><span class="n">function</span><span class="o">.</span><span class="n">func</span><span class="p">)</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'J^'</span><span class="p">)]</span>
+        <span class="n">subst_dict</span> <span class="o">=</span> <span class="p">{}</span>
+
+        <span class="c1"># Build the substitution for every anisotropic (l &gt; 0) spectral density function.</span>
+        <span class="k">for</span> <span class="n">J_function</span> <span class="ow">in</span> <span class="n">J_w_functions</span><span class="p">:</span>
+            <span class="c1"># See extract_J_w_symbols_and_args and J_w_isotropic_rotational_diffusion.</span>
+            <span class="n">intrs</span><span class="p">,</span> <span class="n">lq</span><span class="p">,</span> <span class="n">arg</span> <span class="o">=</span> <span class="n">extract_J_w_symbols_and_args</span><span class="p">(</span><span class="n">J_function</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">lq</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">subst_dict</span><span class="p">[</span><span class="n">J_function</span><span class="p">]</span> <span class="o">=</span> <span class="n">J_w_isotropic_rotational_diffusion</span><span class="p">(</span><span class="o">*</span><span class="n">intrs</span><span class="p">,</span> <span class="n">lq</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">arg</span><span class="p">,</span>
+                                    <span class="n">fast_motion_limit</span><span class="o">=</span><span class="n">fast_motion_limit</span><span class="p">,</span> <span class="n">slow_motion_limit</span><span class="o">=</span><span class="n">slow_motion_limit</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_replace</span><span class="p">(</span><span class="n">subst_dict</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="RelaxationSuperoperator.substitute_G0">
+<a class="viewcode-back" href="../../../api.html#rela2x.RelaxationSuperoperator.substitute_G0">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">substitute_G0</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">tensors</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Substitute every G(0) in the relaxation superoperator with its expression</span>
+<span class="sd">        in terms of the interaction parameters.</span>
+
+<span class="sd">        NOTE: To be applied after `to_isotropic_rotational_diffusion`, which is</span>
+<span class="sd">        what introduces the G(0) functions. Holds for a rigid molecule in an</span>
+<span class="sd">        isotropic liquid.</span>
+
+<span class="sd">        NOTE: By default every interaction is taken to be axially symmetric, and</span>
+<span class="sd">        what it is follows from the mechanism name (see `interaction_amplitude`).</span>
+<span class="sd">        A cross-correlation then depends on the angle between the two symmetry</span>
+<span class="sd">        axes (see `theta_symbol`). The angles of different pairs are independent</span>
+<span class="sd">        symbols, although the molecular geometry links them.</span>
+
+<span class="sd">        NOTE: Interactions given in `tensors` use their full coupling tensor</span>
+<span class="sd">        instead, with any asymmetry and orientation (see `G0_from_tensors`).</span>
+<span class="sd">        Both interactions of a cross-correlation then have to be given, in the</span>
+<span class="sd">        same molecular frame. `axial_tensor` builds the tensor of an axially</span>
+<span class="sd">        symmetric one.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        tensors : dict, optional</span>
+<span class="sd">            Dictionary from interaction label (mechanism name followed by the</span>
+<span class="sd">            1-based spin indices, e.g. ``'CSA1'`` or ``'DD12'``) to the 3x3</span>
+<span class="sd">            Cartesian coupling tensor, in angular frequency units. Default is None.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If `tensors` contains an unknown label, or only one of the two</span>
+<span class="sd">            interactions of a cross-correlation.</span>
+<span class="sd">        """</span>
+        <span class="n">tensors</span> <span class="o">=</span> <span class="p">{}</span> <span class="k">if</span> <span class="n">tensors</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">tensors</span>
+        <span class="n">interactions</span> <span class="o">=</span> <span class="n">interaction_labels</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">incoherent_interactions</span><span class="p">)</span>
+
+        <span class="c1"># A misspelt label would silently fall back to the default expression.</span>
+        <span class="n">unknown</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">tensors</span><span class="p">)</span> <span class="o">-</span> <span class="nb">set</span><span class="p">(</span><span class="n">interactions</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">unknown</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Unknown interaction labels </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">unknown</span><span class="p">)</span><span class="si">}</span><span class="s1">. Choose from </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">interactions</span><span class="p">)</span><span class="si">}</span><span class="s1">.'</span><span class="p">)</span>
+
+        <span class="n">substitutions</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">taken_as</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">G</span> <span class="ow">in</span> <span class="p">[</span><span class="n">function</span> <span class="k">for</span> <span class="n">function</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">functions_in</span> <span class="k">if</span> <span class="nb">str</span><span class="p">(</span><span class="n">function</span><span class="o">.</span><span class="n">func</span><span class="p">)</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'G^'</span><span class="p">)]:</span>
+
+            <span class="c1"># Read the interaction labels and the rank from the name of the function.</span>
+            <span class="n">intrs</span><span class="p">,</span> <span class="n">lq</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">extract_J_w_symbols_and_args</span><span class="p">(</span><span class="n">G</span><span class="p">)</span>
+            <span class="n">names</span> <span class="o">=</span> <span class="n">intrs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">', '</span><span class="p">)</span>
+            <span class="n">label_1</span><span class="p">,</span> <span class="n">label_2</span><span class="p">,</span> <span class="n">l</span> <span class="o">=</span> <span class="n">names</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">names</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">lq</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+
+            <span class="c1"># Use the full coupling tensors if they are given.</span>
+            <span class="k">if</span> <span class="n">label_1</span> <span class="ow">in</span> <span class="n">tensors</span> <span class="ow">and</span> <span class="n">label_2</span> <span class="ow">in</span> <span class="n">tensors</span><span class="p">:</span>
+                <span class="n">substitutions</span><span class="p">[</span><span class="n">G</span><span class="p">]</span> <span class="o">=</span> <span class="n">G0_from_tensors</span><span class="p">(</span><span class="n">tensors</span><span class="p">[</span><span class="n">label_1</span><span class="p">],</span> <span class="n">tensors</span><span class="p">[</span><span class="n">label_2</span><span class="p">],</span> <span class="n">l</span><span class="p">)</span>
+                <span class="n">taken_as</span><span class="p">[</span><span class="n">label_1</span><span class="p">]</span> <span class="o">=</span> <span class="n">taken_as</span><span class="p">[</span><span class="n">label_2</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'coupling tensor given'</span>
+
+            <span class="k">elif</span> <span class="n">label_1</span> <span class="ow">in</span> <span class="n">tensors</span> <span class="ow">or</span> <span class="n">label_2</span> <span class="ow">in</span> <span class="n">tensors</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">'The cross-correlation of </span><span class="si">{</span><span class="n">label_1</span><span class="si">}</span><span class="s1"> and </span><span class="si">{</span><span class="n">label_2</span><span class="si">}</span><span class="s1"> needs both coupling tensors.'</span><span class="p">)</span>
+
+            <span class="c1"># Otherwise build the axially symmetric expression from the mechanism names.</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">amplitudes</span> <span class="o">=</span> <span class="p">[]</span>
+                <span class="k">for</span> <span class="n">label</span> <span class="ow">in</span> <span class="p">(</span><span class="n">label_1</span><span class="p">,</span> <span class="n">label_2</span><span class="p">):</span>
+                    <span class="n">mechanism</span><span class="p">,</span> <span class="n">interaction_type</span><span class="p">,</span> <span class="n">spin_indices</span> <span class="o">=</span> <span class="n">interactions</span><span class="p">[</span><span class="n">label</span><span class="p">]</span>
+                    <span class="n">amplitude</span><span class="p">,</span> <span class="n">taken_as</span><span class="p">[</span><span class="n">label</span><span class="p">]</span> <span class="o">=</span> <span class="n">interaction_amplitude</span><span class="p">(</span>
+                        <span class="n">mechanism</span><span class="p">,</span> <span class="n">interaction_type</span><span class="p">,</span> <span class="n">spin_indices</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">spin_system</span><span class="p">,</span> <span class="n">l</span><span class="p">)</span>
+                    <span class="n">amplitudes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">amplitude</span><span class="p">)</span>
+                <span class="n">theta</span> <span class="o">=</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">label_1</span> <span class="o">==</span> <span class="n">label_2</span> <span class="k">else</span> <span class="n">theta_symbol</span><span class="p">(</span><span class="n">label_1</span><span class="p">,</span> <span class="n">label_2</span><span class="p">,</span> <span class="n">l</span><span class="p">)</span>
+                <span class="n">substitutions</span><span class="p">[</span><span class="n">G</span><span class="p">]</span> <span class="o">=</span> <span class="n">G0_from_amplitudes</span><span class="p">(</span><span class="o">*</span><span class="n">amplitudes</span><span class="p">,</span> <span class="n">theta</span><span class="o">=</span><span class="n">theta</span><span class="p">,</span> <span class="n">l</span><span class="o">=</span><span class="n">l</span><span class="p">)</span>
+
+        <span class="c1"># Report what each interaction was taken to be.</span>
+        <span class="n">status</span><span class="p">(</span><span class="s1">'Substituting G(0)...'</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">label</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">taken_as</span><span class="p">):</span>
+            <span class="n">status</span><span class="p">(</span><span class="sa">f</span><span class="s1">'  </span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s1">: </span><span class="si">{</span><span class="n">taken_as</span><span class="p">[</span><span class="n">label</span><span class="p">]</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+        <span class="n">status</span><span class="p">(</span><span class="s1">''</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_replace</span><span class="p">(</span><span class="n">substitutions</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="RelaxationSuperoperator.neglect_cross_correlated_terms">
+<a class="viewcode-back" href="../../../api.html#rela2x.RelaxationSuperoperator.neglect_cross_correlated_terms">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">neglect_cross_correlated_terms</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">mechanism1</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">mechanism2</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Neglect the cross-correlated terms between `mechanism1` and</span>
+<span class="sd">        `mechanism2` in the relaxation superoperator.</span>
+
+<span class="sd">        NOTE: If `mechanism1` and `mechanism2` are both None, all</span>
+<span class="sd">        cross-correlated terms are neglected.</span>
+
+<span class="sd">        NOTE: Acts on the J(w) and G(0) functions, and therefore has to be</span>
+<span class="sd">        applied before `substitute_G0`.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        mechanism1 : str, optional</span>
+<span class="sd">            Name of the first mechanism. Default is None.</span>
+<span class="sd">        mechanism2 : str, optional</span>
+<span class="sd">            Name of the second mechanism. If None, `mechanism1` is used. Default is None.</span>
+<span class="sd">        """</span>
+        <span class="n">J_w_functions</span> <span class="o">=</span> <span class="p">[</span><span class="n">function</span> <span class="k">for</span> <span class="n">function</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">functions_in</span> <span class="k">if</span> <span class="nb">str</span><span class="p">(</span><span class="n">function</span><span class="o">.</span><span class="n">func</span><span class="p">)</span><span class="o">.</span><span class="n">startswith</span><span class="p">((</span><span class="s1">'J^'</span><span class="p">,</span> <span class="s1">'G^'</span><span class="p">))]</span>
+        <span class="n">interactions</span> <span class="o">=</span> <span class="n">interaction_labels</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">incoherent_interactions</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">mechanism2</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">mechanism2</span> <span class="o">=</span> <span class="n">mechanism1</span>
+
+        <span class="n">neglected</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">J_function</span> <span class="ow">in</span> <span class="n">J_w_functions</span><span class="p">:</span>
+
+            <span class="c1"># A cross-correlated function carries two interaction labels, see extract_J_w_symbols_and_args.</span>
+            <span class="n">intrs</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">extract_J_w_symbols_and_args</span><span class="p">(</span><span class="n">J_function</span><span class="p">)</span>
+            <span class="n">labels</span> <span class="o">=</span> <span class="n">intrs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">', '</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">labels</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+                <span class="k">continue</span>
+
+            <span class="c1"># Compare the mechanisms of the labels as a whole, so that no name matches as part of another.</span>
+            <span class="n">mechanisms</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">interactions</span><span class="p">[</span><span class="n">label</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">label</span> <span class="ow">in</span> <span class="n">labels</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">mechanism1</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">mechanisms</span> <span class="o">==</span> <span class="nb">sorted</span><span class="p">([</span><span class="n">mechanism1</span><span class="p">,</span> <span class="n">mechanism2</span><span class="p">]):</span>
+                <span class="n">neglected</span><span class="p">[</span><span class="n">J_function</span><span class="p">]</span> <span class="o">=</span> <span class="n">smp</span><span class="o">.</span><span class="n">S</span><span class="o">.</span><span class="n">Zero</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_replace</span><span class="p">(</span><span class="n">neglected</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="RelaxationSuperoperator.neglect_cross_relaxation">
+<a class="viewcode-back" href="../../../api.html#rela2x.RelaxationSuperoperator.neglect_cross_relaxation">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">neglect_cross_relaxation</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Neglect all cross-relaxation terms (off-diagonal elements) in the relaxation superoperator.</span>
+<span class="sd">        """</span>
+        <span class="n">op</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">op</span>
+
+        <span class="c1"># Retain the diagonal auto-relaxation elements and zero all off-diagonal ones.</span>
+        <span class="c1"># NOTE: A new matrix is constructed, so that the method also accepts an immutable</span>
+        <span class="c1"># self.op, as returned by, e.g., simplify().</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">op</span> <span class="o">=</span> <span class="n">smp</span><span class="o">.</span><span class="n">Matrix</span><span class="p">(</span><span class="n">op</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">op</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+                             <span class="k">lambda</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">:</span> <span class="n">op</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="n">j</span> <span class="k">else</span> <span class="mi">0</span><span class="p">)</span>
+
+        <span class="c1"># Update symbols_in and functions_in, since some appeared only off the diagonal.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">symbols_in</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_symbols</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">functions_in</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_functions</span><span class="p">()</span></div>
+</div>
+
+</pre></div>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Perttu Hilla, Joni Eronen
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Perttu Hilla, Joni Eronen.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

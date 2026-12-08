@@ -1,0 +1,882 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>rela2x._core._workflows &#8212; Rela²x 0.0.5</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../../_static/documentation_options.js?v=6424ca4d"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/rela2x/_core/_workflows';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Rela²x 0.0.5</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../usage.html">Usage</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Topics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../bases.html">State and operator bases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../time_evolution.html">Symbolic time evolution</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../amplitudes.html">The amplitudes G(0)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../high_field_approximation.html">The high-field approximation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../zero_to_ultralow_field.html">Relaxation at zero to ultralow field</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Examples: relaxation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/relaxation/single_spin_csa.html">Relaxation of a single spin by CSA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/relaxation/dipolar_pair.html">Dipolar relaxation of a spin pair</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/relaxation/cross_correlation_and_filtering.html">Cross-correlation and filtering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/relaxation/three_spin_system.html">A three-spin system</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/relaxation/rates_from_interaction_parameters.html">Relaxation rates from the interaction parameters</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Examples: coherent dynamics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/coherent_dynamics/hamiltonian.html">The Hamiltonian superoperator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/coherent_dynamics/liouvillian.html">The Liouvillian</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/coherent_dynamics/residual_couplings.html">Residual dipolar and quadrupolar couplings</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Examples: equations of motion</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/equations_of_motion/expectation_values.html">Expectation values and inner products</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/equations_of_motion/analytic_solution.html">Analytic solution of the equations of motion</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Examples: zero field</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/zero_field/zeeman_and_coupled_states.html">Zeeman and coupled states</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/zero_field/operator_bases.html">Operator bases at zero field</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/zero_field/time_evolution_in_hilbert_space.html">Time evolution in Hilbert space</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/zero_field/relaxation_at_zero_field.html">Relaxation at zero field</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../api.html">API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../releases.html">Releases</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/hillaper/Rela2x" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1></h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for rela2x._core._workflows</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""</span>
+<span class="sd">High-level entry points combining the rest of the package.</span>
+
+<span class="sd">The functions here take a spin system and its interactions and carry out the</span>
+<span class="sd">whole construction of the relaxation superoperator, the Hamiltonian</span>
+<span class="sd">superoperator, or the Liouvillian combining the two, in one call.</span>
+<span class="sd">"""</span>
+
+<span class="c1"># NOTE: Postponed evaluation of annotations, so that the modern union syntax can be</span>
+<span class="c1"># used in type hints while the package keeps supporting the Python versions declared</span>
+<span class="c1"># in pyproject.toml.</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">smp</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">rela2x._core</span><span class="w"> </span><span class="kn">import</span> <span class="n">_settings</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rela2x._core._basis</span><span class="w"> </span><span class="kn">import</span> <span class="n">Cartesian_product_basis_and_symbols</span><span class="p">,</span> <span class="n">T_product_basis_and_symbols</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rela2x._core._hamiltonian</span><span class="w"> </span><span class="kn">import</span> <span class="n">HamiltonianSuperoperator</span><span class="p">,</span> <span class="n">sop_H_in_basis</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rela2x._core._liouvillian</span><span class="w"> </span><span class="kn">import</span> <span class="n">LiouvillianSuperoperator</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rela2x._core._operators</span><span class="w"> </span><span class="kn">import</span> <span class="n">SpinOperators</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rela2x._core._relaxation</span><span class="w"> </span><span class="kn">import</span> <span class="n">RelaxationSuperoperator</span><span class="p">,</span> <span class="n">sop_R_in_basis</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rela2x._core._status</span><span class="w"> </span><span class="kn">import</span> <span class="n">status_section</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_product_operator_basis</span><span class="p">(</span>
+    <span class="n">spin_operators</span><span class="p">:</span> <span class="n">SpinOperators</span><span class="p">,</span>
+    <span class="n">basis</span><span class="p">:</span> <span class="nb">str</span><span class="o">=</span><span class="s1">'T'</span><span class="p">,</span>
+    <span class="n">sorting</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="o">=</span><span class="s1">'v1'</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">MatrixBase</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build the requested product operator basis together with its symbols,</span>
+<span class="sd">    norms and indices.</span>
+
+<span class="sd">    NOTE: Internal helper of the entry points below, holding the basis</span>
+<span class="sd">    selection and its validity checks in one place, so that a Liouvillian can</span>
+<span class="sd">    be built against a single basis shared by both of its parts.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spin_operators : SpinOperators</span>
+<span class="sd">        Spin system for which to build the basis.</span>
+<span class="sd">    basis : {'T', 'C'}, optional</span>
+<span class="sd">        Product operator basis: ``'T'`` for spherical tensor operators, ``'C'``</span>
+<span class="sd">        for Cartesian spin operators. Default is ``'T'``.</span>
+<span class="sd">    sorting : str, optional</span>
+<span class="sd">        Sorting of the basis operators, ``'v1'`` or ``'v2'``. NOTE: Only</span>
+<span class="sd">        applicable to the spherical tensor operator basis. Default is ``'v1'``.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    tuple</span>
+<span class="sd">        Basis operators, their symbols, their Liouville norms and their indices.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If `basis` is ``'C'`` for a spin system that is not spin-1/2</span>
+<span class="sd">        throughout, or if `basis` is neither ``'T'`` nor ``'C'``.</span>
+<span class="sd">    """</span>
+    <span class="c1"># Check that the spin system is a spin-1/2 system if the Cartesian basis is requested.</span>
+    <span class="k">if</span> <span class="n">basis</span> <span class="o">==</span> <span class="s1">'C'</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="n">spin_operators</span><span class="o">.</span><span class="n">S</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="o">/</span><span class="mi">2</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">spin_operators</span><span class="o">.</span><span class="n">N_spins</span><span class="p">)):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'Cartesian basis is only available for spin-1/2 systems.'</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">basis</span> <span class="o">==</span> <span class="s1">'C'</span><span class="p">:</span>
+        <span class="c1"># Compute the direct product basis of the Cartesian spin operators.</span>
+        <span class="k">return</span> <span class="n">Cartesian_product_basis_and_symbols</span><span class="p">(</span><span class="n">spin_operators</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">basis</span> <span class="o">==</span> <span class="s1">'T'</span><span class="p">:</span>
+        <span class="c1"># Compute the direct product basis of the spherical tensor operators.</span>
+        <span class="k">return</span> <span class="n">T_product_basis_and_symbols</span><span class="p">(</span><span class="n">spin_operators</span><span class="p">,</span> <span class="n">sorting</span><span class="o">=</span><span class="n">sorting</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Invalid basis type. Choose 'T' for spherical tensor operators "</span>
+                         <span class="s2">"or 'C' for Cartesian spin operators."</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_keep_all_terms</span><span class="p">(</span>
+    <span class="n">field</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">keep_non_secular</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Decide from the field regime whether every term has to be kept.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    field : {'high', 'zulf'}</span>
+<span class="sd">        Field regime.</span>
+<span class="sd">    keep_non_secular : bool</span>
+<span class="sd">        Whether the caller asked for the non-secular terms.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    bool</span>
+<span class="sd">        Whether to keep the non-secular terms.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If `field` is neither ``'high'`` nor ``'zulf'``.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">field</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'high'</span><span class="p">,</span> <span class="s1">'zulf'</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Invalid field regime. Choose 'high' or 'zulf'."</span><span class="p">)</span>
+
+    <span class="c1"># At zero to ultralow field no term can be neglected on the grounds of a large Zeeman interaction.</span>
+    <span class="k">return</span> <span class="n">keep_non_secular</span> <span class="ow">or</span> <span class="n">field</span> <span class="o">==</span> <span class="s1">'zulf'</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_check_motional_regime</span><span class="p">(</span>
+    <span class="n">field</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">fast_motion_limit</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+    <span class="n">incoherent_interactions</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Check that relaxation at the requested field is implemented for the motional regime.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    field : {'high', 'zulf'}</span>
+<span class="sd">        Field regime.</span>
+<span class="sd">    fast_motion_limit : bool</span>
+<span class="sd">        Whether the fast-motion limit was requested.</span>
+<span class="sd">    incoherent_interactions : dict</span>
+<span class="sd">        Dictionary of incoherent interactions. Without any, there is no relaxation to check.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If `field` is ``'zulf'`` without the fast-motion limit and there are incoherent interactions.</span>
+<span class="sd">    """</span>
+    <span class="c1"># The J(w) of the high-field construction have Larmor frequencies as arguments, which are not</span>
+    <span class="c1"># the transition frequencies of H_0 at zero to ultralow field.</span>
+    <span class="k">if</span> <span class="n">field</span> <span class="o">==</span> <span class="s1">'zulf'</span> <span class="ow">and</span> <span class="n">incoherent_interactions</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">fast_motion_limit</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Relaxation at zero to ultralow field is implemented only in the fast-motion limit, "</span>
+                         <span class="s2">"|w| tau_c &lt;&lt; 1 for every transition frequency w of H_0. Pass fast_motion_limit=True "</span>
+                         <span class="s2">"if that holds for your system. Outside it J(w) is needed at the transition "</span>
+                         <span class="s2">"frequencies of H_0, which is not implemented."</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_relaxation_superoperator_in_basis</span><span class="p">(</span>
+    <span class="n">spin_operators</span><span class="p">:</span> <span class="n">SpinOperators</span><span class="p">,</span>
+    <span class="n">incoherent_interactions</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span>
+    <span class="n">basis</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">basis_symbols</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">],</span>
+    <span class="n">basis_norms</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">],</span>
+    <span class="n">basis_indices</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">],</span>
+    <span class="n">keep_non_secular</span><span class="p">:</span> <span class="nb">bool</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RelaxationSuperoperator</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Compute the relaxation superoperator in an already-built product operator basis.</span>
+
+<span class="sd">    NOTE: Internal worker of `relaxation_superoperator` and `liouvillian_superoperator`,</span>
+<span class="sd">    taking the basis as an argument so that it is built only once when both</span>
+<span class="sd">    parts of a Liouvillian are needed.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spin_operators : SpinOperators</span>
+<span class="sd">        Spin system for which to compute the relaxation superoperator.</span>
+<span class="sd">    incoherent_interactions : dict</span>
+<span class="sd">        Dictionary of incoherent interactions (see README.md for the required format).</span>
+<span class="sd">    basis : {'T', 'C'}</span>
+<span class="sd">        Product operator basis.</span>
+<span class="sd">    basis_symbols : list of sympy.Symbol</span>
+<span class="sd">        Basis operator symbols.</span>
+<span class="sd">    basis_norms : list of sympy.Expr</span>
+<span class="sd">        Liouville norms of the (unnormalized) basis operators.</span>
+<span class="sd">    basis_indices : list of tuple</span>
+<span class="sd">        Basis operator indices.</span>
+<span class="sd">    keep_non_secular : bool, optional</span>
+<span class="sd">        Whether to keep non-secular terms in the relaxation superoperator.</span>
+<span class="sd">        NOTE: Only applicable for the semiclassical relaxation theory. Default is False.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    RelaxationSuperoperator</span>
+<span class="sd">        Relaxation superoperator object in the given product operator basis.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If `keep_non_secular` is requested together with the quantum</span>
+<span class="sd">        mechanical relaxation theory and there are incoherent interactions.</span>
+<span class="sd">    """</span>
+    <span class="c1"># Check that the relaxation theory is semiclassical if non-secular terms are to be kept.</span>
+    <span class="c1"># NOTE: Without incoherent interactions there is nothing to keep, as for a purely coherent Liouvillian.</span>
+    <span class="k">if</span> <span class="n">keep_non_secular</span> <span class="ow">and</span> <span class="n">incoherent_interactions</span> <span class="ow">and</span> <span class="n">_settings</span><span class="o">.</span><span class="n">RELAXATION_THEORY</span> <span class="o">==</span> <span class="s1">'qm'</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"The non-secular quantum mechanical relaxation theory is not defined, so relaxation "</span>
+                         <span class="s2">"with keep_non_secular=True or field='zulf' requires set_relaxation_theory('sc')."</span><span class="p">)</span>
+
+    <span class="n">status_section</span><span class="p">(</span><span class="s1">'Relaxation superoperator (R)'</span><span class="p">)</span>
+
+    <span class="c1"># Compute the matrix representation of the relaxation superoperator.</span>
+    <span class="n">R</span> <span class="o">=</span> <span class="n">sop_R_in_basis</span><span class="p">(</span><span class="n">spin_operators</span><span class="p">,</span> <span class="n">incoherent_interactions</span><span class="p">,</span> <span class="n">basis</span><span class="p">,</span> <span class="n">basis_indices</span><span class="p">,</span>
+                       <span class="n">keep_non_secular</span><span class="o">=</span><span class="n">keep_non_secular</span><span class="p">)</span>
+    <span class="n">R</span> <span class="o">=</span> <span class="n">RelaxationSuperoperator</span><span class="p">(</span><span class="n">R</span><span class="p">,</span> <span class="n">basis_symbols</span><span class="p">,</span> <span class="n">basis_norms</span><span class="p">,</span> <span class="n">basis_indices</span><span class="p">,</span>
+                                <span class="n">spin_system</span><span class="o">=</span><span class="n">spin_operators</span><span class="o">.</span><span class="n">spin_system</span><span class="p">,</span>
+                                <span class="n">incoherent_interactions</span><span class="o">=</span><span class="n">incoherent_interactions</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">R</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_hamiltonian_superoperator_in_basis</span><span class="p">(</span>
+    <span class="n">spin_operators</span><span class="p">:</span> <span class="n">SpinOperators</span><span class="p">,</span>
+    <span class="n">coherent_interactions</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span>
+    <span class="n">basis</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">basis_symbols</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">],</span>
+    <span class="n">basis_norms</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">],</span>
+    <span class="n">basis_indices</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">],</span>
+    <span class="n">keep_non_secular</span><span class="p">:</span> <span class="nb">bool</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">HamiltonianSuperoperator</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Compute the Hamiltonian superoperator in an already-built product operator basis.</span>
+
+<span class="sd">    NOTE: Internal worker of `hamiltonian_superoperator` and `liouvillian_superoperator`,</span>
+<span class="sd">    taking the basis as an argument so that it is built only once when both</span>
+<span class="sd">    parts of a Liouvillian are needed.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spin_operators : SpinOperators</span>
+<span class="sd">        Spin system for which to compute the Hamiltonian superoperator.</span>
+<span class="sd">    coherent_interactions : dict</span>
+<span class="sd">        Dictionary of coherent interactions (see README.md for the required format).</span>
+<span class="sd">    basis : {'T', 'C'}</span>
+<span class="sd">        Product operator basis.</span>
+<span class="sd">    basis_symbols : list of sympy.Symbol</span>
+<span class="sd">        Basis operator symbols.</span>
+<span class="sd">    basis_norms : list of sympy.Expr</span>
+<span class="sd">        Liouville norms of the (unnormalized) basis operators.</span>
+<span class="sd">    basis_indices : list of tuple</span>
+<span class="sd">        Basis operator indices.</span>
+<span class="sd">    keep_non_secular : bool, optional</span>
+<span class="sd">        Whether to keep the non-secular terms of the coherent interactions. Default is False.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    HamiltonianSuperoperator</span>
+<span class="sd">        Hamiltonian superoperator object in the given product operator basis.</span>
+<span class="sd">    """</span>
+    <span class="n">status_section</span><span class="p">(</span><span class="s1">'Hamiltonian superoperator (H)'</span><span class="p">)</span>
+
+    <span class="c1"># Compute the matrix representation of the Hamiltonian commutation superoperator.</span>
+    <span class="n">H</span> <span class="o">=</span> <span class="n">sop_H_in_basis</span><span class="p">(</span><span class="n">spin_operators</span><span class="p">,</span> <span class="n">coherent_interactions</span><span class="p">,</span> <span class="n">basis</span><span class="p">,</span> <span class="n">basis_indices</span><span class="p">,</span>
+                       <span class="n">keep_non_secular</span><span class="o">=</span><span class="n">keep_non_secular</span><span class="p">)</span>
+    <span class="n">H</span> <span class="o">=</span> <span class="n">HamiltonianSuperoperator</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">basis_symbols</span><span class="p">,</span> <span class="n">basis_norms</span><span class="p">,</span> <span class="n">basis_indices</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">H</span>
+
+
+<div class="viewcode-block" id="relaxation_superoperator">
+<a class="viewcode-back" href="../../../api.html#rela2x.relaxation_superoperator">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">relaxation_superoperator</span><span class="p">(</span>
+    <span class="n">spin_system</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">incoherent_interactions</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span>
+    <span class="n">basis</span><span class="p">:</span> <span class="nb">str</span><span class="o">=</span><span class="s1">'T'</span><span class="p">,</span>
+    <span class="n">sorting</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="o">=</span><span class="s1">'v1'</span><span class="p">,</span>
+    <span class="n">keep_non_secular</span><span class="p">:</span> <span class="nb">bool</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="n">field</span><span class="p">:</span> <span class="nb">str</span><span class="o">=</span><span class="s1">'high'</span><span class="p">,</span>
+    <span class="n">fast_motion_limit</span><span class="p">:</span> <span class="nb">bool</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RelaxationSuperoperator</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Compute the relaxation superoperator in a product operator</span>
+<span class="sd">    basis, and return it as a `RelaxationSuperoperator` object.</span>
+
+<span class="sd">    NOTE: One of the main user-facing entry points of Rela2x, chaining</span>
+<span class="sd">    spin-operator generation (`SpinOperators`), the product operator basis and</span>
+<span class="sd">    the relaxation superoperator computed directly in it (`sop_R_in_basis`).</span>
+<span class="sd">    See `hamiltonian_superoperator` for the coherent counterpart and</span>
+<span class="sd">    `liouvillian_superoperator` for the two combined.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spin_system : list of str</span>
+<span class="sd">        Nuclear isotopes (as string labels, see `_nmr_isotopes.py`) that define the spin system.</span>
+<span class="sd">    incoherent_interactions : dict</span>
+<span class="sd">        Dictionary of incoherent interactions (see README.md for the required format).</span>
+<span class="sd">    basis : {'T', 'C'}, optional</span>
+<span class="sd">        Product operator basis: ``'T'`` for spherical tensor operators, ``'C'``</span>
+<span class="sd">        for Cartesian spin operators. Default is ``'T'``.</span>
+<span class="sd">    sorting : str, optional</span>
+<span class="sd">        Sorting of the basis operators, ``'v1'`` or ``'v2'``. NOTE: Only</span>
+<span class="sd">        applicable to the spherical tensor operator basis. Default is ``'v1'``.</span>
+<span class="sd">    keep_non_secular : bool, optional</span>
+<span class="sd">        Whether to keep non-secular terms in the relaxation superoperator.</span>
+<span class="sd">        NOTE: Only applicable for the semiclassical relaxation theory. Default is False.</span>
+<span class="sd">    field : {'high', 'zulf'}, optional</span>
+<span class="sd">        Field regime. ``'high'`` applies the high-field secular approximation unless</span>
+<span class="sd">        `keep_non_secular` is True. ``'zulf'``, zero to ultralow field, keeps every term.</span>
+<span class="sd">        Requires `fast_motion_limit` and the semiclassical theory.</span>
+<span class="sd">        Default is ``'high'``.</span>
+<span class="sd">    fast_motion_limit : bool, optional</span>
+<span class="sd">        Whether to take every J(w) at zero frequency (see</span>
+<span class="sd">        `RelaxationSuperoperator.to_fast_motion_limit`). An assumption about the molecular</span>
+<span class="sd">        motion that the field regime does not imply. Default is False.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    RelaxationSuperoperator</span>
+<span class="sd">        Relaxation superoperator object, expressed in the requested product</span>
+<span class="sd">        operator basis and normalized to correspond to observables.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If `field` is ``'zulf'`` without `fast_motion_limit`.</span>
+<span class="sd">    """</span>
+    <span class="c1"># Check the field and motional regimes before any work is done.</span>
+    <span class="n">keep_non_secular</span> <span class="o">=</span> <span class="n">_keep_all_terms</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="n">keep_non_secular</span><span class="p">)</span>
+    <span class="n">_check_motional_regime</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="n">fast_motion_limit</span><span class="p">,</span> <span class="n">incoherent_interactions</span><span class="p">)</span>
+
+    <span class="c1"># Create the SpinOperators object for the given spin system.</span>
+    <span class="n">Sops</span> <span class="o">=</span> <span class="n">SpinOperators</span><span class="p">(</span><span class="n">spin_system</span><span class="p">)</span>
+
+    <span class="c1"># Build the requested product operator basis.</span>
+    <span class="n">_</span><span class="p">,</span> <span class="n">symbols</span><span class="p">,</span> <span class="n">norms</span><span class="p">,</span> <span class="n">indices</span> <span class="o">=</span> <span class="n">_product_operator_basis</span><span class="p">(</span><span class="n">Sops</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="n">basis</span><span class="p">,</span> <span class="n">sorting</span><span class="o">=</span><span class="n">sorting</span><span class="p">)</span>
+
+    <span class="n">R</span> <span class="o">=</span> <span class="n">_relaxation_superoperator_in_basis</span><span class="p">(</span><span class="n">Sops</span><span class="p">,</span> <span class="n">incoherent_interactions</span><span class="p">,</span> <span class="n">basis</span><span class="p">,</span> <span class="n">symbols</span><span class="p">,</span>
+                                           <span class="n">norms</span><span class="p">,</span> <span class="n">indices</span><span class="p">,</span> <span class="n">keep_non_secular</span><span class="o">=</span><span class="n">keep_non_secular</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">fast_motion_limit</span><span class="p">:</span>
+        <span class="n">R</span><span class="o">.</span><span class="n">to_fast_motion_limit</span><span class="p">()</span>
+
+    <span class="k">return</span> <span class="n">R</span></div>
+
+
+
+<div class="viewcode-block" id="hamiltonian_superoperator">
+<a class="viewcode-back" href="../../../api.html#rela2x.hamiltonian_superoperator">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">hamiltonian_superoperator</span><span class="p">(</span>
+    <span class="n">spin_system</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">coherent_interactions</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span>
+    <span class="n">basis</span><span class="p">:</span> <span class="nb">str</span><span class="o">=</span><span class="s1">'T'</span><span class="p">,</span>
+    <span class="n">sorting</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="o">=</span><span class="s1">'v1'</span><span class="p">,</span>
+    <span class="n">keep_non_secular</span><span class="p">:</span> <span class="nb">bool</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="n">field</span><span class="p">:</span> <span class="nb">str</span><span class="o">=</span><span class="s1">'high'</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">HamiltonianSuperoperator</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Compute the Hamiltonian commutation superoperator in a product</span>
+<span class="sd">    operator basis, and return it as a `HamiltonianSuperoperator` object.</span>
+
+<span class="sd">    NOTE: One of the main user-facing entry points of Rela2x, chaining</span>
+<span class="sd">    spin-operator generation (`SpinOperators`), the product operator basis and</span>
+<span class="sd">    the Hamiltonian superoperator computed directly in it (`sop_H_in_basis`).</span>
+<span class="sd">    See `relaxation_superoperator` for the incoherent counterpart and</span>
+<span class="sd">    `liouvillian_superoperator` for the two combined.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spin_system : list of str</span>
+<span class="sd">        Nuclear isotopes (as string labels, see `_nmr_isotopes.py`) that define the spin system.</span>
+<span class="sd">    coherent_interactions : dict</span>
+<span class="sd">        Dictionary of coherent interactions (see README.md for the required format).</span>
+<span class="sd">    basis : {'T', 'C'}, optional</span>
+<span class="sd">        Product operator basis: ``'T'`` for spherical tensor operators, ``'C'``</span>
+<span class="sd">        for Cartesian spin operators. Default is ``'T'``.</span>
+<span class="sd">    sorting : str, optional</span>
+<span class="sd">        Sorting of the basis operators, ``'v1'`` or ``'v2'``. NOTE: Only</span>
+<span class="sd">        applicable to the spherical tensor operator basis. Default is ``'v1'``.</span>
+<span class="sd">    keep_non_secular : bool, optional</span>
+<span class="sd">        Whether to keep the non-secular terms of the coherent interactions,</span>
+<span class="sd">        i.e. the flip-flop terms of heteronuclear J-coupled pairs. Default is False.</span>
+<span class="sd">    field : {'high', 'zulf'}, optional</span>
+<span class="sd">        Field regime. ``'high'`` applies the high-field secular approximation unless</span>
+<span class="sd">        `keep_non_secular` is True. ``'zulf'``, zero to ultralow field, keeps every term.</span>
+<span class="sd">        Default is ``'high'``.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    HamiltonianSuperoperator</span>
+<span class="sd">        Hamiltonian superoperator object, expressed in the requested product</span>
+<span class="sd">        operator basis and normalized to correspond to observables.</span>
+<span class="sd">    """</span>
+    <span class="n">keep_non_secular</span> <span class="o">=</span> <span class="n">_keep_all_terms</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="n">keep_non_secular</span><span class="p">)</span>
+
+    <span class="c1"># Create the SpinOperators object for the given spin system.</span>
+    <span class="n">Sops</span> <span class="o">=</span> <span class="n">SpinOperators</span><span class="p">(</span><span class="n">spin_system</span><span class="p">)</span>
+
+    <span class="c1"># Build the requested product operator basis.</span>
+    <span class="n">_</span><span class="p">,</span> <span class="n">symbols</span><span class="p">,</span> <span class="n">norms</span><span class="p">,</span> <span class="n">indices</span> <span class="o">=</span> <span class="n">_product_operator_basis</span><span class="p">(</span><span class="n">Sops</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="n">basis</span><span class="p">,</span> <span class="n">sorting</span><span class="o">=</span><span class="n">sorting</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">_hamiltonian_superoperator_in_basis</span><span class="p">(</span><span class="n">Sops</span><span class="p">,</span> <span class="n">coherent_interactions</span><span class="p">,</span> <span class="n">basis</span><span class="p">,</span> <span class="n">symbols</span><span class="p">,</span>
+                                               <span class="n">norms</span><span class="p">,</span> <span class="n">indices</span><span class="p">,</span> <span class="n">keep_non_secular</span><span class="o">=</span><span class="n">keep_non_secular</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="liouvillian_superoperator">
+<a class="viewcode-back" href="../../../api.html#rela2x.liouvillian_superoperator">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">liouvillian_superoperator</span><span class="p">(</span>
+    <span class="n">spin_system</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">coherent_interactions</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span>
+    <span class="n">incoherent_interactions</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span>
+    <span class="n">basis</span><span class="p">:</span> <span class="nb">str</span><span class="o">=</span><span class="s1">'T'</span><span class="p">,</span>
+    <span class="n">sorting</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="o">=</span><span class="s1">'v1'</span><span class="p">,</span>
+    <span class="n">keep_non_secular</span><span class="p">:</span> <span class="nb">bool</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="n">field</span><span class="p">:</span> <span class="nb">str</span><span class="o">=</span><span class="s1">'high'</span><span class="p">,</span>
+    <span class="n">fast_motion_limit</span><span class="p">:</span> <span class="nb">bool</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LiouvillianSuperoperator</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Compute the Liouvillian superoperator, converted to a product operator</span>
+<span class="sd">    basis, and return it as a `LiouvillianSuperoperator` object.</span>
+
+<span class="sd">    NOTE: The main user-facing entry point of Rela2x for the full dynamics,</span>
+<span class="sd">    building the coherent and incoherent parts against a single shared basis</span>
+<span class="sd">    and combining them as ``L = -i [H, .] - R``. Both parts remain available</span>
+<span class="sd">    as `L.H` and `L.R`.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spin_system : list of str</span>
+<span class="sd">        Nuclear isotopes (as string labels, see `_nmr_isotopes.py`) that define the spin system.</span>
+<span class="sd">    coherent_interactions : dict</span>
+<span class="sd">        Dictionary of coherent interactions (see README.md for the required format).</span>
+<span class="sd">    incoherent_interactions : dict</span>
+<span class="sd">        Dictionary of incoherent interactions (see README.md for the required format).</span>
+<span class="sd">    basis : {'T', 'C'}, optional</span>
+<span class="sd">        Product operator basis: ``'T'`` for spherical tensor operators, ``'C'``</span>
+<span class="sd">        for Cartesian spin operators. Default is ``'T'``.</span>
+<span class="sd">    sorting : str, optional</span>
+<span class="sd">        Sorting of the basis operators, ``'v1'`` or ``'v2'``. NOTE: Only</span>
+<span class="sd">        applicable to the spherical tensor operator basis. Default is ``'v1'``.</span>
+<span class="sd">    keep_non_secular : bool, optional</span>
+<span class="sd">        Whether to keep non-secular terms in both the coherent and the</span>
+<span class="sd">        incoherent part, i.e. the flip-flop terms of heteronuclear J-coupled</span>
+<span class="sd">        pairs and the non-secular terms of the relaxation superoperator.</span>
+<span class="sd">        NOTE: Only applicable for the semiclassical relaxation theory. Default is False.</span>
+<span class="sd">    field : {'high', 'zulf'}, optional</span>
+<span class="sd">        Field regime. ``'high'`` applies the high-field secular approximation unless</span>
+<span class="sd">        `keep_non_secular` is True. ``'zulf'``, zero to ultralow field, keeps every term.</span>
+<span class="sd">        For the relaxation part it requires `fast_motion_limit` and the semiclassical theory.</span>
+<span class="sd">        Default is ``'high'``.</span>
+<span class="sd">    fast_motion_limit : bool, optional</span>
+<span class="sd">        Whether to take every J(w) at zero frequency (see</span>
+<span class="sd">        `RelaxationSuperoperator.to_fast_motion_limit`). An assumption about the molecular</span>
+<span class="sd">        motion that the field regime does not imply. Default is False.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    LiouvillianSuperoperator</span>
+<span class="sd">        Liouvillian superoperator object, expressed in the requested product</span>
+<span class="sd">        operator basis and normalized to correspond to observables.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If `field` is ``'zulf'`` without `fast_motion_limit`.</span>
+<span class="sd">    """</span>
+    <span class="c1"># Check the field and motional regimes before any work is done.</span>
+    <span class="n">keep_non_secular</span> <span class="o">=</span> <span class="n">_keep_all_terms</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="n">keep_non_secular</span><span class="p">)</span>
+    <span class="n">_check_motional_regime</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="n">fast_motion_limit</span><span class="p">,</span> <span class="n">incoherent_interactions</span><span class="p">)</span>
+
+    <span class="c1"># Create the SpinOperators object for the given spin system.</span>
+    <span class="n">Sops</span> <span class="o">=</span> <span class="n">SpinOperators</span><span class="p">(</span><span class="n">spin_system</span><span class="p">)</span>
+
+    <span class="c1"># Build the requested product operator basis, shared by both parts.</span>
+    <span class="n">_</span><span class="p">,</span> <span class="n">symbols</span><span class="p">,</span> <span class="n">norms</span><span class="p">,</span> <span class="n">indices</span> <span class="o">=</span> <span class="n">_product_operator_basis</span><span class="p">(</span><span class="n">Sops</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="n">basis</span><span class="p">,</span> <span class="n">sorting</span><span class="o">=</span><span class="n">sorting</span><span class="p">)</span>
+
+    <span class="c1"># Compute the coherent and incoherent parts against that basis.</span>
+    <span class="n">H</span> <span class="o">=</span> <span class="n">_hamiltonian_superoperator_in_basis</span><span class="p">(</span><span class="n">Sops</span><span class="p">,</span> <span class="n">coherent_interactions</span><span class="p">,</span> <span class="n">basis</span><span class="p">,</span> <span class="n">symbols</span><span class="p">,</span>
+                                            <span class="n">norms</span><span class="p">,</span> <span class="n">indices</span><span class="p">,</span> <span class="n">keep_non_secular</span><span class="o">=</span><span class="n">keep_non_secular</span><span class="p">)</span>
+    <span class="n">R</span> <span class="o">=</span> <span class="n">_relaxation_superoperator_in_basis</span><span class="p">(</span><span class="n">Sops</span><span class="p">,</span> <span class="n">incoherent_interactions</span><span class="p">,</span> <span class="n">basis</span><span class="p">,</span> <span class="n">symbols</span><span class="p">,</span>
+                                           <span class="n">norms</span><span class="p">,</span> <span class="n">indices</span><span class="p">,</span> <span class="n">keep_non_secular</span><span class="o">=</span><span class="n">keep_non_secular</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">fast_motion_limit</span><span class="p">:</span>
+        <span class="n">R</span><span class="o">.</span><span class="n">to_fast_motion_limit</span><span class="p">()</span>
+
+    <span class="k">return</span> <span class="n">LiouvillianSuperoperator</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">R</span><span class="p">)</span></div>
+
+</pre></div>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Perttu Hilla, Joni Eronen
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Perttu Hilla, Joni Eronen.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
