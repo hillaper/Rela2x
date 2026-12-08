@@ -37,6 +37,7 @@ extensions = [
     'sphinx.ext.napoleon',
     'sphinx.ext.viewcode',
     'sphinx.ext.mathjax',
+    'sphinx.ext.githubpages',
 ]
 myst_enable_extensions = ['dollarmath', 'amsmath']
 nb_execution_mode = 'off'
