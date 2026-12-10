@@ -22,6 +22,7 @@ import sympy.physics.quantum as smpq
 
 from rela2x._core._la import Liouville_norm
 from rela2x._core._operators import SpinOperators
+from rela2x._core._status import status
 from rela2x._core._utils import all_combinations, cut_list, cut_matrix, list_indices
 
 
@@ -173,7 +174,8 @@ def basis_index_position(basis_indices: list[tuple], target_index: tuple) -> int
     if target_index in basis_indices:
         return basis_indices.index(target_index)
 
-    print(f'No match found from the basis operators for {target_index}.')
+    # Report the missing operator, unless the status output is turned off.
+    status(f'No match found from the basis operators for {target_index}.')
     return None
 
 

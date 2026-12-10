@@ -501,6 +501,17 @@ class Superoperator(Operator):
         `hamiltonian_superoperator`. This differs from `to_basis`, which starts
         from the Zeeman-basis representation.
 
+        NOTE: The cost grows steeply with the number of operators, from a second
+        for 64 to about four minutes for 256. A set that is closed under the
+        dynamics, e.g. the operators of one rank K and projection Q of
+        `multiplet_tensor_operators_and_symbols`, can be transformed on its own.
+
+        NOTE: Symbols of the user in the operators, such as a mixing angle, have
+        to be declared real, ``smp.Symbol('theta', real=True)``. SymPy treats an
+        undeclared symbol as complex, so that the orthogonality of the operators
+        may not be recognised, and `expectation_value_generator` assumes real
+        symbols. All symbols of Rela2x are real.
+
         NOTE: In-place and irreversible. The new operators have no basis
         operator indices, so that `filter`, `element`, `rate` and `frequency`
         are not available afterwards, and `to_observables` must not be called

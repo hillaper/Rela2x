@@ -76,6 +76,15 @@ $\hat T_{K,Q}(a, b) = \sum (-1)^{F_b - m_b} \langle F_a m_a, F_b\, {-m_b} | K Q\
 
    Here $a$ and $b$ are multiplets of `coupled_states`, with the same `coupling` argument, and each entry of `quantum_numbers` holds $K$, $Q$, $a$ and $b$. The operators are a complete orthonormal basis. In an isotropic liquid at zero field, *R* couples only operators with equal $K$ and $Q$. The operators are eigenoperators of the J-coupling Hamiltonian only if the coupled states are its eigenstates, which holds for a pair, and for an XA$_n$ system when the equivalent A spins are coupled first.
 
-A set of operators that is not complete has to be closed under the dynamics, and the operators have to be mutually orthogonal. Otherwise `to_operator_basis` raises an error. Any other such set can be given in the same way.
+A set of operators that is not complete has to be closed under the dynamics, and the operators have to be mutually orthogonal. Otherwise `to_operator_basis` raises an error. Any other such set can be given in the same way. Symbols of your own in the operators, such as a mixing angle, have to be declared real, `smp.Symbol('theta', real=True)`, because *SymPy* otherwise treats them as complex and may not recognise the operators as orthogonal.
+
+**Larger systems: one block at a time.** The change to the complete set grows steeply with the number of spins, from a second for $\text{XA}_2$ (64 operators) to about four minutes for $\text{XA}_3$ (256 operators). The operators with the same $K$ and $Q$ form a closed set, so a block can be transformed on its own. For $\text{XA}_3$ the blocks with $Q = K$ take between 1 and 34 s each. In an isotropic liquid at zero field the blocks of the same $K$ with other $Q$ are identical, which was checked for $\text{XA}_2$ and $\text{XA}_3$:
+
+   ```python
+   block = [i for i, (K, Q, a, b) in enumerate(quantum_numbers) if K == 1 and Q == 1]
+   R.to_operator_basis(spins, [operators[i] for i in block], [symbols[i] for i in block])
+   ```
+
+The analytic solution `solve_equations_of_motion` is limited by mathematics as well as time. Closed-form eigenvalues exist only up to four operators in general, so larger blocks need a numerical solution.
 
 **Note:** the semiclassical equations of motion are written for deviations from thermal equilibrium, which is exact only in the high-field limit. Set `set_relaxation_theory('qm')` to write the coherent equations for the expectation values themselves.

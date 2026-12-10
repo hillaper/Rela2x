@@ -223,6 +223,16 @@ def _plot_nonzero_pattern(
         ax.figure.canvas.draw()
         plt.tight_layout()
 
+    # Shrink the row labels that are taller than a row, as the height of math text depends on the matplotlib version
+    if basis_symbols is not None or bra_labels is not None:
+        ax.figure.canvas.draw()
+        row_height = abs(ax.transData.transform((0, 1))[1] - ax.transData.transform((0, 0))[1])
+        tallest = max(label.get_window_extent().height for label in ax.get_yticklabels())
+        if tallest > 0.95*row_height:
+            for label in ax.get_yticklabels():
+                label.set_fontsize(label.get_fontsize()*0.95*row_height/tallest)
+            plt.tight_layout()
+
     # Turn the kets upright if neighbouring ones overlap
     if ket_labels is not None:
         ax.figure.canvas.draw()
