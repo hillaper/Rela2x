@@ -28,6 +28,6 @@ where the sum runs over the spherical tensor operators $\hat T$ of the interacti
 
 No secular approximation is made. The one against $\hat H_0$ is a separate approximation that Rela²x does not offer yet, and it fails when transition frequencies of $\hat H_0$ differ by amounts comparable with the relaxation rates.
 
-At a nonzero ultralow field, give the Zeeman interaction in `coh_intrs`. *R* is unchanged as long as the fast-motion condition holds. The equations of motion of the semiclassical theory are for deviations from thermal equilibrium, which is negligible at these fields compared with a prepolarised or hyperpolarised state.
+At a nonzero ultralow field, give the Zeeman interaction in `coh_intrs`. *R* is unchanged as long as the fast-motion condition holds. The equations of motion of the semiclassical theory are for deviations from thermal equilibrium, which is negligible at these fields compared with a prepolarised or hyperpolarised state. For a pair of spins-1/2, `pair_eigenstates` gives the eigenstates of $\hat H_0$ at any field (see [State and operator bases](bases.md)).
 
 The example [Relaxation at zero field](examples/zero_field/relaxation_at_zero_field.ipynb) works through a $^1$H–$^{13}$C pair. For more than a few spins, `to_operator_basis` is slow (several minutes for four spins-1/2).

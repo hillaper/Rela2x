@@ -23,6 +23,34 @@ The product operator bases suit high field. When the couplings between the spins
 
    `coupling` gives the order of the coupling as nested pairs of spin indices, starting from zero. Above, the two protons are coupled first and the result with carbon. By default the spins are coupled one after another. The states are ordered by descending $F$, then descending $m_F$, or with `sorting='m_F'` by descending $m_F$, then descending $F$. The labels read $F, m_F$. The angular momenta of the coupled parts precede them, separated by a semicolon, only for values of $F$ that occur more than once, as for three spins-1/2, where they tell the two $F = \tfrac12$ multiplets apart. With `spin_half_symbols=True` a single spin-1/2 is labelled $\alpha$ and $\beta$ and a pair of spins-1/2 as the triplet states $T_{+1}$, $T_0$, $T_{-1}$ and the singlet $S_0$. `V` is a *SymPy* matrix, and an operator `A` in the new basis is `V.H*A*V`.
 
+**Eigenstates of a pair at any field.** For two spins-1/2, $I$ the first one, with $H = \omega_I I_z + \omega_S S_z + 2\pi J\,\mathbf I\cdot\mathbf S$, the states between the Zeeman and the zero-field limits are described by a mixing angle $\theta$:
+
+$$
+\psi_1 = |\alpha\alpha\rangle, \quad
+\psi_2 = -\sin\theta\,|\alpha\beta\rangle + \cos\theta\,|\beta\alpha\rangle, \quad
+\psi_3 = \cos\theta\,|\alpha\beta\rangle + \sin\theta\,|\beta\alpha\rangle, \quad
+\psi_4 = |\beta\beta\rangle, \qquad
+\tan 2\theta = \frac{2\pi J}{\omega_I - \omega_S}.
+$$
+
+   ```python
+   spins = SpinOperators(['13C', '1H'])
+   states, labels, energies = pair_eigenstates(spins)
+   theta = mixing_angle_symbol()
+   angle = mixing_angle(spins)
+   operators, symbols = ket_bra_basis_and_symbols(states, labels)
+   ```
+
+   `states` holds $\theta$ as a symbol, and substituting `angle` for it gives numbers. `energies` are the eigenvalues of $H$ as angular frequencies. *R* in the fast-motion limit does not depend on the field itself, so that written in these operators it depends on the field through $\theta$ alone.
+
+   - The angle is $\theta = \tfrac12\,\mathrm{atan2}(2\pi J, \omega_I - \omega_S)$, in $(-\pi/2, \pi/2]$, with the sign of $J$. The states then diagonalise $H$ for either sign of $J$ and of $\omega_I - \omega_S$, and $\psi_2$ is below $\psi_3$.
+   - For weak coupling, $\theta \to 0$ if $\omega_I > \omega_S$ and $\theta \to \pm\pi/2$ if $\omega_I < \omega_S$. In the second case $\psi_2 \to \mp|\alpha\beta\rangle$ and $\psi_3 \to \pm|\beta\alpha\rangle$: the labels follow the order of the energies, not the product states.
+   - Since $\omega = -\gamma B_0$, $\omega_I - \omega_S > 0$ for $I = {}^{13}\mathrm C$ and $S = {}^{1}\mathrm H$, and negative for the reverse order.
+   - At zero field $\theta = \pm\pi/4$. For $J > 0$, $\psi_1$, $\psi_3$ and $\psi_4$ are $T_{+1}$, $T_0$ and $T_{-1}$ of `coupled_states`, and $\psi_2 = -S_0$. For $J < 0$, $\psi_2 = T_0$ and $\psi_3 = S_0$.
+   - Spins with the same isotope label share one Larmor frequency, so that $\theta = \pm\pi/4$ at every field. For a homonuclear pair with a chemical shift difference, give the second spin its own label, for example `ISOTOPES['1H_B'] = ISOTOPES['1H']`.
+
+   The example [Eigenstates of a coupled pair](examples/zero_field/eigenstates_of_a_coupled_pair.ipynb) follows a $^{1}$H–$^{13}$C pair from zero field to 30 μT.
+
 **Figures of matrices between states** label the rows as bras and the columns as kets, so that each element reads $\langle a|M|b\rangle$. The two sets of states may differ, as for the change of basis `V`:
 
    ```python

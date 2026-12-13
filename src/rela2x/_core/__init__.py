@@ -77,6 +77,8 @@ from ._basis import (
 from ._state_basis import (
     zeeman_states,
     coupled_states,
+    mixing_angle,
+    pair_eigenstates,
     ket_bra_basis_and_symbols,
     zero_quantum_operators_and_symbols,
     multiplet_tensor_operators_and_symbols,
@@ -173,6 +175,8 @@ __all__ = [
     "T_product_basis_and_symbols",
     "zeeman_states",
     "coupled_states",
+    "mixing_angle",
+    "pair_eigenstates",
     "ket_bra_basis_and_symbols",
     "zero_quantum_operators_and_symbols",
     "multiplet_tensor_operators_and_symbols",

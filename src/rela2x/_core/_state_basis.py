@@ -4,7 +4,8 @@ Bases of coupled angular momentum states and the operator bases built from them.
 The module builds the Zeeman states of a spin system and couples its
 spins into states of the total angular momentum, and provides the ket-bra
 operators and the spherical tensor operators of such states together with the
-zero-quantum operators of a spin-1/2 pair. Superoperators and equations of
+zero-quantum operators of a spin-1/2 pair. For a pair it also builds the
+eigenstates of a scalar-coupled pair in a field, with their mixing angle. Superoperators and equations of
 motion are expressed in these operators with `Superoperator.to_operator_basis`.
 """
 
@@ -20,6 +21,7 @@ import sympy as smp
 import sympy.physics.quantum as smpq
 
 from rela2x._core._operators import SpinOperators
+from rela2x._core._symbols import J_coupling_symbol, mixing_angle_symbol, w_symbol
 
 
 def _spins_in_coupling(coupling: int | tuple) -> list[int]:
@@ -300,6 +302,114 @@ def coupled_states(
         quantum_numbers.append((F, m, intermediates))
 
     return states, labels, quantum_numbers
+
+
+def mixing_angle(spin_operators: SpinOperators) -> smp.Expr:
+    """
+    Build the mixing angle of the eigenstates of a pair of spins-1/2, I and S, in terms of their couplings.
+
+    The angle belongs to the Hamiltonian ``w_I Iz + w_S Sz + 2 pi J I.S``, where I is the first spin of the system,
+    with ``tan(2 theta) = 2 pi J / (w_I - w_S)``. It is taken as ``atan2(2 pi J, w_I - w_S)/2``, so that
+    ``-pi/2 < theta <= pi/2`` and the sign of theta is that of J. Theta tends to zero or to +-pi/2 for weak coupling
+    with ``w_I > w_S`` or ``w_I < w_S``, respectively, and equals +-pi/4 for ``w_I = w_S``, e.g. at zero field.
+
+    NOTE: The Larmor frequency symbols are keyed by the isotope label (see `w_symbol`), so that spins with the same
+    label give theta = +-pi/4 at every field. A pair with a chemical shift difference therefore needs two labels.
+
+    Parameters
+    ----------
+    spin_operators : SpinOperators
+        Spin system of two spins-1/2.
+
+    Returns
+    -------
+    sympy.Expr
+        Mixing angle in terms of the symbols of J (in Hz) and of the Larmor frequencies (angular).
+
+    Raises
+    ------
+    ValueError
+        If the spin system is not a pair of spins-1/2.
+    """
+    if list(spin_operators.S) != [1/2, 1/2]:
+        raise ValueError("The mixing angle is defined for a pair of spins-1/2 only.")
+
+    w_I, w_S = (w_symbol(spin_name) for spin_name in spin_operators.spin_system)
+
+    return smp.atan2(2*smp.pi*J_coupling_symbol(1, 2), w_I - w_S)/2
+
+
+def pair_eigenstates(
+    spin_operators: SpinOperators,
+    theta: smp.Expr | None=None,
+) -> tuple[list[smp.Matrix], list[str], list[smp.Expr]]:
+    """
+    Build the eigenstates and energies of a pair of spins-1/2, I and S, with a scalar coupling in a magnetic field.
+
+    The states diagonalise ``H = w_I Iz + w_S Sz + 2 pi J I.S``, where I is the first spin of the system. With a and b
+    denoting m = +1/2 and m = -1/2, and the first position referring to I, they are::
+
+        psi_1 = |aa>
+        psi_2 = -sin(theta) |ab> + cos(theta) |ba>
+        psi_3 =  cos(theta) |ab> + sin(theta) |ba>
+        psi_4 = |bb>
+
+    The states are eigenstates of H when theta is the angle of `mixing_angle`. Then psi_2 is lower in energy than psi_3
+    for either sign of J and of w_I - w_S. At theta = pi/4 (zero field, J > 0), psi_1, psi_3 and psi_4 are the triplet
+    states T_{+1}, T_0 and T_{-1} of `coupled_states`, and psi_2 is minus its singlet S_0. At theta = -pi/4 (zero
+    field, J < 0), psi_2 is T_0 and psi_3 is S_0.
+
+    Parameters
+    ----------
+    spin_operators : SpinOperators
+        Spin system of two spins-1/2.
+    theta : sympy.Expr, optional
+        Mixing angle in radians. It can be a number, such as ``sympy.pi/4``, or an expression, such as the one of
+        `mixing_angle`. Default is None, which uses the symbol of `mixing_angle_symbol`.
+
+    Returns
+    -------
+    states : list of sympy.Matrix
+        Column vectors of psi_1 to psi_4 in the Zeeman product basis.
+    labels : list of str
+        LaTeX labels of the states, for use inside a ket.
+    energies : list of sympy.Expr
+        Eigenvalues of H for psi_1 to psi_4 as angular frequencies, in terms of the symbols of J (in Hz) and of the
+        Larmor frequencies (angular). They do not depend on `theta`.
+
+    Raises
+    ------
+    ValueError
+        If the spin system is not a pair of spins-1/2.
+    """
+    if list(spin_operators.S) != [1/2, 1/2]:
+        raise ValueError("The eigenstates are built for a pair of spins-1/2 only.")
+
+    if theta is None:
+        theta = mixing_angle_symbol()
+
+    # Rotate the two product states with m_F = 0 by the mixing angle.
+    alpha_alpha, alpha_beta, beta_alpha, beta_beta = zeeman_states(spin_operators)[0]
+    states = [
+        alpha_alpha,
+        -smp.sin(theta)*alpha_beta + smp.cos(theta)*beta_alpha,
+        smp.cos(theta)*alpha_beta + smp.sin(theta)*beta_alpha,
+        beta_beta,
+    ]
+    labels = [rf'\psi_{{{k}}}' for k in range(1, 5)]
+
+    # The splitting of the states with m_F = 0 is positive for either sign of the couplings.
+    w_I, w_S = (w_symbol(spin_name) for spin_name in spin_operators.spin_system)
+    J = J_coupling_symbol(1, 2)
+    splitting = smp.sqrt((w_I - w_S)**2 + (2*smp.pi*J)**2)
+    energies = [
+        (w_I + w_S)/2 + smp.pi*J/2,
+        -smp.pi*J/2 - splitting/2,
+        -smp.pi*J/2 + splitting/2,
+        -(w_I + w_S)/2 + smp.pi*J/2,
+    ]
+
+    return states, labels, energies
 
 
 def ket_bra_basis_and_symbols(

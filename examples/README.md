@@ -24,6 +24,7 @@ Each notebook shows one thing, in small steps. Within a folder they are listed i
 ## zero_field
 
 1. `zeeman_and_coupled_states`: Zeeman states, triplet and singlet states, and the change of basis between them.
-2. `operator_bases`: the Hamiltonian superoperator at zero field in the ket-bra and zero-quantum operators.
-3. `time_evolution_in_hilbert_space`: the exchange of polarisation after a sudden drop to zero field.
-4. `relaxation_at_zero_field`: relaxation modes, rates and singlet order of [¹³C]formic acid in the fast-motion limit.
+2. `eigenstates_of_a_coupled_pair`: the eigenstates and energies of a pair at any field, with the mixing angle.
+3. `operator_bases`: the Hamiltonian superoperator at zero field in the ket-bra and zero-quantum operators.
+4. `time_evolution_in_hilbert_space`: the exchange of polarisation after a sudden drop to zero field.
+5. `relaxation_at_zero_field`: relaxation modes, rates and singlet order of [¹³C]formic acid in the fast-motion limit.

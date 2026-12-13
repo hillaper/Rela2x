@@ -183,6 +183,9 @@ The [API reference](#api-reference) lists the whole public namespace, including 
 | --- | --- |
 | `zeeman_states(spin_operators, spin_half_symbols=False)` | Zeeman states, their labels and quantum numbers |
 | `coupled_states(spin_operators, coupling=None, sorting='F', spin_half_symbols=False)` | States $\|F, m_F\rangle$, their labels and quantum numbers |
+| `mixing_angle(spin_operators)` | Mixing angle of a scalar-coupled pair of spins-1/2 in a field |
+| `pair_eigenstates(spin_operators, theta=None)` | Eigenstates of the pair, their labels and energies |
+| `mixing_angle_symbol()` | The symbol $\theta$ of the mixing angle |
 | `ket_bra_basis_and_symbols(states, labels)` | The operators $\|a\rangle\langle b\|$ of the states and their symbols |
 | `zero_quantum_operators_and_symbols(spin_operators)` | The zero-quantum operators of a pair of spins-1/2 |
 | `multiplet_tensor_operators_and_symbols(spin_operators, coupling=None, spin_half_symbols=False)` | Spherical tensor operators between the multiplets, their symbols and quantum numbers |
@@ -195,6 +198,18 @@ Basis operator indices, the tuples returned above and described under [Usage](us
 
 ```{eval-rst}
 .. autofunction:: rela2x.coupled_states
+```
+
+```{eval-rst}
+.. autofunction:: rela2x.mixing_angle
+```
+
+```{eval-rst}
+.. autofunction:: rela2x.pair_eigenstates
+```
+
+```{eval-rst}
+.. autofunction:: rela2x.mixing_angle_symbol
 ```
 
 ```{eval-rst}

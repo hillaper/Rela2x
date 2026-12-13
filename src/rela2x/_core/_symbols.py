@@ -468,3 +468,18 @@ def theta_symbol(
         names = ', '.join(names)
     rank = '' if l == 2 else f'^{{({l})}}'
     return smp.Symbol(f'\\theta{rank}_{{{names}}}', real=True)
+
+
+# Parameters of the eigenstates
+def mixing_angle_symbol() -> smp.Symbol:
+    """
+    Build the symbolic mixing angle of the eigenstates of a pair of spins-1/2.
+
+    See `mixing_angle` for its definition in terms of the couplings and `pair_eigenstates` for the states.
+
+    Returns
+    -------
+    sympy.Symbol
+        Mixing angle theta, in radians.
+    """
+    return smp.Symbol('\\theta', real=True)

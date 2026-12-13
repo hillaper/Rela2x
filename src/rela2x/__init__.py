@@ -61,6 +61,7 @@ from rela2x._core._symbols import (
     J_a_symbol,
     amplitude_symbol,
     theta_symbol,
+    mixing_angle_symbol,
 )
 from rela2x._core._operators import (
     op_Sx,
@@ -90,6 +91,8 @@ from rela2x._core._basis import (
 from rela2x._core._state_basis import (
     zeeman_states,
     coupled_states,
+    mixing_angle,
+    pair_eigenstates,
     ket_bra_basis_and_symbols,
     zero_quantum_operators_and_symbols,
     multiplet_tensor_operators_and_symbols,
@@ -179,6 +182,7 @@ __all__ = [
     "J_a_symbol",
     "amplitude_symbol",
     "theta_symbol",
+    "mixing_angle_symbol",
     "op_Sx",
     "op_Sy",
     "op_Sz",
@@ -198,6 +202,8 @@ __all__ = [
     "T_product_basis_and_symbols",
     "zeeman_states",
     "coupled_states",
+    "mixing_angle",
+    "pair_eigenstates",
     "ket_bra_basis_and_symbols",
     "zero_quantum_operators_and_symbols",
     "multiplet_tensor_operators_and_symbols",
