@@ -13,6 +13,8 @@ from __future__ import annotations
 
 import numpy as np
 import matplotlib.pyplot as plt
+from matplotlib.colors import to_rgb
+from matplotlib.patches import Patch
 import sympy as smp
 
 
@@ -83,6 +85,48 @@ def _write_elements(
     ax.set_aspect(cell_height / cell_width)
 
 
+def _colour_parts(
+    parts: dict[str, np.ndarray],
+    alpha: float,
+) -> tuple[np.ndarray, list[Patch]]:
+    """
+    Colour the cells of a matrix plot by the part of the operator that is nonzero there.
+
+    NOTE: The parts get the default colours of matplotlib in order, and the cells that are
+    nonzero in more than one part get the next colour, labelled ``'overlap'``.
+
+    Parameters
+    ----------
+    parts : dict of str to numpy.ndarray
+        Labels and masks of the nonzero elements of the parts, already restricted to the section that is drawn.
+    alpha : float
+        Opacity of the colours on the white background.
+
+    Returns
+    -------
+    image : numpy.ndarray
+        Colours of the cells, shape (rows, columns, 3).
+    handles : list of matplotlib.patches.Patch
+        Legend entries of the parts, and of the overlap if it occurs.
+    """
+    labels = list(parts)
+    colours = [np.array(to_rgb(f'C{k}'))*alpha + (1 - alpha) for k in range(len(labels) + 1)]
+
+    # Count the parts that are nonzero in every cell, and take the colour of the one part or of the overlap.
+    count = sum(np.asarray(mask) != 0 for mask in parts.values())
+    which = np.where(count > 1, len(labels), np.argmax([np.asarray(mask) != 0 for mask in parts.values()], axis=0))
+    image = np.ones(count.shape + (3,))
+    for k in range(len(labels) + 1):
+        image[(count > 0) & (which == k)] = colours[k]
+
+    # List the legend entries of the parts, and of the overlap if it occurs.
+    handles = [Patch(facecolor=colours[k], edgecolor='gray', label=label) for k, label in enumerate(labels)]
+    if np.any(count > 1):
+        handles.append(Patch(facecolor=colours[-1], edgecolor='gray', label='overlap'))
+
+    return image, handles
+
+
 def _plot_nonzero_pattern(
     operator_nonzeros: np.ndarray,
     rows_start: int=0,
@@ -92,6 +136,7 @@ def _plot_nonzero_pattern(
     elements: smp.MatrixBase | None=None,
     bra_labels: list[str] | None=None,
     ket_labels: list[str] | None=None,
+    parts: dict[str, np.ndarray] | None=None,
 ) -> None:
     """
     Draw the nonzero-element pattern of an operator as a matrix plot.
@@ -118,6 +163,9 @@ def _plot_nonzero_pattern(
         State labels of the rows, drawn as bras. Default is None.
     ket_labels : list of str, optional
         State labels of the columns, drawn as kets. Default is None.
+    parts : dict of str to numpy.ndarray, optional
+        Labels and masks of the nonzero elements of the parts of the operator, drawn in different colours with a
+        legend in place of the single colour. Default is None.
     """
 
     # Increase font size for small matrices
@@ -130,12 +178,14 @@ def _plot_nonzero_pattern(
     else:
         _, ax = plt.subplots(figsize=(6, 6), dpi=150)
 
-    # Create color map for the nonzeros
-    norm = plt.Normalize(0, np.amax(operator_nonzeros))
-    cmap = plt.cm.Blues
-
-    # Plot the nonzeros, faintly if elements are written on top of them
-    ax.imshow(operator_nonzeros, cmap=cmap, alpha=0.9 if elements is None else 0.25, norm=norm)
+    # Plot the nonzeros, faintly if elements are written on top of them, in one colour or by part
+    alpha = 0.9 if elements is None else 0.25
+    if parts is None:
+        norm = plt.Normalize(0, np.amax(operator_nonzeros))
+        ax.imshow(operator_nonzeros, cmap=plt.cm.Blues, alpha=alpha, norm=norm)
+    else:
+        image, handles = _colour_parts(parts, alpha)
+        ax.imshow(image)
 
     # Shift the grid
     ax.set_xticks(np.arange(-.5, operator_nonzeros.shape[1], 1), minor=True)
@@ -216,6 +266,12 @@ def _plot_nonzero_pattern(
     if elements is not None:
         _write_elements(ax, elements, fontsize)
 
+    # Name the colours of the parts below the matrix, in a row
+    if parts is not None:
+        ax.legend(handles=handles, loc='upper center', bbox_to_anchor=(0.5, -0.01), ncol=len(handles),
+                  frameon=False, fontsize=fontsize)
+        ax.figure.set_figheight(ax.figure.get_figheight() + 0.35)
+
     plt.tight_layout()
 
     # Lay the figure out again after the resizing for the elements, with the final sizes of the tick labels
@@ -266,6 +322,7 @@ def visualize_operator(
     show_elements: bool=False,
     bra_labels: list[str] | None=None,
     ket_labels: list[str] | None=None,
+    parts: dict[str, smp.MatrixBase] | None=None,
 ) -> None:
     """
     Visualize a given operator (its matrix representation) as a nonzero-element plot.
@@ -297,15 +354,27 @@ def visualize_operator(
         Labels of the states of the columns, drawn as kets in place of the column
         numbers. With both, an element reads <bra|op|ket>. They may differ from
         `bra_labels`, as for a change of basis. Default is None.
+    parts : dict of str to sympy.Matrix, optional
+        Labels and matrices of the parts of the operator, whose sum is `op`, e.g.
+        ``{'coherent': H, 'relaxation': -R}``. Each element is coloured by the part
+        that is nonzero there, or by a further colour if several are, and a legend
+        names the colours. The elements written by `show_elements` are those of `op`.
+        Default is None, which draws the nonzero elements of `op` in one colour.
     """
 
     # Restrict the operator to the section to be drawn and mark its nonzero elements.
     op = op[rows_start:rows_end, rows_start:rows_end]
     operator_nonzeros = np.array(matrix_nonzeros(op), dtype=np.float32)
 
+    # Mark the nonzero elements of every part in the same section.
+    if parts is not None:
+        parts = {label: np.array(matrix_nonzeros(part[rows_start:rows_end, rows_start:rows_end]), dtype=np.float32)
+                 for label, part in parts.items()}
+
     _plot_nonzero_pattern(operator_nonzeros, rows_start=rows_start, rows_end=rows_end,
                           basis_symbols=basis_symbols, fontsize=fontsize,
-                          elements=op if show_elements else None, bra_labels=bra_labels, ket_labels=ket_labels)
+                          elements=op if show_elements else None, bra_labels=bra_labels, ket_labels=ket_labels,
+                          parts=parts)
 
 
 def visualize_many_operators(

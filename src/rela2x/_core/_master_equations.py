@@ -27,6 +27,7 @@ def equations_of_motion(
     superoperator: Superoperator,
     expectation_values: bool=True,
     included_operators: list[int] | None=None,
+    deviations: bool=True,
 ) -> smp.Eq:
     """
     Build the system of differential equations resulting from the master
@@ -46,6 +47,8 @@ def equations_of_motion(
     approximation the coherent part commutes with the equilibrium state, so
     that separation is exact. It holds only approximately if the non-secular
     terms are retained, as at zero to ultralow field (see `LiouvillianSuperoperator`).
+    There the thermal polarisation is negligible, and ``deviations=False`` writes
+    the equations for the expectation values themselves.
 
     NOTE: The variables are the expectation values ``<B> = Tr(B rho)`` of the
     basis operators B. The superoperators act on the inner products
@@ -67,6 +70,11 @@ def equations_of_motion(
     included_operators : list of int, optional
         Indices selecting a subset of basis operators to include. If None,
         all basis operators are included. Default is None.
+    deviations : bool, optional
+        Whether the right-hand side of the semiclassical theory holds the deviations from thermal equilibrium,
+        ``<Delta B>``. If False, it holds the expectation values ``<B>``, which is justified when the thermal
+        polarisation is negligible, as at zero to ultralow field. It has no effect on the quantum mechanical
+        theory. Default is True.
 
     Returns
     -------
@@ -93,11 +101,11 @@ def equations_of_motion(
         lhs = smp.Matrix(basis_symbols).applyfunc(lambda x: smp.Derivative(x, t))
 
     # Build the right-hand side according to the relaxation theory: deviations
-    # from thermal equilibrium for the semiclassical theory, or the
-    # operators themselves for the quantum mechanical (Lindbladian) theory.
-    if _settings.RELAXATION_THEORY == 'sc':
+    # from thermal equilibrium for the semiclassical theory, unless they are
+    # switched off, or the operators themselves for the quantum mechanical (Lindbladian) theory.
+    if _settings.RELAXATION_THEORY == 'sc' and deviations:
         rhs = smp.Matrix([smp.Symbol(f'\\Delta {symbol}'.replace('*', '')) for symbol in basis_symbols])
-    elif _settings.RELAXATION_THEORY == 'qm':
+    else:
         rhs = smp.Matrix([symbol for symbol in basis_symbols])
 
     # Compute the right-hand side of the differential equations.
@@ -113,6 +121,7 @@ def solve_equations_of_motion(
     initial_values: dict | None=None,
     included_operators: list[int] | None=None,
     time: smp.Expr=t,
+    deviations: bool=True,
 ) -> smp.Eq:
     """
     Solve the equations of motion of the expectation values analytically.
@@ -125,7 +134,8 @@ def solve_equations_of_motion(
     the problem, so the result is exact also for a subset of operators.
 
     NOTE: For the semiclassical relaxation theory the variables and the initial
-    values are deviations from thermal equilibrium, as in `equations_of_motion`.
+    values are deviations from thermal equilibrium, as in `equations_of_motion`,
+    unless `deviations` is False.
 
     NOTE: Meant for small sets of operators with simple eigenvalues. The
     frequencies of a Hamiltonian superoperator are written with cosines and
@@ -147,6 +157,9 @@ def solve_equations_of_motion(
         all are returned. Default is None.
     time : sympy.Expr, optional
         Time, as a symbol or an expression. Default is the symbol `t` of Rela2x.
+    deviations : bool, optional
+        Whether the variables of the semiclassical theory are the deviations from thermal equilibrium, as in
+        `equations_of_motion`. Default is True.
 
     Returns
     -------
@@ -173,7 +186,7 @@ def solve_equations_of_motion(
 
     # Name the variables according to the relaxation theory, as in the equations of motion.
     names = [basis_symbols[i] for i in operators]
-    if _settings.RELAXATION_THEORY == 'sc':
+    if _settings.RELAXATION_THEORY == 'sc' and deviations:
         names = [smp.Symbol(f'\\Delta {symbol}'.replace('*', '')) for symbol in names]
     functions = [smp.Function(expectation_value(name)) for name in names]
 

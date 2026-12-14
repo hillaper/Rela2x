@@ -19,6 +19,7 @@ from rela2x._core._hamiltonian import HamiltonianSuperoperator
 from rela2x._core._operators import SpinOperators
 from rela2x._core._relaxation import RelaxationSuperoperator
 from rela2x._core._superoperators import Superoperator
+from rela2x._core._visualization import visualize_operator
 
 
 class LiouvillianSuperoperator(Superoperator):
@@ -112,6 +113,41 @@ class LiouvillianSuperoperator(Superoperator):
         # Update symbols_in and functions_in to reflect the new combination.
         self.symbols_in = self.get_symbols()
         self.functions_in = self.get_functions()
+
+    # Visualization
+    def visualize(
+        self,
+        rows_start: int=0,
+        rows_end: int | None=None,
+        basis_symbols: list[smp.Expr] | None=None,
+        fontsize: int=8,
+        show_elements: bool=False,
+        show_parts: bool=False,
+    ) -> None:
+        """
+        Visualize `self.op`, optionally coloured by the coherent and the incoherent part.
+
+        See `visualize_operator` for more information.
+
+        Parameters
+        ----------
+        rows_start : int, optional
+            Starting row/column index for the visualization. Default is 0.
+        rows_end : int, optional
+            Ending row/column index for the visualization. Default is None (last index).
+        basis_symbols : list of sympy.Symbol, optional
+            Basis operator symbols, drawn as a legend for the basis states. Default is None.
+        fontsize : int, optional
+            Font size for the basis symbol labels and the matrix elements. Default is 8.
+        show_elements : bool, optional
+            Whether to write the nonzero matrix elements into the figure. Default is False.
+        show_parts : bool, optional
+            Whether to colour the elements by the coherent part ``-i[H, .]`` and the relaxation part ``-R``, and the
+            elements that are nonzero in both by a third colour. Default is False.
+        """
+        parts = {'coherent': self.H.generator, 'relaxation': self.R.op} if show_parts else None
+        visualize_operator(self.op, rows_start=rows_start, rows_end=rows_end, basis_symbols=basis_symbols,
+                           fontsize=fontsize, show_elements=show_elements, parts=parts)
 
     # Operations acting on both parts
     def to_basis(

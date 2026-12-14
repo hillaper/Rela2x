@@ -232,7 +232,7 @@ Basis operator indices, the tuples returned above and described under [Usage](us
 | `op_propagator(H, time=t)` | The propagator $e^{-iHt}$ |
 | `op_time_evolution(H, rho, time=t)` | The density operator at time $t$ |
 | `compute_expectation_values(operators, rho, time=t, symbols=None)` | $\mathrm{Tr}(Q\rho)$ for every operator $Q$ |
-| `solve_equations_of_motion(superoperator, initial_values=None, included_operators=None, time=t)` | Analytic solution of the equations of motion |
+| `solve_equations_of_motion(superoperator, initial_values=None, included_operators=None, time=t, deviations=True)` | Analytic solution of the equations of motion |
 
 ```{eval-rst}
 .. autofunction:: rela2x.eigenvalues_and_projectors
@@ -430,7 +430,7 @@ The engines behind the entry points, for when you want the raw matrix rather tha
 
 | | |
 | --- | --- |
-| `equations_of_motion(superoperator, expectation_values=True, included_operators=None)` | Build the differential equations for the expectation values |
+| `equations_of_motion(superoperator, expectation_values=True, included_operators=None, deviations=True)` | Build the differential equations for the expectation values, or for their deviations from equilibrium |
 | `equations_of_motion_to_latex(eqs, savename)` | Write them to a LaTeX file |
 
 ```{eval-rst}
@@ -483,7 +483,7 @@ The engines behind the entry points, for when you want the raw matrix rather tha
 
 | | |
 | --- | --- |
-| `visualize_operator(op, ...)` | Nonzero-pattern plot of one matrix, optionally with its elements |
+| `visualize_operator(op, ..., parts=None)` | Nonzero-pattern plot of one matrix, optionally with its elements and coloured by its parts |
 | `visualize_many_operators(ops, ...)` | The combined pattern of several, for comparison |
 | `matrix_nonzeros(matrix)` | The underlying 0/1 mask |
 
