@@ -219,6 +219,7 @@
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Examples: zero field</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../../../examples/zero_field/zeeman_and_coupled_states.html">Zeeman and coupled states</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/zero_field/eigenstates_of_a_coupled_pair.html">Eigenstates of a coupled pair at any field</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../examples/zero_field/operator_bases.html">Operator bases at zero field</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../examples/zero_field/time_evolution_in_hilbert_space.html">Time evolution in Hilbert space</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../examples/zero_field/relaxation_at_zero_field.html">Relaxation at zero field</a></li>
@@ -872,6 +873,24 @@
         <span class="n">names</span> <span class="o">=</span> <span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">names</span><span class="p">)</span>
     <span class="n">rank</span> <span class="o">=</span> <span class="s1">''</span> <span class="k">if</span> <span class="n">l</span> <span class="o">==</span> <span class="mi">2</span> <span class="k">else</span> <span class="sa">f</span><span class="s1">'^</span><span class="se">{{</span><span class="s1">(</span><span class="si">{</span><span class="n">l</span><span class="si">}</span><span class="s1">)</span><span class="se">}}</span><span class="s1">'</span>
     <span class="k">return</span> <span class="n">smp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="se">\\</span><span class="s1">theta</span><span class="si">{</span><span class="n">rank</span><span class="si">}</span><span class="s1">_</span><span class="se">{{</span><span class="si">{</span><span class="n">names</span><span class="si">}</span><span class="se">}}</span><span class="s1">'</span><span class="p">,</span> <span class="n">real</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
+
+
+
+<span class="c1"># Parameters of the eigenstates</span>
+<div class="viewcode-block" id="mixing_angle_symbol">
+<a class="viewcode-back" href="../../../api.html#rela2x.mixing_angle_symbol">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">mixing_angle_symbol</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build the symbolic mixing angle of the eigenstates of a pair of spins-1/2.</span>
+
+<span class="sd">    See `mixing_angle` for its definition in terms of the couplings and `pair_eigenstates` for the states.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    sympy.Symbol</span>
+<span class="sd">        Mixing angle theta, in radians.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">smp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">(</span><span class="s1">'</span><span class="se">\\</span><span class="s1">theta'</span><span class="p">,</span> <span class="n">real</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
 
 </pre></div>
 

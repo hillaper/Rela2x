@@ -219,6 +219,7 @@
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Examples: zero field</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../../../examples/zero_field/zeeman_and_coupled_states.html">Zeeman and coupled states</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/zero_field/eigenstates_of_a_coupled_pair.html">Eigenstates of a coupled pair at any field</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../examples/zero_field/operator_bases.html">Operator bases at zero field</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../examples/zero_field/time_evolution_in_hilbert_space.html">Time evolution in Hilbert space</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../examples/zero_field/relaxation_at_zero_field.html">Relaxation at zero field</a></li>
@@ -380,6 +381,7 @@
     <span class="n">superoperator</span><span class="p">:</span> <span class="n">Superoperator</span><span class="p">,</span>
     <span class="n">expectation_values</span><span class="p">:</span> <span class="nb">bool</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="n">included_operators</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">deviations</span><span class="p">:</span> <span class="nb">bool</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">Eq</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Build the system of differential equations resulting from the master</span>
@@ -399,6 +401,8 @@
 <span class="sd">    approximation the coherent part commutes with the equilibrium state, so</span>
 <span class="sd">    that separation is exact. It holds only approximately if the non-secular</span>
 <span class="sd">    terms are retained, as at zero to ultralow field (see `LiouvillianSuperoperator`).</span>
+<span class="sd">    There the thermal polarisation is negligible, and ``deviations=False`` writes</span>
+<span class="sd">    the equations for the expectation values themselves.</span>
 
 <span class="sd">    NOTE: The variables are the expectation values ``&lt;B&gt; = Tr(B rho)`` of the</span>
 <span class="sd">    basis operators B. The superoperators act on the inner products</span>
@@ -420,6 +424,11 @@
 <span class="sd">    included_operators : list of int, optional</span>
 <span class="sd">        Indices selecting a subset of basis operators to include. If None,</span>
 <span class="sd">        all basis operators are included. Default is None.</span>
+<span class="sd">    deviations : bool, optional</span>
+<span class="sd">        Whether the right-hand side of the semiclassical theory holds the deviations from thermal equilibrium,</span>
+<span class="sd">        ``&lt;Delta B&gt;``. If False, it holds the expectation values ``&lt;B&gt;``, which is justified when the thermal</span>
+<span class="sd">        polarisation is negligible, as at zero to ultralow field. It has no effect on the quantum mechanical</span>
+<span class="sd">        theory. Default is True.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -446,11 +455,11 @@
         <span class="n">lhs</span> <span class="o">=</span> <span class="n">smp</span><span class="o">.</span><span class="n">Matrix</span><span class="p">(</span><span class="n">basis_symbols</span><span class="p">)</span><span class="o">.</span><span class="n">applyfunc</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">smp</span><span class="o">.</span><span class="n">Derivative</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">t</span><span class="p">))</span>
 
     <span class="c1"># Build the right-hand side according to the relaxation theory: deviations</span>
-    <span class="c1"># from thermal equilibrium for the semiclassical theory, or the</span>
-    <span class="c1"># operators themselves for the quantum mechanical (Lindbladian) theory.</span>
-    <span class="k">if</span> <span class="n">_settings</span><span class="o">.</span><span class="n">RELAXATION_THEORY</span> <span class="o">==</span> <span class="s1">'sc'</span><span class="p">:</span>
+    <span class="c1"># from thermal equilibrium for the semiclassical theory, unless they are</span>
+    <span class="c1"># switched off, or the operators themselves for the quantum mechanical (Lindbladian) theory.</span>
+    <span class="k">if</span> <span class="n">_settings</span><span class="o">.</span><span class="n">RELAXATION_THEORY</span> <span class="o">==</span> <span class="s1">'sc'</span> <span class="ow">and</span> <span class="n">deviations</span><span class="p">:</span>
         <span class="n">rhs</span> <span class="o">=</span> <span class="n">smp</span><span class="o">.</span><span class="n">Matrix</span><span class="p">([</span><span class="n">smp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="se">\\</span><span class="s1">Delta </span><span class="si">{</span><span class="n">symbol</span><span class="si">}</span><span class="s1">'</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'*'</span><span class="p">,</span> <span class="s1">''</span><span class="p">))</span> <span class="k">for</span> <span class="n">symbol</span> <span class="ow">in</span> <span class="n">basis_symbols</span><span class="p">])</span>
-    <span class="k">elif</span> <span class="n">_settings</span><span class="o">.</span><span class="n">RELAXATION_THEORY</span> <span class="o">==</span> <span class="s1">'qm'</span><span class="p">:</span>
+    <span class="k">else</span><span class="p">:</span>
         <span class="n">rhs</span> <span class="o">=</span> <span class="n">smp</span><span class="o">.</span><span class="n">Matrix</span><span class="p">([</span><span class="n">symbol</span> <span class="k">for</span> <span class="n">symbol</span> <span class="ow">in</span> <span class="n">basis_symbols</span><span class="p">])</span>
 
     <span class="c1"># Compute the right-hand side of the differential equations.</span>
@@ -469,6 +478,7 @@
     <span class="n">initial_values</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
     <span class="n">included_operators</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
     <span class="n">time</span><span class="p">:</span> <span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="o">=</span><span class="n">t</span><span class="p">,</span>
+    <span class="n">deviations</span><span class="p">:</span> <span class="nb">bool</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">Eq</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Solve the equations of motion of the expectation values analytically.</span>
@@ -481,7 +491,8 @@
 <span class="sd">    the problem, so the result is exact also for a subset of operators.</span>
 
 <span class="sd">    NOTE: For the semiclassical relaxation theory the variables and the initial</span>
-<span class="sd">    values are deviations from thermal equilibrium, as in `equations_of_motion`.</span>
+<span class="sd">    values are deviations from thermal equilibrium, as in `equations_of_motion`,</span>
+<span class="sd">    unless `deviations` is False.</span>
 
 <span class="sd">    NOTE: Meant for small sets of operators with simple eigenvalues. The</span>
 <span class="sd">    frequencies of a Hamiltonian superoperator are written with cosines and</span>
@@ -503,6 +514,9 @@
 <span class="sd">        all are returned. Default is None.</span>
 <span class="sd">    time : sympy.Expr, optional</span>
 <span class="sd">        Time, as a symbol or an expression. Default is the symbol `t` of Rela2x.</span>
+<span class="sd">    deviations : bool, optional</span>
+<span class="sd">        Whether the variables of the semiclassical theory are the deviations from thermal equilibrium, as in</span>
+<span class="sd">        `equations_of_motion`. Default is True.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -529,7 +543,7 @@
 
     <span class="c1"># Name the variables according to the relaxation theory, as in the equations of motion.</span>
     <span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="n">basis_symbols</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">operators</span><span class="p">]</span>
-    <span class="k">if</span> <span class="n">_settings</span><span class="o">.</span><span class="n">RELAXATION_THEORY</span> <span class="o">==</span> <span class="s1">'sc'</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">_settings</span><span class="o">.</span><span class="n">RELAXATION_THEORY</span> <span class="o">==</span> <span class="s1">'sc'</span> <span class="ow">and</span> <span class="n">deviations</span><span class="p">:</span>
         <span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="se">\\</span><span class="s1">Delta </span><span class="si">{</span><span class="n">symbol</span><span class="si">}</span><span class="s1">'</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'*'</span><span class="p">,</span> <span class="s1">''</span><span class="p">))</span> <span class="k">for</span> <span class="n">symbol</span> <span class="ow">in</span> <span class="n">names</span><span class="p">]</span>
     <span class="n">functions</span> <span class="o">=</span> <span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Function</span><span class="p">(</span><span class="n">expectation_value</span><span class="p">(</span><span class="n">name</span><span class="p">))</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span><span class="p">]</span>
 

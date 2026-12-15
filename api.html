@@ -226,6 +226,7 @@
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Examples: zero field</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="examples/zero_field/zeeman_and_coupled_states.html">Zeeman and coupled states</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/zero_field/eigenstates_of_a_coupled_pair.html">Eigenstates of a coupled pair at any field</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples/zero_field/operator_bases.html">Operator bases at zero field</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples/zero_field/time_evolution_in_hilbert_space.html">Time evolution in Hilbert space</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples/zero_field/relaxation_at_zero_field.html">Relaxation at zero field</a></li>
@@ -452,6 +453,7 @@
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rela2x.LiouvillianSuperoperator"><code class="docutils literal notranslate"><span class="pre">LiouvillianSuperoperator</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#rela2x.LiouvillianSuperoperator.H"><code class="docutils literal notranslate"><span class="pre">LiouvillianSuperoperator.H</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#rela2x.LiouvillianSuperoperator.R"><code class="docutils literal notranslate"><span class="pre">LiouvillianSuperoperator.R</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#rela2x.LiouvillianSuperoperator.visualize"><code class="docutils literal notranslate"><span class="pre">LiouvillianSuperoperator.visualize()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#rela2x.LiouvillianSuperoperator.to_basis"><code class="docutils literal notranslate"><span class="pre">LiouvillianSuperoperator.to_basis()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#rela2x.LiouvillianSuperoperator.to_observables"><code class="docutils literal notranslate"><span class="pre">LiouvillianSuperoperator.to_observables()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#rela2x.LiouvillianSuperoperator.to_operator_basis"><code class="docutils literal notranslate"><span class="pre">LiouvillianSuperoperator.to_operator_basis()</span></code></a></li>
@@ -508,6 +510,9 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#state-and-operator-bases">State and operator bases</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rela2x.zeeman_states"><code class="docutils literal notranslate"><span class="pre">zeeman_states()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rela2x.coupled_states"><code class="docutils literal notranslate"><span class="pre">coupled_states()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rela2x.mixing_angle"><code class="docutils literal notranslate"><span class="pre">mixing_angle()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rela2x.pair_eigenstates"><code class="docutils literal notranslate"><span class="pre">pair_eigenstates()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rela2x.mixing_angle_symbol"><code class="docutils literal notranslate"><span class="pre">mixing_angle_symbol()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rela2x.ket_bra_basis_and_symbols"><code class="docutils literal notranslate"><span class="pre">ket_bra_basis_and_symbols()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rela2x.zero_quantum_operators_and_symbols"><code class="docutils literal notranslate"><span class="pre">zero_quantum_operators_and_symbols()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rela2x.multiplet_tensor_operators_and_symbols"><code class="docutils literal notranslate"><span class="pre">multiplet_tensor_operators_and_symbols()</span></code></a></li>
@@ -1067,6 +1072,15 @@ is closed under the dynamics, e.g. from <cite>zero_quantum_operators_and_symbols
 normalised to observables, as returned by the entry points such as
 <cite>hamiltonian_superoperator</cite>. This differs from <cite>to_basis</cite>, which starts
 from the Zeeman-basis representation.</p>
+<p>NOTE: The cost grows steeply with the number of operators, from a second
+for 64 to about four minutes for 256. A set that is closed under the
+dynamics, e.g. the operators of one rank K and projection Q of
+<cite>multiplet_tensor_operators_and_symbols</cite>, can be transformed on its own.</p>
+<p>NOTE: Symbols of the user in the operators, such as a mixing angle, have
+to be declared real, <code class="docutils literal notranslate"><span class="pre">smp.Symbol('theta',</span> <span class="pre">real=True)</span></code>. SymPy treats an
+undeclared symbol as complex, so that the orthogonality of the operators
+may not be recognised, and <cite>expectation_value_generator</cite> assumes real
+symbols. All symbols of Rela2x are real.</p>
 <p>NOTE: In-place and irreversible. The new operators have no basis
 operator indices, so that <cite>filter</cite>, <cite>element</cite>, <cite>rate</cite> and <cite>frequency</cite>
 are not available afterwards, and <cite>to_observables</cite> must not be called
@@ -1451,6 +1465,26 @@ so the deviations are the state itself to a very good approximation.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="#rela2x.RelaxationSuperoperator" title="rela2x.RelaxationSuperoperator">RelaxationSuperoperator</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="rela2x.LiouvillianSuperoperator.visualize">
+<span class="sig-name descname"><span class="pre">visualize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rows_start</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rows_end</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">basis_symbols</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">Expr</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fontsize</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">8</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_elements</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_parts</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/rela2x/_core/_liouvillian.html#LiouvillianSuperoperator.visualize"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#rela2x.LiouvillianSuperoperator.visualize" title="Link to this definition">#</a></dt>
+<dd><p>Visualize <cite>self.op</cite>, optionally coloured by the coherent and the incoherent part.</p>
+<p>See <cite>visualize_operator</cite> for more information.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>rows_start</strong> (<em>int</em><em>, </em><em>optional</em>) – Starting row/column index for the visualization. Default is 0.</p></li>
+<li><p><strong>rows_end</strong> (<em>int</em><em>, </em><em>optional</em>) – Ending row/column index for the visualization. Default is None (last index).</p></li>
+<li><p><strong>basis_symbols</strong> (<em>list</em><em> of </em><em>sympy.Symbol</em><em>, </em><em>optional</em>) – Basis operator symbols, drawn as a legend for the basis states. Default is None.</p></li>
+<li><p><strong>fontsize</strong> (<em>int</em><em>, </em><em>optional</em>) – Font size for the basis symbol labels and the matrix elements. Default is 8.</p></li>
+<li><p><strong>show_elements</strong> (<em>bool</em><em>, </em><em>optional</em>) – Whether to write the nonzero matrix elements into the figure. Default is False.</p></li>
+<li><p><strong>show_parts</strong> (<em>bool</em><em>, </em><em>optional</em>) – Whether to colour the elements by the coherent part <code class="docutils literal notranslate"><span class="pre">-i[H,</span> <span class="pre">.]</span></code> and the relaxation part <code class="docutils literal notranslate"><span class="pre">-R</span></code>, and the
+elements that are nonzero in both by a third colour. Default is False.</p></li>
+</ul>
 </dd>
 </dl>
 </dd></dl>
@@ -2126,13 +2160,22 @@ their symbols and indices.</p>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">coupled_states(spin_operators,</span> <span class="pre">coupling=None,</span> <span class="pre">sorting='F',</span> <span class="pre">spin_half_symbols=False)</span></code></p></td>
 <td><p>States <span class="math notranslate nohighlight">\(|F, m_F\rangle\)</span>, their labels and quantum numbers</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ket_bra_basis_and_symbols(states,</span> <span class="pre">labels)</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mixing_angle(spin_operators)</span></code></p></td>
+<td><p>Mixing angle of a scalar-coupled pair of spins-1/2 in a field</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pair_eigenstates(spin_operators,</span> <span class="pre">theta=None)</span></code></p></td>
+<td><p>Eigenstates of the pair, their labels and energies</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mixing_angle_symbol()</span></code></p></td>
+<td><p>The symbol <span class="math notranslate nohighlight">\(\theta\)</span> of the mixing angle</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ket_bra_basis_and_symbols(states,</span> <span class="pre">labels)</span></code></p></td>
 <td><p>The operators <span class="math notranslate nohighlight">\(|a\rangle\langle b|\)</span> of the states and their symbols</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">zero_quantum_operators_and_symbols(spin_operators)</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">zero_quantum_operators_and_symbols(spin_operators)</span></code></p></td>
 <td><p>The zero-quantum operators of a pair of spins-1/2</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">multiplet_tensor_operators_and_symbols(spin_operators,</span> <span class="pre">coupling=None,</span> <span class="pre">spin_half_symbols=False)</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">multiplet_tensor_operators_and_symbols(spin_operators,</span> <span class="pre">coupling=None,</span> <span class="pre">spin_half_symbols=False)</span></code></p></td>
 <td><p>Spherical tensor operators between the multiplets, their symbols and quantum numbers</p></td>
 </tr>
 </tbody>
@@ -2208,6 +2251,86 @@ multiplet, where they are needed to tell the states apart.</p></li>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>ValueError</strong> – If <cite>coupling</cite> does not contain every spin of the system exactly once, or
     if <cite>sorting</cite> is not a recognised scheme.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="rela2x.mixing_angle">
+<span class="sig-name descname"><span class="pre">mixing_angle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spin_operators</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#rela2x.SpinOperators" title="rela2x._core._operators.SpinOperators"><span class="pre">SpinOperators</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Expr</span></span></span><a class="reference internal" href="_modules/rela2x/_core/_state_basis.html#mixing_angle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#rela2x.mixing_angle" title="Link to this definition">#</a></dt>
+<dd><p>Build the mixing angle of the eigenstates of a pair of spins-1/2, I and S, in terms of their couplings.</p>
+<p>The angle belongs to the Hamiltonian <code class="docutils literal notranslate"><span class="pre">w_I</span> <span class="pre">Iz</span> <span class="pre">+</span> <span class="pre">w_S</span> <span class="pre">Sz</span> <span class="pre">+</span> <span class="pre">2</span> <span class="pre">pi</span> <span class="pre">J</span> <span class="pre">I.S</span></code>, where I is the first spin of the system,
+with <code class="docutils literal notranslate"><span class="pre">tan(2</span> <span class="pre">theta)</span> <span class="pre">=</span> <span class="pre">2</span> <span class="pre">pi</span> <span class="pre">J</span> <span class="pre">/</span> <span class="pre">(w_I</span> <span class="pre">-</span> <span class="pre">w_S)</span></code>. It is taken as <code class="docutils literal notranslate"><span class="pre">atan2(2</span> <span class="pre">pi</span> <span class="pre">J,</span> <span class="pre">w_I</span> <span class="pre">-</span> <span class="pre">w_S)/2</span></code>, so that
+<code class="docutils literal notranslate"><span class="pre">-pi/2</span> <span class="pre">&lt;</span> <span class="pre">theta</span> <span class="pre">&lt;=</span> <span class="pre">pi/2</span></code> and the sign of theta is that of J. Theta tends to zero or to +-pi/2 for weak coupling
+with <code class="docutils literal notranslate"><span class="pre">w_I</span> <span class="pre">&gt;</span> <span class="pre">w_S</span></code> or <code class="docutils literal notranslate"><span class="pre">w_I</span> <span class="pre">&lt;</span> <span class="pre">w_S</span></code>, respectively, and equals +-pi/4 for <code class="docutils literal notranslate"><span class="pre">w_I</span> <span class="pre">=</span> <span class="pre">w_S</span></code>, e.g. at zero field.</p>
+<p>NOTE: The Larmor frequency symbols are keyed by the isotope label (see <cite>w_symbol</cite>), so that spins with the same
+label give theta = +-pi/4 at every field. A pair with a chemical shift difference therefore needs two labels.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>spin_operators</strong> (<a class="reference internal" href="#rela2x.SpinOperators" title="rela2x.SpinOperators"><em>SpinOperators</em></a>) – Spin system of two spins-1/2.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Mixing angle in terms of the symbols of J (in Hz) and of the Larmor frequencies (angular).</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>sympy.Expr</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If the spin system is not a pair of spins-1/2.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="rela2x.pair_eigenstates">
+<span class="sig-name descname"><span class="pre">pair_eigenstates</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spin_operators</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#rela2x.SpinOperators" title="rela2x._core._operators.SpinOperators"><span class="pre">SpinOperators</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">theta</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Expr</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">MutableDenseMatrix</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">Expr</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/rela2x/_core/_state_basis.html#pair_eigenstates"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#rela2x.pair_eigenstates" title="Link to this definition">#</a></dt>
+<dd><p>Build the eigenstates and energies of a pair of spins-1/2, I and S, with a scalar coupling in a magnetic field.</p>
+<p>The states diagonalise <code class="docutils literal notranslate"><span class="pre">H</span> <span class="pre">=</span> <span class="pre">w_I</span> <span class="pre">Iz</span> <span class="pre">+</span> <span class="pre">w_S</span> <span class="pre">Sz</span> <span class="pre">+</span> <span class="pre">2</span> <span class="pre">pi</span> <span class="pre">J</span> <span class="pre">I.S</span></code>, where I is the first spin of the system. With a and b
+denoting m = +1/2 and m = -1/2, and the first position referring to I, they are:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">psi_1</span> <span class="o">=</span> <span class="o">|</span><span class="n">aa</span><span class="o">&gt;</span>
+<span class="n">psi_2</span> <span class="o">=</span> <span class="o">-</span><span class="n">sin</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span> <span class="o">|</span><span class="n">ab</span><span class="o">&gt;</span> <span class="o">+</span> <span class="n">cos</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span> <span class="o">|</span><span class="n">ba</span><span class="o">&gt;</span>
+<span class="n">psi_3</span> <span class="o">=</span>  <span class="n">cos</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span> <span class="o">|</span><span class="n">ab</span><span class="o">&gt;</span> <span class="o">+</span> <span class="n">sin</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span> <span class="o">|</span><span class="n">ba</span><span class="o">&gt;</span>
+<span class="n">psi_4</span> <span class="o">=</span> <span class="o">|</span><span class="n">bb</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p>The states are eigenstates of H when theta is the angle of <cite>mixing_angle</cite>. Then psi_2 is lower in energy than psi_3
+for either sign of J and of w_I - w_S. At theta = pi/4 (zero field, J &gt; 0), psi_1, psi_3 and psi_4 are the triplet
+states T_{+1}, T_0 and T_{-1} of <cite>coupled_states</cite>, and psi_2 is minus its singlet S_0. At theta = -pi/4 (zero
+field, J &lt; 0), psi_2 is T_0 and psi_3 is S_0.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>spin_operators</strong> (<a class="reference internal" href="#rela2x.SpinOperators" title="rela2x.SpinOperators"><em>SpinOperators</em></a>) – Spin system of two spins-1/2.</p></li>
+<li><p><strong>theta</strong> (<em>sympy.Expr</em><em>, </em><em>optional</em>) – Mixing angle in radians. It can be a number, such as <code class="docutils literal notranslate"><span class="pre">sympy.pi/4</span></code>, or an expression, such as the one of
+<cite>mixing_angle</cite>. Default is None, which uses the symbol of <cite>mixing_angle_symbol</cite>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p><strong>states</strong> (<em>list of sympy.Matrix</em>) – Column vectors of psi_1 to psi_4 in the Zeeman product basis.</p></li>
+<li><p><strong>labels</strong> (<em>list of str</em>) – LaTeX labels of the states, for use inside a ket.</p></li>
+<li><p><strong>energies</strong> (<em>list of sympy.Expr</em>) – Eigenvalues of H for psi_1 to psi_4 as angular frequencies, in terms of the symbols of J (in Hz) and of the
+Larmor frequencies (angular). They do not depend on <cite>theta</cite>.</p></li>
+</ul>
+</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – If the spin system is not a pair of spins-1/2.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="rela2x.mixing_angle_symbol">
+<span class="sig-name descname"><span class="pre">mixing_angle_symbol</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Symbol</span></span></span><a class="reference internal" href="_modules/rela2x/_core/_symbols.html#mixing_angle_symbol"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#rela2x.mixing_angle_symbol" title="Link to this definition">#</a></dt>
+<dd><p>Build the symbolic mixing angle of the eigenstates of a pair of spins-1/2.</p>
+<p>See <cite>mixing_angle</cite> for its definition in terms of the couplings and <cite>pair_eigenstates</cite> for the states.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Mixing angle theta, in radians.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>sympy.Symbol</p>
 </dd>
 </dl>
 </dd></dl>
@@ -2324,7 +2447,7 @@ angular momenta as a subscript where several multiplets share F.</p></li>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">compute_expectation_values(operators,</span> <span class="pre">rho,</span> <span class="pre">time=t,</span> <span class="pre">symbols=None)</span></code></p></td>
 <td><p><span class="math notranslate nohighlight">\(\mathrm{Tr}(Q\rho)\)</span> for every operator <span class="math notranslate nohighlight">\(Q\)</span></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">solve_equations_of_motion(superoperator,</span> <span class="pre">initial_values=None,</span> <span class="pre">included_operators=None,</span> <span class="pre">time=t)</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">solve_equations_of_motion(superoperator,</span> <span class="pre">initial_values=None,</span> <span class="pre">included_operators=None,</span> <span class="pre">time=t,</span> <span class="pre">deviations=True)</span></code></p></td>
 <td><p>Analytic solution of the equations of motion</p></td>
 </tr>
 </tbody>
@@ -2446,7 +2569,7 @@ side <cite>rhs</cite> holds the values.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="rela2x.solve_equations_of_motion">
-<span class="sig-name descname"><span class="pre">solve_equations_of_motion</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">superoperator</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#rela2x.Superoperator" title="rela2x._core._superoperators.Superoperator"><span class="pre">Superoperator</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial_values</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">included_operators</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Expr</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">t</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Equality</span></span></span><a class="reference internal" href="_modules/rela2x/_core/_master_equations.html#solve_equations_of_motion"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#rela2x.solve_equations_of_motion" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">solve_equations_of_motion</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">superoperator</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#rela2x.Superoperator" title="rela2x._core._superoperators.Superoperator"><span class="pre">Superoperator</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial_values</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">included_operators</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Expr</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">t</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deviations</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Equality</span></span></span><a class="reference internal" href="_modules/rela2x/_core/_master_equations.html#solve_equations_of_motion"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#rela2x.solve_equations_of_motion" title="Link to this definition">#</a></dt>
 <dd><p>Solve the equations of motion of the expectation values analytically.</p>
 <p>The solution of the equations of <cite>equations_of_motion</cite> is
 <code class="docutils literal notranslate"><span class="pre">&lt;B&gt;(t)</span> <span class="pre">=</span> <span class="pre">exp(G</span> <span class="pre">t)</span> <span class="pre">&lt;B&gt;(0)</span></code>, where G is the
@@ -2455,7 +2578,8 @@ from the eigenvalues and projectors of <cite>eigenvalues_and_projectors</cite>. 
 operators that the included ones couple to, directly or indirectly, enter
 the problem, so the result is exact also for a subset of operators.</p>
 <p>NOTE: For the semiclassical relaxation theory the variables and the initial
-values are deviations from thermal equilibrium, as in <cite>equations_of_motion</cite>.</p>
+values are deviations from thermal equilibrium, as in <cite>equations_of_motion</cite>,
+unless <cite>deviations</cite> is False.</p>
 <p>NOTE: Meant for small sets of operators with simple eigenvalues. The
 frequencies of a Hamiltonian superoperator are written with cosines and
 sines. Otherwise only the explicitly imaginary parts of the eigenvalues are,
@@ -2472,6 +2596,8 @@ If None, the initial values stay symbolic. Default is None.</p></li>
 <li><p><strong>included_operators</strong> (<em>list</em><em> of </em><em>int</em><em>, </em><em>optional</em>) – Indices of the basis operators whose solutions are returned. If None,
 all are returned. Default is None.</p></li>
 <li><p><strong>time</strong> (<em>sympy.Expr</em><em>, </em><em>optional</em>) – Time, as a symbol or an expression. Default is the symbol <cite>t</cite> of Rela2x.</p></li>
+<li><p><strong>deviations</strong> (<em>bool</em><em>, </em><em>optional</em>) – Whether the variables of the semiclassical theory are the deviations from thermal equilibrium, as in
+<cite>equations_of_motion</cite>. Default is True.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -3421,8 +3547,8 @@ NOTE: Only applicable for the semiclassical relaxation theory. Default is False.
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">equations_of_motion(superoperator,</span> <span class="pre">expectation_values=True,</span> <span class="pre">included_operators=None)</span></code></p></td>
-<td><p>Build the differential equations for the expectation values</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">equations_of_motion(superoperator,</span> <span class="pre">expectation_values=True,</span> <span class="pre">included_operators=None,</span> <span class="pre">deviations=True)</span></code></p></td>
+<td><p>Build the differential equations for the expectation values, or for their deviations from equilibrium</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">equations_of_motion_to_latex(eqs,</span> <span class="pre">savename)</span></code></p></td>
 <td><p>Write them to a LaTeX file</p></td>
@@ -3432,7 +3558,7 @@ NOTE: Only applicable for the semiclassical relaxation theory. Default is False.
 </div>
 <dl class="py function">
 <dt class="sig sig-object py" id="rela2x.equations_of_motion">
-<span class="sig-name descname"><span class="pre">equations_of_motion</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">superoperator</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#rela2x.Superoperator" title="rela2x._core._superoperators.Superoperator"><span class="pre">Superoperator</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">expectation_values</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">included_operators</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Equality</span></span></span><a class="reference internal" href="_modules/rela2x/_core/_master_equations.html#equations_of_motion"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#rela2x.equations_of_motion" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">equations_of_motion</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">superoperator</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#rela2x.Superoperator" title="rela2x._core._superoperators.Superoperator"><span class="pre">Superoperator</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">expectation_values</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">included_operators</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deviations</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Equality</span></span></span><a class="reference internal" href="_modules/rela2x/_core/_master_equations.html#equations_of_motion"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#rela2x.equations_of_motion" title="Link to this definition">#</a></dt>
 <dd><p>Build the system of differential equations resulting from the master
 equation of the relaxation theory set in <cite>_settings.RELAXATION_THEORY</cite>.</p>
 <p>NOTE: The superoperator object is taken as such, rather than its matrix
@@ -3447,7 +3573,9 @@ further branching.</p>
 the deviations from thermal equilibrium. Under the high-field secular
 approximation the coherent part commutes with the equilibrium state, so
 that separation is exact. It holds only approximately if the non-secular
-terms are retained, as at zero to ultralow field (see <cite>LiouvillianSuperoperator</cite>).</p>
+terms are retained, as at zero to ultralow field (see <cite>LiouvillianSuperoperator</cite>).
+There the thermal polarisation is negligible, and <code class="docutils literal notranslate"><span class="pre">deviations=False</span></code> writes
+the equations for the expectation values themselves.</p>
 <p>NOTE: The variables are the expectation values <code class="docutils literal notranslate"><span class="pre">&lt;B&gt;</span> <span class="pre">=</span> <span class="pre">Tr(B</span> <span class="pre">rho)</span></code> of the
 basis operators B. The superoperators act on the inner products
 <code class="docutils literal notranslate"><span class="pre">Tr(B^dagger</span> <span class="pre">rho)</span></code>, which are the complex conjugates of these, so the
@@ -3465,6 +3593,10 @@ False, the variables are the operator symbols themselves and the
 generator of the inner products is used as it is. Default is True.</p></li>
 <li><p><strong>included_operators</strong> (<em>list</em><em> of </em><em>int</em><em>, </em><em>optional</em>) – Indices selecting a subset of basis operators to include. If None,
 all basis operators are included. Default is None.</p></li>
+<li><p><strong>deviations</strong> (<em>bool</em><em>, </em><em>optional</em>) – Whether the right-hand side of the semiclassical theory holds the deviations from thermal equilibrium,
+<code class="docutils literal notranslate"><span class="pre">&lt;Delta</span> <span class="pre">B&gt;</span></code>. If False, it holds the expectation values <code class="docutils literal notranslate"><span class="pre">&lt;B&gt;</span></code>, which is justified when the thermal
+polarisation is negligible, as at zero to ultralow field. It has no effect on the quantum mechanical
+theory. Default is True.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -3669,8 +3801,8 @@ Note that the order of the operators matters.</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">visualize_operator(op,</span> <span class="pre">...)</span></code></p></td>
-<td><p>Nonzero-pattern plot of one matrix, optionally with its elements</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">visualize_operator(op,</span> <span class="pre">...,</span> <span class="pre">parts=None)</span></code></p></td>
+<td><p>Nonzero-pattern plot of one matrix, optionally with its elements and coloured by its parts</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">visualize_many_operators(ops,</span> <span class="pre">...)</span></code></p></td>
 <td><p>The combined pattern of several, for comparison</p></td>
@@ -3683,7 +3815,7 @@ Note that the order of the operators matters.</p>
 </div>
 <dl class="py function">
 <dt class="sig sig-object py" id="rela2x.visualize_operator">
-<span class="sig-name descname"><span class="pre">visualize_operator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">op</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">MatrixBase</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rows_start</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rows_end</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">basis_symbols</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">Expr</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fontsize</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">8</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_elements</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bra_labels</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ket_labels</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/rela2x/_core/_visualization.html#visualize_operator"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#rela2x.visualize_operator" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">visualize_operator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">op</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">MatrixBase</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rows_start</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rows_end</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">basis_symbols</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">Expr</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fontsize</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">8</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_elements</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bra_labels</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ket_labels</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parts</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">MatrixBase</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/rela2x/_core/_visualization.html#visualize_operator"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#rela2x.visualize_operator" title="Link to this definition">#</a></dt>
 <dd><p>Visualize a given operator (its matrix representation) as a nonzero-element plot.</p>
 <p>NOTE: Apart from basic plotting, this is mostly intended for pretty
 visualization purposes. The plot is shown automatically.</p>
@@ -3704,6 +3836,11 @@ Default is None.</p></li>
 <li><p><strong>ket_labels</strong> (<em>list</em><em> of </em><em>str</em><em>, </em><em>optional</em>) – Labels of the states of the columns, drawn as kets in place of the column
 numbers. With both, an element reads &lt;bra|op|ket&gt;. They may differ from
 <cite>bra_labels</cite>, as for a change of basis. Default is None.</p></li>
+<li><p><strong>parts</strong> (<em>dict</em><em> of </em><em>str to sympy.Matrix</em><em>, </em><em>optional</em>) – Labels and matrices of the parts of the operator, whose sum is <cite>op</cite>, e.g.
+<code class="docutils literal notranslate"><span class="pre">{'coherent':</span> <span class="pre">H,</span> <span class="pre">'relaxation':</span> <span class="pre">-R}</span></code>. Each element is coloured by the part
+that is nonzero there, or by a further colour if several are, and a legend
+names the colours. The elements written by <cite>show_elements</cite> are those of <cite>op</cite>.
+Default is None, which draws the nonzero elements of <cite>op</cite> in one colour.</p></li>
 </ul>
 </dd>
 </dl>
@@ -3852,6 +3989,7 @@ pretty visualization purposes. The plot is shown automatically.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rela2x.LiouvillianSuperoperator"><code class="docutils literal notranslate"><span class="pre">LiouvillianSuperoperator</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#rela2x.LiouvillianSuperoperator.H"><code class="docutils literal notranslate"><span class="pre">LiouvillianSuperoperator.H</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#rela2x.LiouvillianSuperoperator.R"><code class="docutils literal notranslate"><span class="pre">LiouvillianSuperoperator.R</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#rela2x.LiouvillianSuperoperator.visualize"><code class="docutils literal notranslate"><span class="pre">LiouvillianSuperoperator.visualize()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#rela2x.LiouvillianSuperoperator.to_basis"><code class="docutils literal notranslate"><span class="pre">LiouvillianSuperoperator.to_basis()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#rela2x.LiouvillianSuperoperator.to_observables"><code class="docutils literal notranslate"><span class="pre">LiouvillianSuperoperator.to_observables()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#rela2x.LiouvillianSuperoperator.to_operator_basis"><code class="docutils literal notranslate"><span class="pre">LiouvillianSuperoperator.to_operator_basis()</span></code></a></li>
@@ -3908,6 +4046,9 @@ pretty visualization purposes. The plot is shown automatically.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#state-and-operator-bases">State and operator bases</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rela2x.zeeman_states"><code class="docutils literal notranslate"><span class="pre">zeeman_states()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rela2x.coupled_states"><code class="docutils literal notranslate"><span class="pre">coupled_states()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rela2x.mixing_angle"><code class="docutils literal notranslate"><span class="pre">mixing_angle()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rela2x.pair_eigenstates"><code class="docutils literal notranslate"><span class="pre">pair_eigenstates()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rela2x.mixing_angle_symbol"><code class="docutils literal notranslate"><span class="pre">mixing_angle_symbol()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rela2x.ket_bra_basis_and_symbols"><code class="docutils literal notranslate"><span class="pre">ket_bra_basis_and_symbols()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rela2x.zero_quantum_operators_and_symbols"><code class="docutils literal notranslate"><span class="pre">zero_quantum_operators_and_symbols()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rela2x.multiplet_tensor_operators_and_symbols"><code class="docutils literal notranslate"><span class="pre">multiplet_tensor_operators_and_symbols()</span></code></a></li>

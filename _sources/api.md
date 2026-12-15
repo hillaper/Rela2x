@@ -183,6 +183,9 @@ The [API reference](#api-reference) lists the whole public namespace, including 
 | --- | --- |
 | `zeeman_states(spin_operators, spin_half_symbols=False)` | Zeeman states, their labels and quantum numbers |
 | `coupled_states(spin_operators, coupling=None, sorting='F', spin_half_symbols=False)` | States $\|F, m_F\rangle$, their labels and quantum numbers |
+| `mixing_angle(spin_operators)` | Mixing angle of a scalar-coupled pair of spins-1/2 in a field |
+| `pair_eigenstates(spin_operators, theta=None)` | Eigenstates of the pair, their labels and energies |
+| `mixing_angle_symbol()` | The symbol $\theta$ of the mixing angle |
 | `ket_bra_basis_and_symbols(states, labels)` | The operators $\|a\rangle\langle b\|$ of the states and their symbols |
 | `zero_quantum_operators_and_symbols(spin_operators)` | The zero-quantum operators of a pair of spins-1/2 |
 | `multiplet_tensor_operators_and_symbols(spin_operators, coupling=None, spin_half_symbols=False)` | Spherical tensor operators between the multiplets, their symbols and quantum numbers |
@@ -195,6 +198,18 @@ Basis operator indices, the tuples returned above and described under [Usage](us
 
 ```{eval-rst}
 .. autofunction:: rela2x.coupled_states
+```
+
+```{eval-rst}
+.. autofunction:: rela2x.mixing_angle
+```
+
+```{eval-rst}
+.. autofunction:: rela2x.pair_eigenstates
+```
+
+```{eval-rst}
+.. autofunction:: rela2x.mixing_angle_symbol
 ```
 
 ```{eval-rst}
@@ -217,7 +232,7 @@ Basis operator indices, the tuples returned above and described under [Usage](us
 | `op_propagator(H, time=t)` | The propagator $e^{-iHt}$ |
 | `op_time_evolution(H, rho, time=t)` | The density operator at time $t$ |
 | `compute_expectation_values(operators, rho, time=t, symbols=None)` | $\mathrm{Tr}(Q\rho)$ for every operator $Q$ |
-| `solve_equations_of_motion(superoperator, initial_values=None, included_operators=None, time=t)` | Analytic solution of the equations of motion |
+| `solve_equations_of_motion(superoperator, initial_values=None, included_operators=None, time=t, deviations=True)` | Analytic solution of the equations of motion |
 
 ```{eval-rst}
 .. autofunction:: rela2x.eigenvalues_and_projectors
@@ -415,7 +430,7 @@ The engines behind the entry points, for when you want the raw matrix rather tha
 
 | | |
 | --- | --- |
-| `equations_of_motion(superoperator, expectation_values=True, included_operators=None)` | Build the differential equations for the expectation values |
+| `equations_of_motion(superoperator, expectation_values=True, included_operators=None, deviations=True)` | Build the differential equations for the expectation values, or for their deviations from equilibrium |
 | `equations_of_motion_to_latex(eqs, savename)` | Write them to a LaTeX file |
 
 ```{eval-rst}
@@ -468,7 +483,7 @@ The engines behind the entry points, for when you want the raw matrix rather tha
 
 | | |
 | --- | --- |
-| `visualize_operator(op, ...)` | Nonzero-pattern plot of one matrix, optionally with its elements |
+| `visualize_operator(op, ..., parts=None)` | Nonzero-pattern plot of one matrix, optionally with its elements and coloured by its parts |
 | `visualize_many_operators(ops, ...)` | The combined pattern of several, for comparison |
 | `matrix_nonzeros(matrix)` | The underlying 0/1 mask |
 

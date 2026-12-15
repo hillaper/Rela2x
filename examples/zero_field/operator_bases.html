@@ -51,7 +51,7 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="Time evolution in Hilbert space" href="time_evolution_in_hilbert_space.html" />
-    <link rel="prev" title="Zeeman and coupled states" href="zeeman_and_coupled_states.html" />
+    <link rel="prev" title="Eigenstates of a coupled pair at any field" href="eigenstates_of_a_coupled_pair.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -226,6 +226,7 @@
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Examples: zero field</span></p>
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="zeeman_and_coupled_states.html">Zeeman and coupled states</a></li>
+<li class="toctree-l1"><a class="reference internal" href="eigenstates_of_a_coupled_pair.html">Eigenstates of a coupled pair at any field</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Operator bases at zero field</a></li>
 <li class="toctree-l1"><a class="reference internal" href="time_evolution_in_hilbert_space.html">Time evolution in Hilbert space</a></li>
 <li class="toctree-l1"><a class="reference internal" href="relaxation_at_zero_field.html">Relaxation at zero field</a></li>
@@ -402,6 +403,7 @@
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-zero-quantum-operators">The zero-quantum operators</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#relaxation">Relaxation</a></li>
 </ul>
             </nav>
         </div>
@@ -418,10 +420,12 @@
 <ul class="simple">
 <li><p>The J-coupled <span class="math notranslate nohighlight">\(^{1}\text{H}\)</span>–<span class="math notranslate nohighlight">\(^{13}\text{C}\)</span> pair at zero field, as for [<span class="math notranslate nohighlight">\(^{13}\text{C}\)</span>]formic acid.</p></li>
 <li><p>Its Hamiltonian superoperator in the operators <span class="math notranslate nohighlight">\(|a\rangle\langle b|\)</span> of the coupled states, and in the zero-quantum operators <span class="math notranslate nohighlight">\(A_1\)</span>, <span class="math notranslate nohighlight">\(A_2\)</span>, <span class="math notranslate nohighlight">\(A_3\)</span>.</p></li>
+<li><p>The Liouvillian with dipolar relaxation in the same operators, with the coherent and the relaxation elements in different colours.</p></li>
 </ul>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">smp</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sympy.physics.quantum</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">smpq</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">rela2x</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 
 <span class="n">set_verbose</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
@@ -477,6 +481,56 @@
 </div>
 <p>The vector <span class="math notranslate nohighlight">\((\langle A_1\rangle, \langle A_2\rangle, \langle A_3\rangle)\)</span> precesses about <span class="math notranslate nohighlight">\(A_1\)</span> at <span class="math notranslate nohighlight">\(2\pi J\)</span>: polarisation moves back and forth between the two spins.</p>
 </section>
+<section id="relaxation">
+<h2>Relaxation<a class="headerlink" href="#relaxation" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Add the dipolar relaxation of the pair in the fast-motion limit and a Zeeman interaction, as at ultralow field. The Liouvillian is <span class="math notranslate nohighlight">\(L = -i[H, \cdot\,] - R\)</span>.</p></li>
+<li><p>The five operators <span class="math notranslate nohighlight">\(F_z = I_z + S_z\)</span>, <span class="math notranslate nohighlight">\(A_1\)</span>, <span class="math notranslate nohighlight">\(A_2\)</span>, <span class="math notranslate nohighlight">\(A_3\)</span> and <span class="math notranslate nohighlight">\(I_zS_z\)</span> are closed under it, unlike <span class="math notranslate nohighlight">\(A_1\)</span> to <span class="math notranslate nohighlight">\(A_3\)</span> alone.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">show_parts=True</span></code> colours the elements of the coherent part and of the relaxation part, and an element nonzero in both gets a third colour.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">L</span> <span class="o">=</span> <span class="n">liouvillian_superoperator</span><span class="p">(</span>
+    <span class="n">spin_system</span><span class="p">,</span>
+    <span class="p">{</span><span class="s1">'Z'</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="s1">'J'</span><span class="p">:</span> <span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]]},</span>
+    <span class="p">{</span><span class="s1">'DD'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'2'</span><span class="p">,</span> <span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]],</span> <span class="p">[</span><span class="mi">2</span><span class="p">])},</span>
+    <span class="n">field</span><span class="o">=</span><span class="s1">'zulf'</span><span class="p">,</span>
+    <span class="n">fast_motion_limit</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="p">(</span><span class="n">A_1</span><span class="p">,</span> <span class="n">A_2</span><span class="p">,</span> <span class="n">A_3</span><span class="p">),</span> <span class="p">(</span><span class="n">A_1_symbol</span><span class="p">,</span> <span class="n">A_2_symbol</span><span class="p">,</span> <span class="n">A_3_symbol</span><span class="p">)</span> <span class="o">=</span> <span class="n">zero_quantum_operators_and_symbols</span><span class="p">(</span><span class="n">spins</span><span class="p">)</span>
+<span class="n">I_z</span><span class="p">,</span> <span class="n">S_z</span> <span class="o">=</span> <span class="n">spins</span><span class="o">.</span><span class="n">Sz</span>
+<span class="n">operators</span> <span class="o">=</span> <span class="p">[</span><span class="n">I_z</span> <span class="o">+</span> <span class="n">S_z</span><span class="p">,</span> <span class="n">A_1</span><span class="p">,</span> <span class="n">A_2</span><span class="p">,</span> <span class="n">A_3</span><span class="p">,</span> <span class="n">I_z</span><span class="o">*</span><span class="n">S_z</span><span class="p">]</span>
+<span class="n">symbols</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="n">smpq</span><span class="o">.</span><span class="n">Operator</span><span class="p">(</span><span class="sa">r</span><span class="s1">'\hat</span><span class="si">{F}</span><span class="s1">_</span><span class="si">{z}</span><span class="s1">'</span><span class="p">),</span>
+    <span class="n">A_1_symbol</span><span class="p">,</span>
+    <span class="n">A_2_symbol</span><span class="p">,</span>
+    <span class="n">A_3_symbol</span><span class="p">,</span>
+    <span class="n">smpq</span><span class="o">.</span><span class="n">Operator</span><span class="p">(</span><span class="sa">r</span><span class="s1">'\hat</span><span class="si">{I}</span><span class="s1">_</span><span class="si">{z}</span><span class="s1">\hat</span><span class="si">{S}</span><span class="s1">_</span><span class="si">{z}</span><span class="s1">'</span><span class="p">),</span>
+<span class="p">]</span>
+<span class="n">L</span><span class="o">.</span><span class="n">to_operator_basis</span><span class="p">(</span><span class="n">spins</span><span class="p">,</span> <span class="n">operators</span><span class="p">,</span> <span class="n">symbols</span><span class="p">)</span>
+
+<span class="n">L</span><span class="o">.</span><span class="n">visualize</span><span class="p">(</span><span class="n">basis_symbols</span><span class="o">=</span><span class="n">L</span><span class="o">.</span><span class="n">basis_symbols</span><span class="p">,</span> <span class="n">show_elements</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">show_parts</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/25762feb944c6b118cae422d106c54128e7290a21f6dcf2071df36f2d9ef1636.png" src="../../_images/25762feb944c6b118cae422d106c54128e7290a21f6dcf2071df36f2d9ef1636.png" />
+</div>
+</div>
+<p>The equations of motion. The thermal polarisation at ultralow field is negligible, so <code class="docutils literal notranslate"><span class="pre">deviations=False</span></code> writes them for the expectation values <span class="math notranslate nohighlight">\(\langle B\rangle\)</span> instead of the deviations <span class="math notranslate nohighlight">\(\langle\Delta B\rangle\)</span> from equilibrium.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">equations_of_motion</span><span class="p">(</span><span class="n">L</span><span class="p">,</span> <span class="n">deviations</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_latex math notranslate nohighlight">
+\[\begin{split}\displaystyle \left[\begin{matrix}\frac{d}{d t} \langle \hat{F}_{z}\rangle{\left(t \right)}\\\frac{d}{d t} \langle \hat{A}_{1}\rangle{\left(t \right)}\\\frac{d}{d t} \langle \hat{A}_{2}\rangle{\left(t \right)}\\\frac{d}{d t} \langle \hat{A}_{3}\rangle{\left(t \right)}\\\frac{d}{d t} \langle \hat{I}_{z}\hat{S}_{z}\rangle{\left(t \right)}\end{matrix}\right] = \left[\begin{matrix}- \frac{5 J^{DD12}_{20}{\left(0 \right)} \langle \hat{F}_{z}\rangle{\left(t \right)}}{8}\\\left(- \omega_{13C} + \omega_{1H}\right) \langle \hat{A}_{3}\rangle{\left(t \right)} - \frac{J^{DD12}_{20}{\left(0 \right)} \langle \hat{A}_{1}\rangle{\left(t \right)}}{8} + \frac{J^{DD12}_{20}{\left(0 \right)} \langle \hat{I}_{z}\hat{S}_{z}\rangle{\left(t \right)}}{4}\\- 2 \pi J_{12} \langle \hat{A}_{3}\rangle{\left(t \right)} - \frac{5 J^{DD12}_{20}{\left(0 \right)} \langle \hat{A}_{2}\rangle{\left(t \right)}}{24}\\2 \pi J_{12} \langle \hat{A}_{2}\rangle{\left(t \right)} + \left(\omega_{13C} - \omega_{1H}\right) \langle \hat{A}_{1}\rangle{\left(t \right)} - \frac{5 J^{DD12}_{20}{\left(0 \right)} \langle \hat{A}_{3}\rangle{\left(t \right)}}{24}\\\frac{J^{DD12}_{20}{\left(0 \right)} \langle \hat{A}_{1}\rangle{\left(t \right)}}{8} - \frac{J^{DD12}_{20}{\left(0 \right)} \langle \hat{I}_{z}\hat{S}_{z}\rangle{\left(t \right)}}{4}\end{matrix}\right]\end{split}\]</div>
+</div>
+</div>
+</section>
 </section>
 
 
@@ -491,12 +545,12 @@
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="zeeman_and_coupled_states.html"
+       href="eigenstates_of_a_coupled_pair.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Zeeman and coupled states</p>
+        <p class="prev-next-title">Eigenstates of a coupled pair at any field</p>
       </div>
     </a>
     <a class="right-next"
@@ -527,6 +581,7 @@
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-zero-quantum-operators">The zero-quantum operators</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#relaxation">Relaxation</a></li>
 </ul>
   </nav></div>
 

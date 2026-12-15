@@ -219,6 +219,7 @@
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Examples: zero field</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../../../examples/zero_field/zeeman_and_coupled_states.html">Zeeman and coupled states</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/zero_field/eigenstates_of_a_coupled_pair.html">Eigenstates of a coupled pair at any field</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../examples/zero_field/operator_bases.html">Operator bases at zero field</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../examples/zero_field/time_evolution_in_hilbert_space.html">Time evolution in Hilbert space</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../examples/zero_field/relaxation_at_zero_field.html">Relaxation at zero field</a></li>
@@ -355,7 +356,8 @@
 <span class="sd">The module builds the Zeeman states of a spin system and couples its</span>
 <span class="sd">spins into states of the total angular momentum, and provides the ket-bra</span>
 <span class="sd">operators and the spherical tensor operators of such states together with the</span>
-<span class="sd">zero-quantum operators of a spin-1/2 pair. Superoperators and equations of</span>
+<span class="sd">zero-quantum operators of a spin-1/2 pair. For a pair it also builds the</span>
+<span class="sd">eigenstates of a scalar-coupled pair in a field, with their mixing angle. Superoperators and equations of</span>
 <span class="sd">motion are expressed in these operators with `Superoperator.to_operator_basis`.</span>
 <span class="sd">"""</span>
 
@@ -371,6 +373,7 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">sympy.physics.quantum</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">smpq</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">rela2x._core._operators</span><span class="w"> </span><span class="kn">import</span> <span class="n">SpinOperators</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rela2x._core._symbols</span><span class="w"> </span><span class="kn">import</span> <span class="n">J_coupling_symbol</span><span class="p">,</span> <span class="n">mixing_angle_symbol</span><span class="p">,</span> <span class="n">w_symbol</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_spins_in_coupling</span><span class="p">(</span><span class="n">coupling</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span>
@@ -656,6 +659,120 @@
         <span class="n">quantum_numbers</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">F</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">intermediates</span><span class="p">))</span>
 
     <span class="k">return</span> <span class="n">states</span><span class="p">,</span> <span class="n">labels</span><span class="p">,</span> <span class="n">quantum_numbers</span></div>
+
+
+
+<div class="viewcode-block" id="mixing_angle">
+<a class="viewcode-back" href="../../../api.html#rela2x.mixing_angle">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">mixing_angle</span><span class="p">(</span><span class="n">spin_operators</span><span class="p">:</span> <span class="n">SpinOperators</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build the mixing angle of the eigenstates of a pair of spins-1/2, I and S, in terms of their couplings.</span>
+
+<span class="sd">    The angle belongs to the Hamiltonian ``w_I Iz + w_S Sz + 2 pi J I.S``, where I is the first spin of the system,</span>
+<span class="sd">    with ``tan(2 theta) = 2 pi J / (w_I - w_S)``. It is taken as ``atan2(2 pi J, w_I - w_S)/2``, so that</span>
+<span class="sd">    ``-pi/2 &lt; theta &lt;= pi/2`` and the sign of theta is that of J. Theta tends to zero or to +-pi/2 for weak coupling</span>
+<span class="sd">    with ``w_I &gt; w_S`` or ``w_I &lt; w_S``, respectively, and equals +-pi/4 for ``w_I = w_S``, e.g. at zero field.</span>
+
+<span class="sd">    NOTE: The Larmor frequency symbols are keyed by the isotope label (see `w_symbol`), so that spins with the same</span>
+<span class="sd">    label give theta = +-pi/4 at every field. A pair with a chemical shift difference therefore needs two labels.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spin_operators : SpinOperators</span>
+<span class="sd">        Spin system of two spins-1/2.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    sympy.Expr</span>
+<span class="sd">        Mixing angle in terms of the symbols of J (in Hz) and of the Larmor frequencies (angular).</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If the spin system is not a pair of spins-1/2.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="nb">list</span><span class="p">(</span><span class="n">spin_operators</span><span class="o">.</span><span class="n">S</span><span class="p">)</span> <span class="o">!=</span> <span class="p">[</span><span class="mi">1</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="o">/</span><span class="mi">2</span><span class="p">]:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"The mixing angle is defined for a pair of spins-1/2 only."</span><span class="p">)</span>
+
+    <span class="n">w_I</span><span class="p">,</span> <span class="n">w_S</span> <span class="o">=</span> <span class="p">(</span><span class="n">w_symbol</span><span class="p">(</span><span class="n">spin_name</span><span class="p">)</span> <span class="k">for</span> <span class="n">spin_name</span> <span class="ow">in</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">spin_system</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">smp</span><span class="o">.</span><span class="n">atan2</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">smp</span><span class="o">.</span><span class="n">pi</span><span class="o">*</span><span class="n">J_coupling_symbol</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">w_I</span> <span class="o">-</span> <span class="n">w_S</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span></div>
+
+
+
+<div class="viewcode-block" id="pair_eigenstates">
+<a class="viewcode-back" href="../../../api.html#rela2x.pair_eigenstates">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">pair_eigenstates</span><span class="p">(</span>
+    <span class="n">spin_operators</span><span class="p">:</span> <span class="n">SpinOperators</span><span class="p">,</span>
+    <span class="n">theta</span><span class="p">:</span> <span class="n">smp</span><span class="o">.</span><span class="n">Expr</span> <span class="o">|</span> <span class="kc">None</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Matrix</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="n">smp</span><span class="o">.</span><span class="n">Expr</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build the eigenstates and energies of a pair of spins-1/2, I and S, with a scalar coupling in a magnetic field.</span>
+
+<span class="sd">    The states diagonalise ``H = w_I Iz + w_S Sz + 2 pi J I.S``, where I is the first spin of the system. With a and b</span>
+<span class="sd">    denoting m = +1/2 and m = -1/2, and the first position referring to I, they are::</span>
+
+<span class="sd">        psi_1 = |aa&gt;</span>
+<span class="sd">        psi_2 = -sin(theta) |ab&gt; + cos(theta) |ba&gt;</span>
+<span class="sd">        psi_3 =  cos(theta) |ab&gt; + sin(theta) |ba&gt;</span>
+<span class="sd">        psi_4 = |bb&gt;</span>
+
+<span class="sd">    The states are eigenstates of H when theta is the angle of `mixing_angle`. Then psi_2 is lower in energy than psi_3</span>
+<span class="sd">    for either sign of J and of w_I - w_S. At theta = pi/4 (zero field, J &gt; 0), psi_1, psi_3 and psi_4 are the triplet</span>
+<span class="sd">    states T_{+1}, T_0 and T_{-1} of `coupled_states`, and psi_2 is minus its singlet S_0. At theta = -pi/4 (zero</span>
+<span class="sd">    field, J &lt; 0), psi_2 is T_0 and psi_3 is S_0.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spin_operators : SpinOperators</span>
+<span class="sd">        Spin system of two spins-1/2.</span>
+<span class="sd">    theta : sympy.Expr, optional</span>
+<span class="sd">        Mixing angle in radians. It can be a number, such as ``sympy.pi/4``, or an expression, such as the one of</span>
+<span class="sd">        `mixing_angle`. Default is None, which uses the symbol of `mixing_angle_symbol`.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    states : list of sympy.Matrix</span>
+<span class="sd">        Column vectors of psi_1 to psi_4 in the Zeeman product basis.</span>
+<span class="sd">    labels : list of str</span>
+<span class="sd">        LaTeX labels of the states, for use inside a ket.</span>
+<span class="sd">    energies : list of sympy.Expr</span>
+<span class="sd">        Eigenvalues of H for psi_1 to psi_4 as angular frequencies, in terms of the symbols of J (in Hz) and of the</span>
+<span class="sd">        Larmor frequencies (angular). They do not depend on `theta`.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If the spin system is not a pair of spins-1/2.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="nb">list</span><span class="p">(</span><span class="n">spin_operators</span><span class="o">.</span><span class="n">S</span><span class="p">)</span> <span class="o">!=</span> <span class="p">[</span><span class="mi">1</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="o">/</span><span class="mi">2</span><span class="p">]:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"The eigenstates are built for a pair of spins-1/2 only."</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">theta</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">theta</span> <span class="o">=</span> <span class="n">mixing_angle_symbol</span><span class="p">()</span>
+
+    <span class="c1"># Rotate the two product states with m_F = 0 by the mixing angle.</span>
+    <span class="n">alpha_alpha</span><span class="p">,</span> <span class="n">alpha_beta</span><span class="p">,</span> <span class="n">beta_alpha</span><span class="p">,</span> <span class="n">beta_beta</span> <span class="o">=</span> <span class="n">zeeman_states</span><span class="p">(</span><span class="n">spin_operators</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">states</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">alpha_alpha</span><span class="p">,</span>
+        <span class="o">-</span><span class="n">smp</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span><span class="o">*</span><span class="n">alpha_beta</span> <span class="o">+</span> <span class="n">smp</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span><span class="o">*</span><span class="n">beta_alpha</span><span class="p">,</span>
+        <span class="n">smp</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span><span class="o">*</span><span class="n">alpha_beta</span> <span class="o">+</span> <span class="n">smp</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span><span class="o">*</span><span class="n">beta_alpha</span><span class="p">,</span>
+        <span class="n">beta_beta</span><span class="p">,</span>
+    <span class="p">]</span>
+    <span class="n">labels</span> <span class="o">=</span> <span class="p">[</span><span class="sa">rf</span><span class="s1">'\psi_</span><span class="se">{{</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="se">}}</span><span class="s1">'</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">)]</span>
+
+    <span class="c1"># The splitting of the states with m_F = 0 is positive for either sign of the couplings.</span>
+    <span class="n">w_I</span><span class="p">,</span> <span class="n">w_S</span> <span class="o">=</span> <span class="p">(</span><span class="n">w_symbol</span><span class="p">(</span><span class="n">spin_name</span><span class="p">)</span> <span class="k">for</span> <span class="n">spin_name</span> <span class="ow">in</span> <span class="n">spin_operators</span><span class="o">.</span><span class="n">spin_system</span><span class="p">)</span>
+    <span class="n">J</span> <span class="o">=</span> <span class="n">J_coupling_symbol</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="n">splitting</span> <span class="o">=</span> <span class="n">smp</span><span class="o">.</span><span class="n">sqrt</span><span class="p">((</span><span class="n">w_I</span> <span class="o">-</span> <span class="n">w_S</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">smp</span><span class="o">.</span><span class="n">pi</span><span class="o">*</span><span class="n">J</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+    <span class="n">energies</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="p">(</span><span class="n">w_I</span> <span class="o">+</span> <span class="n">w_S</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span> <span class="o">+</span> <span class="n">smp</span><span class="o">.</span><span class="n">pi</span><span class="o">*</span><span class="n">J</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span>
+        <span class="o">-</span><span class="n">smp</span><span class="o">.</span><span class="n">pi</span><span class="o">*</span><span class="n">J</span><span class="o">/</span><span class="mi">2</span> <span class="o">-</span> <span class="n">splitting</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span>
+        <span class="o">-</span><span class="n">smp</span><span class="o">.</span><span class="n">pi</span><span class="o">*</span><span class="n">J</span><span class="o">/</span><span class="mi">2</span> <span class="o">+</span> <span class="n">splitting</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span>
+        <span class="o">-</span><span class="p">(</span><span class="n">w_I</span> <span class="o">+</span> <span class="n">w_S</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span> <span class="o">+</span> <span class="n">smp</span><span class="o">.</span><span class="n">pi</span><span class="o">*</span><span class="n">J</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span>
+    <span class="p">]</span>
+
+    <span class="k">return</span> <span class="n">states</span><span class="p">,</span> <span class="n">labels</span><span class="p">,</span> <span class="n">energies</span></div>
 
 
 

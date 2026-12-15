@@ -97,6 +97,7 @@ examples/equations_of_motion/analytic_solution
 :caption: Examples: zero field
 
 examples/zero_field/zeeman_and_coupled_states
+examples/zero_field/eigenstates_of_a_coupled_pair
 examples/zero_field/operator_bases
 examples/zero_field/time_evolution_in_hilbert_space
 examples/zero_field/relaxation_at_zero_field

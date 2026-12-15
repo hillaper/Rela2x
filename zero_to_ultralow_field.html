@@ -222,6 +222,7 @@
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Examples: zero field</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="examples/zero_field/zeeman_and_coupled_states.html">Zeeman and coupled states</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/zero_field/eigenstates_of_a_coupled_pair.html">Eigenstates of a coupled pair at any field</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples/zero_field/operator_bases.html">Operator bases at zero field</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples/zero_field/time_evolution_in_hilbert_space.html">Time evolution in Hilbert space</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples/zero_field/relaxation_at_zero_field.html">Relaxation at zero field</a></li>
@@ -424,7 +425,7 @@
 <li><p><strong>High temperature</strong>, as in any semiclassical treatment. Dynamic frequency shifts are not included.</p></li>
 </ul>
 <p>No secular approximation is made. The one against <span class="math notranslate nohighlight">\(\hat H_0\)</span> is a separate approximation that Rela²x does not offer yet, and it fails when transition frequencies of <span class="math notranslate nohighlight">\(\hat H_0\)</span> differ by amounts comparable with the relaxation rates.</p>
-<p>At a nonzero ultralow field, give the Zeeman interaction in <code class="docutils literal notranslate"><span class="pre">coh_intrs</span></code>. <em>R</em> is unchanged as long as the fast-motion condition holds. The equations of motion of the semiclassical theory are for deviations from thermal equilibrium, which is negligible at these fields compared with a prepolarised or hyperpolarised state.</p>
+<p>At a nonzero ultralow field, give the Zeeman interaction in <code class="docutils literal notranslate"><span class="pre">coh_intrs</span></code>. <em>R</em> is unchanged as long as the fast-motion condition holds. The equations of motion of the semiclassical theory are for deviations from thermal equilibrium, which is negligible at these fields compared with a prepolarised or hyperpolarised state. For a pair of spins-1/2, <code class="docutils literal notranslate"><span class="pre">pair_eigenstates</span></code> gives the eigenstates of <span class="math notranslate nohighlight">\(\hat H_0\)</span> at any field (see <a class="reference internal" href="bases.html"><span class="std std-doc">State and operator bases</span></a>).</p>
 <p>The example <a class="reference internal" href="examples/zero_field/relaxation_at_zero_field.html"><span class="std std-doc">Relaxation at zero field</span></a> works through a <span class="math notranslate nohighlight">\(^1\)</span>H–<span class="math notranslate nohighlight">\(^{13}\)</span>C pair. For more than a few spins, <code class="docutils literal notranslate"><span class="pre">to_operator_basis</span></code> is slow (several minutes for four spins-1/2).</p>
 </section>
 
