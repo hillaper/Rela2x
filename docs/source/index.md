@@ -28,6 +28,8 @@ Before using Rela²x, read the publication https://doi.org/10.1016/j.jmr.2024.10
 
 Eq. (70) of the publication, for the amplitude $G(0)$ of an interaction pair, is not generally valid. It takes each coupling tensor in its own principal axis system and multiplies their contraction by $P_2(\cos\theta)$. The correct expression contracts both tensors in a common molecular frame, $G(0) = (\mathbf{A}_1 : \mathbf{A}_2)/(2l+1)$. The two agree for auto-correlations and for cross-correlations of two axially symmetric rank-2 interactions, but not for cross-correlations in which either rank-2 tensor is non-axial, or for rank-1 cross-correlations, whose angular factor is $\cos\theta$. Code up to version 0.0.4 is not affected, because it leaves $G(0)$ abstract.
 
+The sign of the thermal correction factor of the quantum mechanical (Lindbladian) theory differs from the publication. Eqs. (64) and (67) give $\exp(-\hbar\omega/2kT)$, with which the dissipator relaxes the spin system to the inverted Boltzmann distribution. Rela²x uses $\exp(+\hbar\omega/2kT)$ from version 0.0.6, for which the stationary state is the Boltzmann state. Versions up to 0.0.5 had the sign of the publication in the `'qm'` option. The semiclassical theory is not affected.
+
 ## Citing Rela²x
 
 If you use Rela²x in your work, please cite:

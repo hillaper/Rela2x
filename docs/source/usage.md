@@ -42,7 +42,7 @@ The usage of Rela²x is summarised below, step by step. The example notebooks (i
    set_verbose(False)
    ```
    
-   selects the Lindbladian description of *R* and silences the progress output.
+   selects the Lindbladian description of *R* and silences the progress output. The stationary state of the Lindbladian is the Boltzmann state of the Zeeman Hamiltonian.
    
 **Define the coherent interactions:**
 

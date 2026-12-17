@@ -81,6 +81,13 @@ def Schofield_theta(w: smp.Expr) -> smp.Expr:
 
     NOTE: ``beta = hbar / (k_B * T)``, defined in `_constants.py`.
 
+    NOTE: The sign of the exponent is the one for which the Lindbladian relaxes
+    to the Boltzmann state. The jump part of a term with the argument ``w``
+    lowers the energy of the spin system by ``hbar * w``, so the factor enhances
+    the downward transitions for ``w > 0``. The paper (Hilla and Vaara, J. Magn.
+    Reson. 2025, Eqs. 64-67) gives the opposite sign, which leads to the
+    inverted Boltzmann distribution.
+
     Parameters
     ----------
     w : sympy.Expr
@@ -89,9 +96,9 @@ def Schofield_theta(w: smp.Expr) -> smp.Expr:
     Returns
     -------
     sympy.Expr
-        ``exp(-beta * w / 2)``.
+        ``exp(beta * w / 2)``.
     """
-    return smp.exp(-beta * w / 2)
+    return smp.exp(beta * w / 2)
 
 
 def _even_function(name: str) -> smp.core.function.UndefinedFunction:
@@ -163,7 +170,7 @@ def J_w(
     Returns
     -------
     sympy.Expr
-        ``J(w)`` for the semiclassical theory, or ``J(w) * exp(-beta * w / 2)``
+        ``J(w)`` for the semiclassical theory, or ``J(w) * exp(beta * w / 2)``
         for the quantum mechanical theory, depending on `_settings.RELAXATION_THEORY`.
     """
     intr_sorted = sort_interactions(intr1, intr2)
